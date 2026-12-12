@@ -1,7 +1,7 @@
 ---
 title: 'Google ahora cuenta sus clics de IA. Claude hace el trabajo.'
 date: '2026-12-06'
-updated: '2026-12-06'
+updated: '2026-12-12'
 slug: clics-ia-search-console-claude-pymes
 seoTitle: 'Google cuenta los clics de IA'
 description: 'Google ya muestra los clics de IA que llegan a su sitio, y Claude trabaja en QuickBooks y HubSpot. Qué hace con ambos una firma de 10 a 500 empleados.'
@@ -118,6 +118,8 @@ sources:
 ---
 
 Google ya le dice cuántos clics de IA envían sus respuestas a su sitio. Este artículo cubre la actualización de Search Console del 1 de diciembre, lo que hace Claude dentro de QuickBooks y HubSpot, y la revisión y la conexión que debe hacer esta semana.
+
+![Diagrama de la medición de clics de IA: la respuesta de IA cita su página, Search Console reporta clics y CTR, Claude trabaja en QuickBooks y HubSpot, y usted aprueba cada acción](/diagrams/clics-ia-search-console-claude-pymes.svg)
 
 ## Google cuenta los clics y Claude entra a sus herramientas
 
