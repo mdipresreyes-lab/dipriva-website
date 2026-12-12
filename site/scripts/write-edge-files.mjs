@@ -76,6 +76,9 @@ const redirects = [
   ...slashRedirects,
   // The old hand-written sitemap address. Search engines may still have it on file.
   '/sitemap.xml /sitemap-index.xml 301',
+  // Crawlers and feed readers still ask for /favicon.ico by name. The site
+  // ships favicon.png, so send the old address to the real file.
+  '/favicon.ico /favicon.png 301',
   // The old AI-crawler mirror. Remove the Cloudflare Transform Rule at cutover.
   '/bot/* /:splat 301',
   '',
