@@ -1,7 +1,7 @@
 ---
 title: 'Get cited in AI Overviews: Google''s four steps for local firms'
 date: '2026-11-29'
-updated: '2026-11-29'
+updated: '2026-12-12'
 slug: get-cited-in-ai-overviews-google-four-steps
 seoTitle: 'Get Cited in AI Overviews'
 description: 'Google published how a page gets cited in AI Overviews. For owners of firms with 10 to 500 employees, the four steps and the check to run this week.'
@@ -74,6 +74,8 @@ sources:
 ---
 
 Google just told every local firm how to get cited in AI Overviews. This post covers the four steps in Google's new guide, what your pages need to say to become the cited source, and the one check to run this week.
+
+![Diagram of the four steps to get cited in AI Overviews: valuable non-commodity content, clear technical structure, current local business details, and measurement in Search Console](/diagrams/get-cited-in-ai-overviews-google-four-steps.svg)
 
 ## Google published the rules for AI citations
 

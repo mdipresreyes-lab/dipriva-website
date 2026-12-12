@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img">
+<rect width="1200" height="630" fill="#F5F5DC"/>
+<text x="600" y="130" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-size="44" font-weight="700" fill="#2F4059">Clics de IA medidos. Claude conectado.</text>
+<rect x="540" y="160" width="120" height="4" fill="#2F4059"/>
+<rect x="48" y="250" width="258" height="240" rx="14" fill="#E8E4D9" stroke="#2F4059" stroke-width="2"/>
+<text x="177" y="352" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="25" fill="#2F4059">La respuesta de</text>
+<text x="177" y="388" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="25" fill="#2F4059">IA cita su página</text>
+<path d="M 308 370 l 20 0 m -8 -8 l 8 8 l -8 8" stroke="#2F4059" stroke-width="3" fill="none"/>
+<rect x="330" y="250" width="258" height="240" rx="14" fill="#E8E4D9" stroke="#2F4059" stroke-width="2"/>
+<text x="459" y="334" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="25" fill="#2F4059">Search Console</text>
+<text x="459" y="370" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="25" fill="#2F4059">reporta clics y</text>
+<text x="459" y="406" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="25" fill="#2F4059">CTR</text>
+<path d="M 590 370 l 20 0 m -8 -8 l 8 8 l -8 8" stroke="#2F4059" stroke-width="3" fill="none"/>
+<rect x="612" y="250" width="258" height="240" rx="14" fill="#E8E4D9" stroke="#2F4059" stroke-width="2"/>
+<text x="741" y="334" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="25" fill="#2F4059">Claude trabaja en</text>
+<text x="741" y="370" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="25" fill="#2F4059">QuickBooks y</text>
+<text x="741" y="406" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="25" fill="#2F4059">HubSpot</text>
+<path d="M 872 370 l 20 0 m -8 -8 l 8 8 l -8 8" stroke="#2F4059" stroke-width="3" fill="none"/>
+<rect x="894" y="250" width="258" height="240" rx="14" fill="#E8E4D9" stroke="#2F4059" stroke-width="2"/>
+<text x="1023" y="352" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="25" fill="#2F4059">Usted aprueba</text>
+<text x="1023" y="388" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="25" fill="#2F4059">cada acción</text>
+<text x="600" y="580" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="22" letter-spacing="3" fill="#2F4059">DIPRIVA CONSULTING GROUP</text>
+</svg>
