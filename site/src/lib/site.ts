@@ -11,6 +11,8 @@ export const CONTACT_EMAIL = 'support@dipriva.com';
 /** Microsoft Bookings, 30-minute strategy session. Same link dipriva-growth outreach emails use (config/outreach.yaml). */
 export const BOOKING_URL =
   'https://bookings.cloud.microsoft/bookwithme/user/df9f836ac682468ab12b1891f552c6d6@dipriva.com/meetingtype/6UWVEWsqzk-ufJSvC0xFfA2?anonymous&ismsaljsauthenabled&ep=mlink';
+/** Dipriva Studio, the client review and approval workspace for TikTok (separate Worker). */
+export const STUDIO_URL = 'https://studio.dipriva.com';
 /** The one LinkedIn company URL: footer, company page and Organization sameAs all read this constant. */
 export const LINKEDIN_COMPANY = 'https://www.linkedin.com/company/112996520';
 export const LINKEDIN_FOUNDER = 'https://www.linkedin.com/in/manueldipres/';
