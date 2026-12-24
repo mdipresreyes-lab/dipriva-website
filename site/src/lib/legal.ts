@@ -10,6 +10,9 @@
  *
  * One addition (2026-10-13), approved the same day: one paragraph on Microsoft
  * Bookings, which collects the name, email and phone a visitor enters.
+ *
+ * One addition (2026-12-23), approved by Manuel the same day: the Dipriva Studio
+ * section on client content.
  */
 import type { Lang } from './copy';
 
@@ -50,7 +53,7 @@ export const privacy: Record<Lang, Policy> = {
     home: 'Home',
     crumb: 'Privacy Policy',
     h1: 'Privacy Policy',
-    lastUpdated: 'Last updated: October 2026',
+    lastUpdated: 'Last updated: December 2026',
     intro:
       'Dipriva Consulting Group (“Dipriva,” “we,” “us”) respects your privacy. This policy explains what information we collect through dipriva.com and our intake forms, how we use it, where it is stored, and the choices you have.',
     identity:
@@ -197,6 +200,19 @@ export const privacy: Record<Lang, Policy> = {
         ],
       },
       {
+        id: 'dipriva-studio',
+        title: 'Dipriva Studio (client content)',
+        blocks: [
+          {
+            kind: 'link',
+            text: 'Clients who use Dipriva Studio connect their own TikTok account. Dipriva prepares videos for them, and each client reviews its videos in a private workspace. Nothing is sent to a client’s TikTok account until that client approves it. Dipriva cannot approve a post for a client. The Dipriva Studio Privacy Policy at',
+            href: 'https://studio.dipriva.com/privacy',
+            label: 'studio.dipriva.com/privacy',
+            after: ' explains what data the Studio uses.',
+          },
+        ],
+      },
+      {
         id: 'data-storage',
         title: 'Data Storage',
         blocks: [
@@ -334,7 +350,7 @@ export const privacy: Record<Lang, Policy> = {
     home: 'Inicio',
     crumb: 'Política de privacidad',
     h1: 'Política de privacidad',
-    lastUpdated: 'Última actualización: octubre de 2026',
+    lastUpdated: 'Última actualización: diciembre de 2026',
     intro:
       'Dipriva Consulting Group (“Dipriva”, “nosotros”) respeta su privacidad. Esta política explica qué información recopilamos a través de dipriva.com y de nuestros formularios, cómo la usamos, dónde se almacena y qué opciones tiene usted.',
     identity:
@@ -480,6 +496,19 @@ export const privacy: Record<Lang, Policy> = {
           {
             kind: 'p',
             text: 'Cada plataforma procesa la información conforme a sus propios términos y política de privacidad. Para solicitar la eliminación de cualquier información que conservemos relacionada con nuestras cuentas de redes sociales, escriba a support@dipriva.com. Procesamos las solicitudes de eliminación en un plazo de 30 días.',
+          },
+        ],
+      },
+      {
+        id: 'dipriva-studio',
+        title: 'Dipriva Studio (contenido de clientes)',
+        blocks: [
+          {
+            kind: 'link',
+            text: 'Los clientes que usan Dipriva Studio conectan su propia cuenta de TikTok. Dipriva prepara videos para ellos y cada cliente revisa sus videos en un espacio de trabajo privado. No se envía nada a la cuenta de TikTok de un cliente hasta que ese cliente lo aprueba. Dipriva no puede aprobar una publicación en nombre de un cliente. La Política de Privacidad de Dipriva Studio, disponible en',
+            href: 'https://studio.dipriva.com/privacy',
+            label: 'studio.dipriva.com/privacy',
+            after: ', explica qué datos usa el Studio.',
           },
         ],
       },

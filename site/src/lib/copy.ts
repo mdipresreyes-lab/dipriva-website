@@ -113,6 +113,12 @@ export const copy = {
           cta: 'Explore AI and Automation',
         },
       ],
+      studio: {
+        title: 'Dipriva Studio: TikTok content you approve',
+        body: 'Dipriva prepares your TikTok videos. You review each one in your own private workspace and decide what posts. Delivered in English and Spanish.',
+        cta: 'See Dipriva Studio',
+        newTab: '(opens in a new tab)',
+      },
       bilingual: {
         title: 'Bilingual by design',
         body: 'Consulting delivered in English or Spanish, with the same precision in both.',
@@ -466,6 +472,12 @@ export const copy = {
           cta: 'Ver IA y automatización',
         },
       ],
+      studio: {
+        title: 'Dipriva Studio: contenido de TikTok que usted aprueba',
+        body: 'Dipriva prepara sus videos de TikTok. Usted revisa cada uno en su propio espacio de trabajo privado y decide qué se publica. Servicio en inglés y en español.',
+        cta: 'Ver Dipriva Studio',
+        newTab: '(se abre en una pestaña nueva)',
+      },
       bilingual: {
         title: 'Bilingüe por diseño',
         body: 'Consultoría en inglés o en español, con la misma precisión en ambos idiomas.',
