@@ -1,7 +1,7 @@
 ---
 title: 'Own the sales desk: WhatsApp answers, outbound books'
 date: '2026-11-22'
-updated: '2026-11-22'
+updated: '2026-12-12'
 slug: own-ai-sales-desk
 seoTitle: 'Own the Sales Desk'
 description: 'Self-hosted AI sales desk for roofing and service firms: DeskcommCRM answers WhatsApp first, AgentSDR runs outbound, and a person approves every reply.'
@@ -75,6 +75,8 @@ sources:
 ---
 
 A self-hosted AI sales desk is the work that turns two new open-source tools into one sales operation a firm owns. This post covers DeskcommCRM, an open-source CRM where AI agents run WhatsApp sales, and AgentSDR, a free AI SDR you host yourself. One answers the customer who messaged first. The other reaches the prospect who has not heard from you yet. Both run on the firm own server, both draft with AI, and both stop at a human approval. A roofing or service firm that runs both owns the desk instead of renting it by the seat.
+
+![Diagram of a self-hosted AI sales desk: DeskcommCRM answers inbound WhatsApp messages and AgentSDR reaches new prospects so outbound books the meeting](/diagrams/own-ai-sales-desk.svg)
 
 ## DeskcommCRM answers the customer who messaged first
 

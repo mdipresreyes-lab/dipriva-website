@@ -1,7 +1,7 @@
 ---
 title: 'Cómo lograr que Google cite a su firma en los AI Overviews'
 date: '2026-11-29'
-updated: '2026-11-29'
+updated: '2026-12-12'
 slug: citado-en-resumenes-ia-google-cuatro-pasos
 seoTitle: 'Sea citado en los AI Overviews'
 description: 'Google publicó cómo lograr que su contenido sea citado en los AI Overviews. Para dueños de firmas de 10 a 500 empleados: los cuatro pasos y la revisión semanal.'
@@ -76,6 +76,8 @@ sources:
 ---
 
 Google acaba de decirle a cada firma local cómo lograr que su contenido sea citado en los AI Overviews. Esta publicación cubre los cuatro pasos de la guía nueva de Google, lo que sus páginas deben decir para convertirse en la fuente citada y la revisión que debe hacer esta semana.
+
+![Diagrama de los cuatro pasos para ser citado en los AI Overviews: contenido valioso y no genérico, estructura técnica clara, datos locales actualizados y medición en Search Console](/diagrams/citado-en-resumenes-ia-google-cuatro-pasos.svg)
 
 ## Google publicó las reglas de las citas de IA
 

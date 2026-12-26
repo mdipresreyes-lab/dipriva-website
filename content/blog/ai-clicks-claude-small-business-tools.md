@@ -1,7 +1,7 @@
 ---
 title: 'Google now counts your AI clicks. Claude does the work.'
 date: '2026-12-06'
-updated: '2026-12-06'
+updated: '2026-12-12'
 slug: ai-clicks-claude-small-business-tools
 seoTitle: 'Google Counts AI Clicks, Claude Does the Work'
 description: 'Google now reports the clicks its AI answers send you, and Claude works inside QuickBooks and HubSpot. What a firm with 10 to 500 employees does with both.'
@@ -116,6 +116,8 @@ sources:
 ---
 
 Google now tells you how many AI clicks its answers send you. This post covers the December 1 Search Console update, what Claude does inside QuickBooks and HubSpot, and the one check and the one connection to make this week.
+
+![Diagram of AI clicks measurement: an AI answer cites the page, Search Console reports clicks and CTR, Claude works in QuickBooks and HubSpot, and the owner approves every action](/diagrams/ai-clicks-claude-small-business-tools.svg)
 
 ## Google counts AI clicks, Claude joins your tools
 

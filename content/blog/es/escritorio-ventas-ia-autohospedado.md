@@ -1,7 +1,7 @@
 ---
 title: 'El escritorio de ventas es suyo: WhatsApp responde, la prospección agenda'
 date: '2026-11-22'
-updated: '2026-11-22'
+updated: '2026-12-12'
 slug: escritorio-ventas-ia-autohospedado
 seoTitle: 'El escritorio de ventas es suyo'
 description: 'Escritorio de ventas con IA autohospedado para firmas de servicios: DeskcommCRM responde WhatsApp, AgentSDR corre la prospección, y una persona aprueba todo.'
@@ -77,6 +77,8 @@ sources:
 ---
 
 Un escritorio de ventas con IA autohospedado es el trabajo que convierte dos herramientas nuevas de código abierto en una sola operación de ventas que la firma posee. Este artículo cubre DeskcommCRM, un CRM de código abierto donde agentes de IA manejan las ventas por WhatsApp, y AgentSDR, un SDR con IA gratuito que usted hospeda. Uno responde al cliente que escribió primero. El otro llega al prospecto que todavía no ha escuchado de usted. Ambos corren en el servidor propio de la firma, ambos redactan con IA, y ambos se detienen en una aprobación humana. Una firma de roofing o de servicios que usa ambas posee el escritorio en lugar de rentarlo por usuario.
+
+![Diagrama de un escritorio de ventas con IA autohospedado: DeskcommCRM responde los mensajes entrantes de WhatsApp y AgentSDR llega a prospectos nuevos para agendar la cita](/diagrams/escritorio-ventas-ia-autohospedado.svg)
 
 ## DeskcommCRM responde al cliente que escribió primero
 
