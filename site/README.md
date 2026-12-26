@@ -29,6 +29,8 @@ Node 22.12 or newer.
 | Blog loader for `../content/blog/*.md` (lenient frontmatter, published gate) | `src/content.config.ts` |
 | Blog index and post template (TOC, BlogPosting and breadcrumb schema) | `src/pages/blog/` |
 | robots.txt per environment | `src/pages/robots.txt.ts` |
+| Site map for AI assistants (llms.txt) | `src/pages/llms.txt.ts` |
+| What AI agents can do here (agents.txt, also at `/.well-known/`) | `src/pages/agents.txt.ts` |
 
 ## Rules this build keeps
 
