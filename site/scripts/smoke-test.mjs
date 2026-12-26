@@ -125,6 +125,24 @@ for (const f of ['/llms.txt', '/robots.txt', '/sitemap-index.xml', '/rss.xml', '
   if (res.status !== 200) fail(`${f}: HTTP ${res.status}`);
   else ok();
 }
+// Both addresses serve the same file, and every address it sends agents to works.
+const agentsTxt = [];
+for (const f of ['/agents.txt', '/.well-known/agents.txt']) {
+  const res = await get(base + f);
+  const type = res.headers.get('content-type') ?? '';
+  if (res.status !== 200 || !type.startsWith('text/plain')) fail(`${f}: HTTP ${res.status}, ${type}`);
+  else ok();
+  agentsTxt.push(await res.text());
+}
+if (agentsTxt[0] !== agentsTxt[1]) fail('/agents.txt and /.well-known/agents.txt differ');
+else ok();
+const endpoints = [...agentsTxt[0].matchAll(/^ {2}Endpoint: (\S+)$/gm)].map((m) => m[1]);
+if (!endpoints.length) fail('/agents.txt lists no endpoints');
+for (const endpoint of endpoints) {
+  const res = await get(endpoint.replace(CANONICAL_HOST, base));
+  if (res.status !== 200) fail(`/agents.txt endpoint ${endpoint}: HTTP ${res.status}`);
+  else ok();
+}
 const robotsTxt = await (await get(base + '/robots.txt')).text();
 if (production && /Disallow:\s*\/\s*$/m.test(robotsTxt.split('User-agent: Bytespider')[0])) fail('robots.txt blocks the whole site');
 else if (!production && !/Disallow:\s*\/\s*$/m.test(robotsTxt)) fail('QA robots.txt should block everything');
@@ -150,6 +168,7 @@ if (redirects) {
     ['/unsubscribe/?t=000000000000.00000000000000000000', 200, null],
     ['/es', 301, '/es/'],
     ['/sitemap.xml', 301, '/sitemap-index.xml'],
+    ['/agent.txt', 301, '/agents.txt'],
   ];
   for (const [from, status, to] of expect) {
     const res = await get(base + from);

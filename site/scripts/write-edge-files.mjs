@@ -27,6 +27,15 @@ const slashRedirects = pagePaths()
   .sort()
   .map((p) => `${p.slice(0, -1)} ${p} 301`);
 
+// Agents read agents.txt from other origins, so the draft asks for open CORS.
+const agentsTxtHeaders = ['/agents.txt', '/.well-known/agents.txt'].flatMap((p) => [
+  p,
+  '  Content-Type: text/plain; charset=utf-8',
+  '  Access-Control-Allow-Origin: *',
+  '  Access-Control-Allow-Methods: GET, OPTIONS',
+  '',
+]);
+
 const headers = [
   '/*',
   '  X-Content-Type-Options: nosniff',
@@ -39,6 +48,7 @@ const headers = [
   '/llms.txt',
   '  Content-Type: text/plain; charset=utf-8',
   '',
+  ...agentsTxtHeaders,
   // The IndexNow key file is public on purpose; keep it out of search results.
   ...indexNowKeyHeaders,
   '/_astro/*',
@@ -72,6 +82,8 @@ const redirects = [
   // Retired posts (2026-10-13: written for solo founders, outside the 10 to 500 employee audience).
   '/blog/architect-the-micro-multinational-scaling-global-enterprise-without-headcount-drag/ /blog/operational-capacity-architecture-decoupling-headcount-b2b-scale/ 301',
   '/blog/architect-the-micro-multinational-scaling-global-enterprise-without-headcount-drag /blog/operational-capacity-architecture-decoupling-headcount-b2b-scale/ 301',
+  // A common misspelling of agents.txt.
+  '/agent.txt /agents.txt 301',
   // Permanent redirects from slashless addresses (generated from the built pages).
   ...slashRedirects,
   // The old hand-written sitemap address. Search engines may still have it on file.
