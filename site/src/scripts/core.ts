@@ -2,6 +2,8 @@
  * Site-wide behavior. Every feature is an enhancement: the page is complete and
  * readable before this runs, and nothing here blocks first paint.
  */
+import { linkParts, type ChatLink } from './chat-links';
+
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
@@ -72,12 +74,32 @@ type Turn = { role: 'user' | 'assistant'; content: string };
 let history: Turn[] = [];
 let sending = false;
 
+const calendars: Record<string, string> = JSON.parse(panel?.dataset.calendars ?? '{}');
+
+const chatLink = ({ href, label }: ChatLink) => {
+  const a = document.createElement('a');
+  a.href = href;
+  a.className = 'font-semibold underline underline-offset-2';
+  a.textContent = label;
+  // Pages open in a new tab, so the conversation stays open in this one.
+  if (href.startsWith('https:')) {
+    a.target = '_blank';
+    a.rel = 'noopener';
+    const note = document.createElement('span');
+    note.className = 'sr-only';
+    note.textContent = ` ${panel?.dataset.newTab ?? ''}`;
+    a.append(note);
+  }
+  return a;
+};
+
 const bubble = (content: string, mine: boolean) => {
   const p = document.createElement('p');
   p.className = mine
-    ? 'ml-auto max-w-[85%] whitespace-pre-wrap rounded-2xl rounded-tr-sm bg-brand px-4 py-3 text-sm leading-relaxed text-on-brand'
-    : 'max-w-[85%] whitespace-pre-wrap rounded-2xl rounded-tl-sm bg-surface px-4 py-3 text-sm leading-relaxed';
-  p.textContent = content;
+    ? 'ml-auto max-w-[85%] wrap-anywhere whitespace-pre-wrap rounded-2xl rounded-tr-sm bg-brand px-4 py-3 text-sm leading-relaxed text-on-brand'
+    : 'max-w-[85%] wrap-anywhere whitespace-pre-wrap rounded-2xl rounded-tl-sm bg-surface px-4 py-3 text-sm leading-relaxed';
+  if (mine) p.textContent = content;
+  else p.append(...linkParts(content, calendars).map((part) => (typeof part === 'string' ? part : chatLink(part))));
   log?.append(p);
   if (log) log.scrollTop = log.scrollHeight;
   return p;
