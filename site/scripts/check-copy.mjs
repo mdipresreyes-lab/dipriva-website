@@ -28,7 +28,13 @@ const banned = rules.bannedTerms.map((t) => ({ label: t.label, re: new RegExp(`\
 
 const socialRules = path.resolve(repo, '..', 'dipriva-social', 'config', 'brand-rules.json');
 if (fs.existsSync(socialRules)) {
-  const theirs = JSON.parse(fs.readFileSync(socialRules, 'utf8')).bannedTerms.map((t) => t.pattern).sort().join('|');
+  // Rules with a `since` date apply to new social posts only. Older blog posts here use some of
+  // those words, so they stay out of this gate.
+  const theirs = JSON.parse(fs.readFileSync(socialRules, 'utf8'))
+    .bannedTerms.filter((t) => t.since === undefined)
+    .map((t) => t.pattern)
+    .sort()
+    .join('|');
   const ours = rules.bannedTerms.map((t) => t.pattern).sort().join('|');
   if (theirs !== ours) console.log('note: config/brand-rules.json differs from dipriva-social; copy the bannedTerms across.');
 }
