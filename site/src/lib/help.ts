@@ -31,6 +31,8 @@ type Services = {
   items: Service[];
   care: string;
   rules: { h2: string; items: { title: string; body: string }[] };
+  /** The wording Manuel approved on 2026-12-23, scoped to current clients. Kept on the site for TikTok's app review. */
+  studio: { title: string; body: string; cta: string };
   faq: { h2: string; items: { q: string; a: string }[] };
   closing: { h2: string; body: string };
 };
@@ -177,6 +179,11 @@ export const servicesCopy: Record<Lang, Services> = {
         { title: 'You see the work before it starts.', body: 'We put what we’ll do in writing, and nothing begins until you say yes.' },
       ],
     },
+    studio: {
+      title: 'Dipriva Studio: TikTok content you approve',
+      body: 'For clients we already work with. Dipriva prepares your TikTok videos. You review each one in your own private workspace and decide what posts. Delivered in English and Spanish.',
+      cta: 'See Dipriva Studio',
+    },
     faq: {
       h2: 'Questions about working with us.',
       items: [
@@ -251,6 +258,11 @@ export const servicesCopy: Record<Lang, Services> = {
         { title: 'Una persona queda a cargo de la IA.', body: 'Puede redactar, clasificar y recordar. Tú decides qué envía sola.' },
         { title: 'Ves el trabajo antes de que empiece.', body: 'Ponemos por escrito lo que haremos, y nada empieza hasta que digas que sí.' },
       ],
+    },
+    studio: {
+      title: 'Dipriva Studio: contenido de TikTok que tú apruebas',
+      body: 'Para clientes con los que ya trabajamos. Dipriva prepara tus videos de TikTok. Tú revisas cada uno en tu propio espacio de trabajo privado y decides qué se publica. Servicio en inglés y en español.',
+      cta: 'Ver Dipriva Studio',
     },
     faq: {
       h2: 'Preguntas sobre trabajar con nosotros.',

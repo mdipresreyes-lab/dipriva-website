@@ -3,7 +3,7 @@ import Icon from './Icon.astro';
 import { copy, type Lang } from '../lib/copy';
 import { ways } from '../lib/offer';
 import { westMichiganPath } from '../lib/westMichigan';
-import { ADDRESS, CONTACT_EMAIL, FACEBOOK_URL, INSTAGRAM_URL, LEGAL_NAME, LINKEDIN_COMPANY, homePath, paths } from '../lib/site';
+import { ADDRESS, CONTACT_EMAIL, FACEBOOK_URL, INSTAGRAM_URL, LEGAL_NAME, LINKEDIN_COMPANY, STUDIO_URL, homePath, paths } from '../lib/site';
 
 interface Props {
   lang: Lang;
@@ -21,6 +21,7 @@ const company = [
   { label: f.company.blog, href: paths.blog[lang] },
   { label: f.company.freeTools, href: paths.freeTools[lang] },
   { label: f.company.westMichigan, href: westMichiganPath(lang) },
+  { label: 'Dipriva Studio', href: STUDIO_URL },
   { label: f.company.privacy, href: paths.privacy[lang] },
 ];
 ---

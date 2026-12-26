@@ -16,6 +16,8 @@ export const BOOKING_URLS: Record<Lang, string> = {
 /** The one LinkedIn company URL: footer, company page and Organization sameAs all read this constant. */
 export const LINKEDIN_COMPANY = 'https://www.linkedin.com/company/112996520';
 export const LINKEDIN_FOUNDER = 'https://www.linkedin.com/in/manueldipres/';
+/** Dipriva Studio, the client review and approval workspace for TikTok (separate Worker). */
+export const STUDIO_URL = 'https://studio.dipriva.com';
 
 export const homePath = (lang: Lang) => (lang === 'es' ? '/es/' : '/');
 
