@@ -3,10 +3,11 @@
  * live page (client/src/pages/Privacy.tsx). LinkedIn and Meta review this text
  * for app approval: do not drop, soften or add obligations.
  *
- * One change from the live text (2026-10-12), reworded 2026-10-21 with Manuel's
- * approval: social posts may be drafted with AI, pass automated brand and
- * compliance checks, and are reviewed by staff, who can hold or veto before
- * publication. The one sentence that describes it carries `approval`.
+ * One change from the live text (2026-10-12), reworded 2026-10-21 and again
+ * 2026-12-26 with Manuel's approval: social posts may be drafted with AI and pass
+ * automated brand and compliance checks, and staff can hold or veto them before
+ * publication. It no longer says staff reviews each post, because scheduled posts
+ * go out on the automatic checks. The sentence that describes it carries `approval`.
  *
  * One addition (2026-10-13), approved the same day: one paragraph on Microsoft
  * Bookings, which collects the name, email and phone a visitor enters.
@@ -14,7 +15,7 @@
  * One addition (2026-12-23), approved by Manuel the same day: the Dipriva Studio
  * section on client content.
  *
- * Changes of 2026-12-26 that wait for Manuel's approval: "strategy session" became
+ * Changes of 2026-12-26, approved by Manuel the same day: "strategy session" became
  * "Tools Check" in two places, and the Owner Workshop list has its own section.
  */
 import type { Lang } from './copy';
@@ -194,7 +195,7 @@ export const privacy: Record<Lang, Policy> = {
             kind: 'p',
             text: 'When an authorized Dipriva administrator connects a Dipriva account to this tool, the platform asks the administrator to approve specific permissions. We use those permissions to publish content we have prepared to Dipriva’s own pages and profiles.',
             approval:
-              'Social posts may be drafted with AI. Each post passes automated brand and compliance checks, and staff reviews it and can hold or veto before it is published.',
+              'Social posts may be drafted with AI. Each post passes automated brand and compliance checks, and staff can hold or veto it before it is published.',
           },
           { kind: 'p', text: 'What this means for you:' },
           {
@@ -504,7 +505,7 @@ export const privacy: Record<Lang, Policy> = {
             kind: 'p',
             text: 'Cuando un administrador autorizado de Dipriva conecta una cuenta de Dipriva a esta herramienta, la plataforma solicita al administrador que apruebe permisos específicos. Utilizamos esos permisos para publicar el contenido que hemos preparado en las páginas y perfiles propios de Dipriva.',
             approval:
-              'Las publicaciones en redes sociales pueden redactarse con IA. Cada publicación supera controles automatizados de marca y cumplimiento, y el personal la revisa y puede detenerla o vetarla antes de su difusión.',
+              'Las publicaciones en redes sociales pueden redactarse con IA. Cada publicación supera controles automatizados de marca y cumplimiento, y el personal puede detenerla o vetarla antes de su difusión.',
           },
           { kind: 'p', text: 'Lo que esto significa para usted:' },
           {
