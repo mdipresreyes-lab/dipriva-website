@@ -5,7 +5,7 @@ import Icon from '../Icon.astro';
 import ShareButtons from './ShareButtons.astro';
 import { blogCopy, copy } from '../../lib/copy';
 import type { Lang } from '../../lib/copy';
-import { blogIndexPath, clusterLabel, isoDay, postPath } from '../../lib/blog';
+import { blogIndexPath, clusterLabel, isoDay, postPath, readNext } from '../../lib/blog';
 import type { Post } from '../../lib/blog';
 import { FOUNDER_ID, ORG_ID, absolute, formatDate, homePath, paths, readingMinutes } from '../../lib/site';
 
@@ -51,10 +51,7 @@ const pair = counterpart
   : undefined;
 const switchTo = pair ?? { en: lang === 'en' ? postPath('en', post.id) : blogIndexPath('en'), es: lang === 'es' ? postPath('es', post.id) : blogIndexPath('es') };
 
-const related = posts
-  .filter((p) => p.id !== post.id)
-  .sort((a, z) => Number(z.data.cluster === d.cluster) - Number(a.data.cluster === d.cluster) || z.data.date.getTime() - a.data.date.getTime())
-  .slice(0, 3);
+const related = readNext(posts, d.cluster, post.id);
 
 
 const schema = [

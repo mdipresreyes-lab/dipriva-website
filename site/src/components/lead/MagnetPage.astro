@@ -5,7 +5,7 @@ import Closing from '../parts/Closing.astro';
 import Questions from '../parts/Questions.astro';
 import LeadForm from './LeadForm.astro';
 import { copy, type Lang } from '../../lib/copy';
-import { getPosts, postPath } from '../../lib/blog';
+import { getPosts, postPath, readNext } from '../../lib/blog';
 import { magnetLabels, type Magnet } from '../../lib/magnets';
 import { ORG_ID, absolute, breadcrumbs, faqPage, formatDate, homePath, paths, readingMinutes, webPage } from '../../lib/site';
 
@@ -21,7 +21,7 @@ const t = copy[lang];
 const p = m.preview;
 const home = lang === 'es' ? 'Inicio' : 'Home';
 
-const related = (await getPosts(lang)).filter((post) => post.data.cluster === magnet.cluster).slice(0, 3);
+const related = readNext(await getPosts(lang), magnet.cluster);
 
 const schema = [
   webPage(m.path, m, lang, { abstract: m.summary, mainEntity: { '@id': `${absolute(magnet.en.path)}#tool` } }),
