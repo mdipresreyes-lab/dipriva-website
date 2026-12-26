@@ -1,7 +1,7 @@
-# dipriva.com rebuild (Astro)
+# dipriva.com (Astro)
 
-The redesigned site, built as a static Astro project next to the current app. Nothing here
-deploys yet: the live site still builds from the repo root on pushes to `main`.
+The live site, https://www.dipriva.com, as a static Astro project. A merge to `main` that touches
+`site/` or `content/blog/` deploys it. The React app in the repo root is only the rollback copy.
 
 ## Run it
 
@@ -21,12 +21,18 @@ Node 22.12 or newer.
 
 | Area | Where |
 |---|---|
-| Copy, English and Spanish (formal usted), approved figures only | `src/lib/copy.ts` |
-| Organization, founder and website JSON-LD, URL helpers | `src/lib/site.ts` |
-| Palette tokens, light and dark themes, motion primitives | `src/styles/global.css` |
+| Homepage, header, footer, chat and blog words, English and Spanish (tú) | `src/lib/copy.ts` |
+| The offer in the approved words: button, five answers, three ways, reply promise | `src/lib/offer.ts` |
+| One words file per page: Tools Check, Solutions and Services, Workshop, About, West Michigan | `src/lib/toolsCheck.ts`, `help.ts`, `workshop.ts`, `about.ts`, `westMichigan.ts` |
+| Free worksheets: pages, downloads and the lead Worker's addresses | `src/lib/magnets.ts` |
+| Addresses, organization, founder, service and page JSON-LD, link helpers | `src/lib/site.ts` |
+| Pages that moved: one list for redirects, links in posts and the blog gate | `src/lib/internalLinks.mjs` |
+| Palette tokens, light and dark themes, form and motion styles | `src/styles/global.css` |
 | Homepage sections | `src/components/home/` |
+| Blocks every inside page shares (hero, buttons, questions, closing) | `src/components/parts/` |
 | Hero flow field (canvas, starts after load, pauses offscreen) | `src/scripts/flowfield.ts` |
-| Theme toggle, reveal, spotlight, count-up, Lea demo | `src/scripts/core.ts` |
+| Theme toggle, reveal, language switch, Lea | `src/scripts/core.ts` |
+| Download form and Owner Workshop form, both sent to the `dipriva-leads` Worker | `src/scripts/lead-form.ts`, `workshop-form.ts` |
 | Blog loader for `../content/blog/*.md` (lenient frontmatter, published gate) | `src/content.config.ts` |
 | Blog index and post template (TOC, BlogPosting and breadcrumb schema) | `src/pages/blog/` |
 | robots.txt per environment | `src/pages/robots.txt.ts` |
@@ -40,5 +46,8 @@ Node 22.12 or newer.
 - Lead magnet URLs (`/startup/`, `/strategy/`, `/ai-automation/`) and `/schedule/` stay where
   social posts link to them.
 - No em dashes and no banned terms (`dipriva-social/config/brand-rules.json`).
+- No prices, no promised results, no client figures and no company size anywhere, structured data included.
+- One main button on every page: Book a free Tools Check, to `/schedule/` or `/es/agendar/`.
+- When one language changes, the other changes in the same pull request.
 - Lea always says it is an AI assistant.
 - `llms.txt` and `agents.txt` say what the pages say. Change them in the same pull request as the page.
