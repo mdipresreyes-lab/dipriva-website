@@ -1,0 +1,19 @@
+---
+/** Wave lines along the bottom edge of a navy card. Decoration only. */
+const d = Array.from({ length: 8 }, (_, i) => {
+  const y = 34 + i * 15;
+  const a = 20 - i * 1.6;
+  const n = (v: number) => Math.round(v);
+  return `M0 ${n(y + a)}C190 ${n(y - a)} 330 ${n(y - a)} 560 ${n(y + 4)}S900 ${n(y + a + 8)} 1160 ${n(y - a / 2)}`;
+}).join('');
+---
+
+<svg
+  class="pointer-events-none absolute inset-x-0 bottom-0 h-[150px] w-full text-on-band opacity-[0.14]"
+  viewBox="0 0 1160 160"
+  preserveAspectRatio="none"
+  fill="none"
+  aria-hidden="true"
+>
+  <path d={d} stroke="currentColor" stroke-width="1"></path>
+</svg>

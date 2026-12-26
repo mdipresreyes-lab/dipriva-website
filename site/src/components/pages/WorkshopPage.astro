@@ -1,0 +1,86 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../Icon.astro';
+import Closing from '../parts/Closing.astro';
+import PageHero from '../parts/PageHero.astro';
+import Questions from '../parts/Questions.astro';
+import TurnOnSheet from '../parts/TurnOnSheet.astro';
+import WorkshopForm from '../workshop/WorkshopForm.astro';
+import { copy, type Lang } from '../../lib/copy';
+import { workshop } from '../../lib/workshop';
+import { LINKEDIN_FOUNDER, breadcrumbs, faqPage, paths, serviceNode, webPage } from '../../lib/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const c = workshop[lang];
+const path = paths.workshop[lang];
+// No Event in the data until a date and a place are set.
+const schema = [
+  webPage(path, c.meta, lang),
+  serviceNode('workshop', c.crumb === 'Taller' ? 'Taller para Dueños de Negocio' : 'Owner Workshop', c.meta.description, lang, path),
+  faqPage(path, c.faq.items, lang),
+  breadcrumbs(lang, [{ label: c.crumb, path }]),
+];
+---
+
+<Base lang={lang} title={c.meta.title} description={c.meta.description} alternate={paths.workshop} schema={schema} hideMobileCta>
+  <PageHero lang={lang} id="workshop-title" crumbs={[{ label: c.crumb }]} line={c.line} h1={c.h1} sub={c.sub}>
+    <p class="mt-6 text-[1.02rem] leading-relaxed text-muted">
+      {c.teacher.before}<a
+        href={LINKEDIN_FOUNDER}
+        target="_blank"
+        rel="noopener"
+        class="font-semibold text-ink underline underline-offset-4 hover:no-underline"
+        >{c.teacher.name}<span class="sr-only">{' '}{copy[lang].newTab}</span></a
+      >{c.teacher.after}
+    </p>
+    <section id="list" slot="aside" class="card relative scroll-mt-24 p-6 shadow-[var(--shadow)] sm:p-8" aria-labelledby="list-title">
+      <h2 id="list-title" class="font-display text-[1.6rem] leading-tight font-semibold">{c.form.heading}</h2>
+      <div class="mt-5"><WorkshopForm lang={lang} /></div>
+    </section>
+  </PageHero>
+
+  <section class="py-16 lg:py-24" aria-labelledby="room-title">
+    <div class="container-x">
+      <h2 id="room-title" class="h2 reveal">{c.room.h2}</h2>
+      <ol class="mt-9 grid gap-px overflow-hidden rounded-[20px] border border-line bg-line md:grid-cols-3">
+        {
+          c.room.steps.map((step, i) => (
+            <li class="bg-paper-raised p-6 sm:p-7">
+              <span class="grid size-8 place-content-center rounded-full bg-brand text-sm font-semibold text-on-brand" aria-hidden="true">{i + 1}</span>
+              <h3 class="mt-4 font-display text-[1.45rem] leading-tight font-semibold">{step.title}</h3>
+              <p class="mt-3 leading-relaxed text-muted">{step.body}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="bg-surface py-20 lg:py-28" aria-labelledby="take-title">
+    <div class="container-x grid items-center gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20">
+      <div class="reveal order-last lg:order-first"><TurnOnSheet lang={lang} /></div>
+      <div>
+        <h2 id="take-title" class="h2 reveal">{c.take.h2}</h2>
+        <p class="lede reveal mt-5 max-w-[56ch]" style="--d: 60ms">{c.take.body}</p>
+        <h3 class="reveal mt-10 font-display text-[1.6rem] leading-tight font-semibold">{c.bring.h2}</h3>
+        <ul class="reveal mt-4 border-b border-line">
+          {
+            c.bring.items.map((item) => (
+              <li class="flex gap-3 border-t border-line py-4 leading-relaxed">
+                <Icon name="check" size={18} class="mt-1 shrink-0" />
+                {item}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <Questions lang={lang} id="questions" h2={c.faq.h2} items={c.faq.items} action={{ label: c.form.submit, href: '#list' }} />
+  <Closing lang={lang} id="closing-title" h2={c.closing.h2} body={c.closing.body} />
+</Base>

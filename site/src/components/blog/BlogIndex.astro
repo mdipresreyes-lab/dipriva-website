@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Icon from '../Icon.astro';
+import Waves from '../parts/Waves.astro';
 import { blogCopy } from '../../lib/copy';
 import type { Lang } from '../../lib/copy';
 import { blogIndexPath, clusterLabel, getPosts, isoDay, postPath } from '../../lib/blog';
@@ -49,7 +50,7 @@ const schema = [
   <section class="relative overflow-hidden border-b border-line">
     <div class="grid-paper grid-fade pointer-events-none absolute inset-0" aria-hidden="true"></div>
     <div class="container-x relative pt-16 pb-14 lg:pt-24 lg:pb-20">
-      <nav aria-label="Breadcrumb" class="text-sm text-muted">
+      <nav aria-label={lang === 'es' ? 'Ruta de navegación' : 'Breadcrumb'} class="text-sm text-muted">
         <ol class="flex items-center gap-2">
           <li><a href={homePath(lang)} class="hover:text-ink">{b.home}</a></li>
           <li aria-hidden="true">/</li>
@@ -59,7 +60,7 @@ const schema = [
       <h1 class="display mt-8 max-w-[18ch] text-[clamp(2.4rem,5.4vw,4.6rem)]">{b.h1}</h1>
       <p class="lede mt-6 max-w-[56ch]">{b.intro}</p>
 
-      <div class="blog-filters mt-10 flex flex-wrap gap-2" role="group" aria-label={lang === 'es' ? 'Filtrar por tema' : 'Filter by topic'} hidden>
+      <div class="blog-filters mt-10 flex flex-wrap gap-2" role="group" aria-label={b.filter} hidden>
         <button type="button" class="chip" data-filter="all" aria-pressed="true">{b.all}</button>
         {
           clusters.map((c) => (
@@ -79,10 +80,8 @@ const schema = [
           <article class="post-card card spotlight reveal group grid overflow-hidden lg:grid-cols-2" data-cluster={featured.data.cluster}>
             <div class="band relative min-h-56 overflow-hidden">
               <div class="grid-paper absolute inset-0" aria-hidden="true" />
-              <p class="absolute bottom-6 left-6 font-display text-[clamp(4rem,9vw,7rem)] leading-none font-semibold text-on-band/15" aria-hidden="true">
-                {featured.data.cluster.split(' ').map((w) => w[0]).join('')}
-              </p>
-              <span class="absolute top-6 left-6 rounded-full border border-line px-3 py-1 text-xs font-semibold tracking-wide text-on-band">
+              <Waves />
+              <span class="absolute top-6 left-6 rounded-full border border-line px-3 py-1 text-sm font-semibold text-on-band">
                 {clusterLabel(lang, featured.data.cluster)}
               </span>
             </div>
@@ -109,8 +108,8 @@ const schema = [
         {
           rest.map((post, i) => (
             <article class="post-card card spotlight reveal group flex flex-col p-7" style={`--d: ${(i % 3) * 80}ms`} data-cluster={post.data.cluster}>
-              <div class="flex items-center justify-between gap-3 text-xs text-muted">
-                <span class="rounded-full border border-line px-3 py-1 font-semibold tracking-wide">{clusterLabel(lang, post.data.cluster)}</span>
+              <div class="flex items-center justify-between gap-3 text-[0.85rem] text-muted">
+                <span class="rounded-full border border-line px-3 py-1 font-semibold">{clusterLabel(lang, post.data.cluster)}</span>
                 <span>
                   {readingMinutes(post.data.words)} {b.minRead}
                 </span>

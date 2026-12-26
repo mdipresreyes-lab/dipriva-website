@@ -133,37 +133,6 @@
     top: 12px;
   }
 
-  .eyebrow {
-    font-size: 0.75rem;
-    line-height: 1.4;
-    font-weight: 600;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-
-  .section-label {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-  .section-label .num {
-    font-variant-numeric: tabular-nums;
-    color: var(--ink);
-  }
-  .section-label::before {
-    content: "";
-    width: 40px;
-    height: 2px;
-    background: currentColor;
-    opacity: 0.7;
-  }
-
   .display {
     font-family: var(--font-display);
     font-weight: 600;
@@ -312,10 +281,6 @@
     --spot: rgb(245 245 220 / 0.07);
     --focus: #e8e4d9;
   }
-  .band .section-label .num {
-    color: var(--on-band);
-  }
-
   /* Highlighter swipe behind the italic phrase in the hero headline. */
   .swipe {
     font-style: italic;
@@ -400,205 +365,65 @@
     }
   }
 
-  /* Marquee of the businesses Dipriva is built for. */
-  .marquee {
-    overflow: hidden;
-    mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
-  }
-  .marquee-track {
-    display: flex;
-    width: max-content;
-    gap: 3rem;
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .marquee-track {
-      animation: marquee 38s linear infinite;
-    }
-    .marquee:hover .marquee-track,
-    .marquee:focus-within .marquee-track {
-      animation-play-state: paused;
-    }
-  }
-  @keyframes marquee {
-    to {
-      transform: translateX(calc(-50% - 1.5rem));
-    }
-  }
-
-  /* Lever network pulses travelling into the roadmap hub. */
-  .lever-link {
-    stroke: var(--line-strong);
-    stroke-width: 1.25;
-  }
-  .lever-pulse {
-    stroke: var(--ink);
-    stroke-width: 2.5;
-    stroke-linecap: round;
-    stroke-dasharray: 6 94;
-    stroke-dashoffset: 100;
-    opacity: 0.85;
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .lever-pulse {
-      animation: pulse-in 3.2s cubic-bezier(0.45, 0, 0.25, 1) infinite;
-      animation-delay: var(--d, 0s);
-    }
-  }
-  @keyframes pulse-in {
-    0% {
-      stroke-dashoffset: 100;
-      opacity: 0;
-    }
-    12% {
-      opacity: 0.9;
-    }
-    80% {
-      opacity: 0.9;
-    }
-    100% {
-      stroke-dashoffset: 6;
-      opacity: 0;
-    }
-  }
-  .lever-node circle {
-    fill: var(--paper-raised);
-    stroke: var(--line-strong);
-    stroke-width: 1.25;
-    transition:
-      fill 0.3s ease,
-      stroke 0.3s ease;
-  }
-  .lever-node text {
-    fill: var(--ink);
-    font-family: var(--font-sans);
-    font-size: 11.5px;
-    font-weight: 600;
-    letter-spacing: 0.02em;
-  }
-  .hub-ring {
-    fill: none;
-    stroke: var(--line-strong);
-    stroke-dasharray: 3 5;
-    transform-origin: 200px 200px;
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .hub-ring {
-      animation: spin 40s linear infinite;
-    }
-  }
-  @keyframes spin {
-    to {
-      transform: rotate(360deg);
-    }
-  }
-
-  /* Pipeline token moving through each gate of the publishing system. */
-  .gate {
-    transition:
-      background-color 0.4s ease,
-      border-color 0.4s ease;
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .pipeline .gate {
-      animation: gate-glow 9s ease-in-out infinite;
-      animation-delay: calc(var(--i) * 1.5s);
-    }
-  }
-  @keyframes gate-glow {
-    0%,
-    100% {
-      border-color: var(--line);
-    }
-    6%,
-    14% {
-      border-color: rgb(245 245 220 / 0.7);
-      background-color: rgb(245 245 220 / 0.06);
-    }
-    20% {
-      border-color: var(--line);
-      background-color: transparent;
-    }
-  }
-  .gate-check {
-    opacity: 0.35;
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .pipeline .gate-check {
-      animation: check-on 9s ease-in-out infinite;
-      animation-delay: calc(var(--i) * 1.5s);
-    }
-  }
-  @keyframes check-on {
-    0%,
-    100% {
-      opacity: 0.35;
-    }
-    8%,
-    16% {
-      opacity: 1;
-    }
-    24% {
-      opacity: 0.35;
-    }
-  }
-
-  /* Clarity Check dial. */
-  .dial-track {
-    stroke: var(--line);
-  }
-  .dial-value {
-    stroke: var(--ink);
-    transition: stroke-dashoffset 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
-  }
-  .choice {
+  /* Public forms: the worksheet downloads and the Owner Workshop list. */
+  .pick {
     display: flex;
     align-items: flex-start;
     gap: 12px;
-    padding: 14px 16px;
+    padding: 12px 14px;
     border: 1px solid var(--line);
     border-radius: 14px;
     cursor: pointer;
+    line-height: 1.45;
     transition:
       border-color 0.2s ease,
-      background-color 0.2s ease,
-      transform 0.2s ease;
+      background-color 0.2s ease;
   }
-  .choice:hover {
+  .pick:hover {
     border-color: var(--line-strong);
   }
-  .choice:has(input:checked) {
+  .pick:has(input:checked) {
     border-color: var(--ink);
-    background: var(--paper-raised);
+    background: var(--surface);
   }
-  .choice:has(input:focus-visible) {
+  .pick:has(input:focus-visible) {
     outline: 2px solid var(--focus);
     outline-offset: 2px;
   }
-  .choice input {
-    appearance: none;
-    flex: none;
-    width: 18px;
-    height: 18px;
-    margin-top: 2px;
-    border: 1.5px solid var(--line-strong);
-    border-radius: 50%;
-    display: grid;
-    place-content: center;
+  .pick input {
+    margin-top: 3px;
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    accent-color: var(--brand);
   }
-  .choice input::before {
-    content: "";
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--ink);
-    transform: scale(0);
-    transition: transform 0.2s ease;
+  .field {
+    width: 100%;
+    border: 1px solid var(--line-strong);
+    border-radius: 12px;
+    background: var(--paper);
+    color: var(--ink);
+    padding: 12px 14px;
+    font-size: 1rem;
   }
-  .choice input:checked {
-    border-color: var(--ink);
+  .field:focus {
+    outline: 2px solid var(--focus);
+    outline-offset: 1px;
+    border-color: transparent;
   }
-  .choice input:checked::before {
-    transform: scale(1);
+  .form-error {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #9b2c2c;
+  }
+  .form-error:empty {
+    display: none;
+  }
+  [data-theme="dark"] .form-error {
+    color: #f4a7a7;
+  }
+  html:not(.js) .js-only {
+    display: none;
   }
 
   /* FAQ with animated open and close where the browser supports it. */

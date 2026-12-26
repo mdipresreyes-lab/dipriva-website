@@ -24,15 +24,20 @@ export async function counterpartOf(post: Post): Promise<Post | undefined> {
 }
 
 /**
- * Topic labels. Posts in both languages carry the same `cluster` key (English), so topics group
- * across languages and each page shows the label in its own language.
+ * Topic labels. Posts in both languages carry the same `cluster` key, so topics group across
+ * languages. The keys are the old service names and stay in the files (both the gate and the
+ * free worksheet at the end of each post read them); visitors only ever see these labels.
  */
 const clusterLabels: Record<Lang, Record<string, string>> = {
-  en: {},
+  en: {
+    'Corporate Strategy': 'Pricing and sales',
+    'Startup Operations': 'Daily work',
+    'AI and Automation': 'AI at work',
+  },
   es: {
-    'Corporate Strategy': 'Estrategia corporativa',
-    'Startup Operations': 'Operaciones de startups',
-    'AI and Automation': 'IA y automatización',
+    'Corporate Strategy': 'Precios y ventas',
+    'Startup Operations': 'Trabajo diario',
+    'AI and Automation': 'IA en el trabajo',
   },
 };
 export const clusterLabel = (lang: Lang, cluster: string) => clusterLabels[lang][cluster] ?? cluster;

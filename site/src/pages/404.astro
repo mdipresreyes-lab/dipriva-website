@@ -1,25 +1,22 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
-import { IS_PRODUCTION } from '../lib/site';
-
-const heading = IS_PRODUCTION ? 'This page does not exist.' : 'This page is not in the prototype yet.';
-const body = IS_PRODUCTION
-  ? 'The link may be outdated. The homepage and the insights library are one click away.'
-  : 'The full build carries every current URL, including service pages, tools and the schedule page. Return to the homepage to keep reviewing.';
+import { paths } from '../lib/site';
 ---
 
-<Base lang="en" title="Page not found | Dipriva" description="The page you requested was not found.">
+<Base lang="en" title="Page not found | Dipriva" description="The page you asked for was not found." noindex>
   <section class="relative overflow-hidden">
     <div class="grid-paper grid-fade pointer-events-none absolute inset-0" aria-hidden="true"></div>
-    <div class="container-x relative py-28 lg:py-40">
-      <p class="eyebrow">404</p>
-      <h1 class="display mt-6 max-w-[16ch] text-[clamp(2.4rem,5.6vw,4.6rem)]">{heading}</h1>
-      <p class="lede mt-6 max-w-[54ch]">{body}</p>
-      <div class="mt-10 flex flex-wrap gap-3">
+    <div class="container-x relative py-24 lg:py-36">
+      <h1 class="display max-w-[16ch] text-[clamp(2.4rem,5.6vw,4.6rem)]">This page <span class="swipe">isn’t here.</span></h1>
+      <p class="lede mt-6 max-w-[54ch]">The link may be old. Go back to the homepage, or see how the free Tools Check works.</p>
+      <div class="mt-8 flex flex-wrap gap-3">
         <a href="/" class="btn btn-primary">Back to the homepage <Icon name="arrow" size={18} class="arrow" /></a>
-        <a href="/blog/" class="btn btn-ghost">Browse insights</a>
+        <a href={paths.toolsCheck.en} class="btn btn-ghost">See the Tools Check</a>
       </div>
+      <p class="mt-10 max-w-[54ch] leading-relaxed text-muted" lang="es">
+        Esta página no existe. <a href="/es/" class="font-semibold text-ink underline underline-offset-4">Ir al inicio en español</a>
+      </p>
     </div>
   </section>
 </Base>

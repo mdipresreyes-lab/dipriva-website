@@ -1,184 +1,106 @@
 ---
+/**
+ * The schedule page. One path, not two: the calendar. The old request form is gone, and an owner
+ * who would rather write gets the email address and the reply promise.
+ */
 import Base from '../../layouts/Base.astro';
 import Icon from '../Icon.astro';
-import { type Lang } from '../../lib/copy';
-import { ORG_ID, WEBSITE_ID, absolute, homePath, paths, BOOKING_URL, CONTACT_EMAIL } from '../../lib/site';
+import PageHero from '../parts/PageHero.astro';
+import { copy, type Lang } from '../../lib/copy';
+import { OTHER_LANGUAGE_CTA, REPLY_PROMISE } from '../../lib/offer';
+import { BOOKING_URLS, CONTACT_EMAIL, breadcrumbs, paths, schedulePath, webPage } from '../../lib/site';
 
 interface Props {
   lang: Lang;
 }
 
-/** Microsoft Forms request form, the same one the live /schedule page embeds. */
-const FORM_URL =
-  'https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=zkMAMxEb1U6oyZeD4vLkQhBR3cb14l5DvvK1DsDmhEdUNUdMRE9TNUJOT1ozOFpDVUZJUk5ORkFEUS4u&embed=true';
-const FALLBACK_EMAIL = CONTACT_EMAIL;
-
 const text = {
   en: {
     meta: {
-      title: 'Schedule a Strategy Session | Dipriva Consulting Group',
+      title: 'Book a Free Tools Check | Dipriva Consulting Group',
       description:
-        'Request a free 30-minute strategy session with Manuel Diprés. Get a reply within 2 business days and leave the session with the first constraint to remove.',
+        'Pick a time for a free 30-minute Tools Check with Manuel Diprés, online, in English or Spanish. Bring one tool and get the answer in writing.',
     },
-    home: 'Home',
-    crumb: 'Schedule',
-    h1: 'Schedule a 30-minute strategy session',
-    lede: 'A free working session with Manuel Diprés, in English or Spanish, to name the first constraint holding your company back.',
-    nextLabel: 'What happens next',
-    steps: [
-      { title: 'Pick a time or send a request.', body: 'Book a 30-minute slot now, or tell us about your company and what is slowing it down.' },
-      { title: 'Manuel confirms.', body: 'Bookings confirm at once. Requests get a reply within 2 business days.' },
-      { title: 'You meet for 30 minutes.', body: 'You leave with the first constraint to remove.' },
-    ],
-    bookLabel: 'Book a time',
-    bookTitle: 'Pick a 30-minute slot on Manuel’s calendar.',
-    bookBody: 'Microsoft Bookings shows open times in your time zone and sends the meeting invite.',
-    bookCta: 'Open the booking calendar',
-    newTab: '(opens in a new tab)',
-    formLabel: 'Or send a request',
-    iframeTitle: 'Strategy session request form',
-    fallback: "Can't load the form?",
-    fallbackLink: 'Email Manuel at',
-    consent:
-      'By submitting this form, you consent to Dipriva Consulting Group collecting and processing the information provided to contact you regarding your business needs. You may withdraw consent at any time.',
-    privacy: 'Privacy Policy',
+    crumb: 'Book',
+    line: 'Free, 30 minutes, online',
+    h1: ['Pick a time for your ', 'free Tools Check.'],
+    sub: 'You’ll meet Manuel on a video call and look at one tool together. The calendar shows open times in your time zone and sends you the invite.',
+    button: 'Pick a time',
+    ready: {
+      h2: 'What to have ready',
+      items: [
+        { title: 'One tool.', body: 'The one your customers reach you through: your email, booking page, customer list or job software. You name it when you book.' },
+        { title: 'You, signed in to it.', body: 'You share your screen. We never need your password.' },
+        { title: 'Nothing else.', body: 'You don’t need to know about AI, and there’s nothing to prepare.' },
+      ],
+    },
+    write: { h2: 'Rather write first?', to: 'Write to' },
   },
   es: {
     meta: {
-      title: 'Agende una sesión estratégica | Dipriva Consulting Group',
+      title: 'Agenda tu revisión gratuita | Dipriva Consulting Group',
       description:
-        'Solicite una sesión estratégica gratuita de 30 minutos con Manuel Diprés. Reciba respuesta en 2 días hábiles y termine la sesión con la primera restricción a eliminar.',
+        'Elige día y hora para tu Revisión de Herramientas Digitales gratuita con Manuel Diprés: 30 minutos, en línea, en español o en inglés, con respuesta por escrito.',
     },
-    home: 'Inicio',
     crumb: 'Agendar',
-    h1: 'Agende una sesión estratégica de 30 minutos',
-    lede: 'Una sesión de trabajo gratuita con Manuel Diprés, en inglés o en español, para identificar la primera restricción que frena a su empresa.',
-    nextLabel: 'Qué sigue',
-    steps: [
-      { title: 'Elija un horario o envíe una solicitud.', body: 'Reserve ahora 30 minutos, o cuéntenos sobre su empresa y lo que la está frenando.' },
-      {
-        title: 'Manuel confirma.',
-        body: 'Las reservas se confirman al instante. Las solicitudes reciben respuesta en un plazo de 2 días hábiles.',
-      },
-      { title: 'Nos reunimos durante 30 minutos.', body: 'Usted termina la sesión con la primera restricción a eliminar.' },
-    ],
-    bookLabel: 'Reserve un horario',
-    bookTitle: 'Elija 30 minutos en el calendario de Manuel.',
-    bookBody: 'Microsoft Bookings muestra los horarios disponibles en su zona horaria y le envía la invitación.',
-    bookCta: 'Abrir el calendario de reservas',
-    newTab: '(se abre en una pestaña nueva)',
-    formLabel: 'O envíe una solicitud',
-    iframeTitle: 'Formulario de solicitud de sesión estratégica',
-    fallback: '¿No carga el formulario?',
-    fallbackLink: 'Escriba a Manuel a',
-    consent:
-      'Al enviar este formulario, usted da su consentimiento a Dipriva Consulting Group para recopilar y procesar la información proporcionada con el fin de contactarle sobre sus necesidades empresariales. Puede retirar su consentimiento en cualquier momento.',
-    privacy: 'Política de privacidad',
+    line: 'Gratuita, 30 minutos, en línea',
+    h1: ['Elige día y hora para tu ', 'revisión gratuita.'],
+    sub: 'Te reúnes con Manuel por videollamada y ven juntos una de tus herramientas digitales. El calendario muestra los horarios disponibles en tu zona horaria y te envía la invitación.',
+    button: 'Elige día y hora',
+    ready: {
+      h2: 'Qué tener listo',
+      items: [
+        { title: 'Una herramienta.', body: 'Aquella por la que te escriben tus clientes: tu correo, tu página de citas, tu lista de clientes o el programa con que manejas tus trabajos. Nos dices cuál al agendar.' },
+        { title: 'Tu cuenta abierta.', body: 'Compartes tu pantalla. Nunca necesitamos tu contraseña.' },
+        { title: 'Nada más.', body: 'No tienes que saber de IA ni preparar nada.' },
+      ],
+    },
+    write: { h2: '¿Prefieres escribir primero?', to: 'Escribe a' },
   },
 } as const;
 
 const { lang } = Astro.props;
 const s = text[lang];
-const url = absolute(paths.schedule[lang]);
-
-const schema = [
-  {
-    '@type': 'WebPage',
-    '@id': `${url}#webpage`,
-    url,
-    name: s.meta.title,
-    description: s.meta.description,
-    inLanguage: lang,
-    isPartOf: { '@id': WEBSITE_ID },
-    about: { '@id': ORG_ID },
-  },
-  {
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: s.home, item: absolute(homePath(lang)) },
-      { '@type': 'ListItem', position: 2, name: s.crumb, item: url },
-    ],
-  },
-];
+const otherLang: Lang = lang === 'en' ? 'es' : 'en';
+const path = paths.schedule[lang];
+const schema = [webPage(path, s.meta, lang), breadcrumbs(lang, [{ label: s.crumb, path }])];
 ---
 
-<Base
-  lang={lang}
-  title={s.meta.title}
-  description={s.meta.description}
-  alternate={{ en: paths.schedule.en, es: paths.schedule.es }}
-  schema={schema}
-  hideMobileCta
->
-  <section class="relative overflow-hidden border-b border-line" aria-labelledby="schedule-title">
-    <div class="grid-paper grid-fade pointer-events-none absolute inset-0" aria-hidden="true"></div>
-    <div class="container-x relative pt-12 pb-14 lg:pt-16 lg:pb-16">
-      <nav aria-label="Breadcrumb" class="text-sm text-muted">
-        <ol class="flex flex-wrap items-center gap-2">
-          <li><a href={homePath(lang)} class="hover:text-ink">{s.home}</a></li>
-          <li aria-hidden="true">/</li>
-          <li aria-current="page" class="text-ink">{s.crumb}</li>
-        </ol>
-      </nav>
-      <h1 id="schedule-title" class="display mt-8 max-w-[18ch] text-[clamp(2.3rem,5vw,4.2rem)]">{s.h1}</h1>
-      <p class="lede mt-6 max-w-[60ch]">{s.lede}</p>
+<Base lang={lang} title={s.meta.title} description={s.meta.description} alternate={paths.schedule} schema={schema} hideMobileCta>
+  <PageHero lang={lang} id="schedule-title" crumbs={[{ label: s.crumb }]} line={s.line} h1={s.h1} sub={s.sub}>
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a href={BOOKING_URLS[lang]} target="_blank" rel="noopener" class="btn btn-primary">
+        {s.button}
+        <span class="sr-only">{copy[lang].newTab}</span>
+        <Icon name="arrow" size={18} class="arrow" />
+      </a>
+      <a href={schedulePath(otherLang)} hreflang={otherLang} lang={otherLang} class="btn btn-ghost">{OTHER_LANGUAGE_CTA[lang]}</a>
+    </div>
+  </PageHero>
 
-      <h2 class="eyebrow mt-12">{s.nextLabel}</h2>
-      <ol class="mt-5 grid gap-4 md:grid-cols-3">
+  <section class="py-16 lg:py-24" aria-labelledby="ready-title">
+    <div class="container-x">
+      <h2 id="ready-title" class="h2 reveal">{s.ready.h2}</h2>
+      <ul class="mt-9 grid gap-px overflow-hidden rounded-[20px] border border-line bg-line md:grid-cols-3">
         {
-          s.steps.map((step, i) => (
-            <li class="card flex flex-col p-6 sm:p-7">
-              <span class="font-display text-sm font-semibold text-muted italic">{String(i + 1).padStart(2, '0')}</span>
-              <h3 class="mt-3 font-display text-[1.3rem] leading-snug font-semibold">{step.title}</h3>
-              <p class="mt-2 leading-relaxed text-muted">{step.body}</p>
+          s.ready.items.map((item) => (
+            <li class="bg-paper-raised p-6 sm:p-7">
+              <Icon name="check" size={20} />
+              <h3 class="mt-4 font-display text-[1.4rem] leading-tight font-semibold">{item.title}</h3>
+              <p class="mt-3 leading-relaxed text-muted">{item.body}</p>
             </li>
           ))
         }
-      </ol>
+      </ul>
     </div>
   </section>
 
-  <section class="pt-14 lg:pt-20" aria-labelledby="schedule-book">
-    <div class="container-x max-w-[880px]">
-      <div class="band relative overflow-hidden rounded-[26px] p-8 sm:p-10">
-        <div class="grid-paper grid-fade pointer-events-none absolute inset-0" aria-hidden="true"></div>
-        <div class="relative">
-          <h2 id="schedule-book" class="eyebrow">{s.bookLabel}</h2>
-          <p class="mt-4 font-display text-[clamp(1.5rem,2.6vw,2rem)] leading-tight font-semibold">{s.bookTitle}</p>
-          <p class="mt-3 max-w-[52ch] leading-relaxed text-muted">{s.bookBody}</p>
-          <a href={BOOKING_URL} target="_blank" rel="noopener" class="btn btn-primary mt-7">
-            {s.bookCta}
-            <span class="sr-only">{s.newTab}</span>
-            <Icon name="arrow" size={18} class="arrow" />
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="py-14 lg:py-20" aria-labelledby="schedule-form">
-    <div class="container-x max-w-[880px]">
-      <h2 id="schedule-form" class="eyebrow">{s.formLabel}</h2>
-      <div class="card mt-5 overflow-hidden">
-        <iframe
-          title={s.iframeTitle}
-          src={FORM_URL}
-          loading="lazy"
-          allowfullscreen
-          class="block w-full border-0"
-          style="height: 820px; max-width: 100%;"></iframe>
-      </div>
-      <p class="mt-4 text-center text-sm text-muted">
-        {s.fallback}{' '}
-        {s.fallbackLink}{' '}
-        <a href={`mailto:${FALLBACK_EMAIL}`} class="font-semibold text-ink underline underline-offset-4">{FALLBACK_EMAIL}</a>
-      </p>
-      <p class="mx-auto mt-6 max-w-2xl text-center text-sm leading-relaxed text-muted">
-        {s.consent}{' '}
-        <a href={paths.privacy[lang]} class="inline-flex items-center gap-1 font-semibold text-ink underline underline-offset-4">
-          {s.privacy}
-          <Icon name="arrow" size={13} />
-        </a>
+  <section class="bg-surface py-16 lg:py-24" aria-labelledby="write-title">
+    <div class="container-x">
+      <h2 id="write-title" class="h2 reveal">{s.write.h2}</h2>
+      <p class="lede reveal mt-5 max-w-[62ch]" style="--d: 60ms">
+        {s.write.to} <a href={`mailto:${CONTACT_EMAIL}`} class="font-semibold text-ink underline underline-offset-4 hover:no-underline">{CONTACT_EMAIL}</a>.{' '}
+        {REPLY_PROMISE[lang]}
       </p>
     </div>
   </section>

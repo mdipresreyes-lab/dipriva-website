@@ -1,0 +1,50 @@
+---
+/** Questions on the right, headline and one button on the left. The first answer starts open. */
+import Icon from '../Icon.astro';
+import Actions from './Actions.astro';
+import type { Lang } from '../../lib/copy';
+
+interface Props {
+  lang: Lang;
+  id: string;
+  h2: string;
+  items: readonly { q: string; a: string }[];
+  /** Replaces the main button, for a page with its own action. */
+  action?: { label: string; href: string };
+}
+
+const { lang, id, h2, items, action } = Astro.props;
+---
+
+<section id={id} class="py-20 lg:py-28" aria-labelledby={`${id}-title`}>
+  <div class="container-x grid gap-10 lg:grid-cols-12 lg:gap-16">
+    <div class="lg:col-span-4">
+      <h2 id={`${id}-title`} class="h2 reveal">{h2}</h2>
+      {
+        action ? (
+          <a href={action.href} class="btn btn-primary reveal mt-8">
+            {action.label}
+            <Icon name="arrow" size={18} class="arrow" />
+          </a>
+        ) : (
+          <Actions lang={lang} class="reveal mt-8" />
+        )
+      }
+    </div>
+    <div class="faq lg:col-span-8">
+      {
+        items.map((item, i) => (
+          <details class="reveal border-b border-line first:border-t" style={`--d: ${i * 50}ms`} name={id} open={i === 0}>
+            <summary class="flex items-center justify-between gap-6 py-5 text-left">
+              <h3 class="font-display text-[clamp(1.15rem,1.7vw,1.4rem)] leading-snug font-semibold">{item.q}</h3>
+              <span class="plus grid size-9 shrink-0 place-content-center rounded-full border border-line">
+                <Icon name="plus" size={16} />
+              </span>
+            </summary>
+            <p class="max-w-[62ch] pb-6 leading-relaxed text-muted">{item.a}</p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>

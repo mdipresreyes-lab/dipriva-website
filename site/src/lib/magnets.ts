@@ -1,6 +1,5 @@
 import leadForm from './leadForm.json';
 import type { Lang } from './copy';
-import type { ServiceKey } from './services';
 import { IS_PRODUCTION } from './site';
 
 // leadForm.json is a byte copy of config/lead-form.json in dipriva-social. The
@@ -24,6 +23,9 @@ const TEST_SITE_KEY = '1x00000000000000000000AA';
 export const LEADS_ENDPOINT: string = IS_PRODUCTION
   ? PRODUCTION_ENDPOINT
   : (import.meta.env.PUBLIC_LEADS_ENDPOINT ?? '');
+
+/** The same Worker, the Owner Workshop list. */
+export const WORKSHOP_ENDPOINT: string = LEADS_ENDPOINT.replace(/\/lead$/, '/workshop');
 
 export const TURNSTILE_SITE_KEY: string = IS_PRODUCTION
   ? PRODUCTION_SITE_KEY
@@ -64,13 +66,12 @@ export interface MagnetCopy {
   name: string;
   title: string;
   description: string;
-  overline: string;
-  h1: string;
+  /** Headline: plain start, highlighted end. */
+  h1: readonly [string, string];
   intro: string;
   /** Answer-first summary for search and AI engines. */
   summary: string;
   formats: string;
-  insideHeading: string;
   inside: string[];
   formHeading: string;
   previewHeading: string;
@@ -81,8 +82,7 @@ export interface MagnetCopy {
 
 export interface Magnet {
   id: MagnetId;
-  service: ServiceKey;
-  /** Blog cluster whose posts relate to this tool. */
+  /** Blog cluster whose posts relate to this worksheet. */
   cluster: string;
   files: DownloadFile[];
   en: MagnetCopy;
@@ -98,15 +98,20 @@ const PDF_TYPE = 'application/pdf';
 const DOCX_TYPE = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
 const XLSX_TYPE = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
 
+/** What happens after the download, on the page and in the form. The Worker sets the reply date by the same rule. */
+export const AFTER_DOWNLOAD: Record<Lang, string> = {
+  en: 'Manuel reads every request himself and sends back one suggestion based on your picks. If you wrote by 3\u00a0p.m. on a business day, he answers the same day. If not, he answers the next business day.',
+  es: 'Manuel lee personalmente cada solicitud y te envía una sugerencia basada en tus respuestas. Si escribiste antes de las 3:00\u00a0p.\u00a0m. de un día hábil, te responde el mismo día. Si no, te responde el siguiente día hábil.',
+};
+
 const reply = {
-  en: `Manuel reads every request and replies within ${leadForm.replyBusinessDays} business days with one suggestion based on your picks. Insights emails come only if you tick the box.`,
-  es: `Manuel lee cada solicitud y responde en un plazo de ${leadForm.replyBusinessDays} días hábiles con una sugerencia basada en sus respuestas. Solo recibe correos con ideas si marca la casilla.`,
+  en: `${AFTER_DOWNLOAD.en} We send you other emails only if you tick the box.`,
+  es: `${AFTER_DOWNLOAD.es} Solo te enviamos otros correos si marcas la casilla.`,
 };
 
 export const magnets: Magnet[] = [
   {
     id: 'startup',
-    service: 'ops',
     cluster: 'Startup Operations',
     files: [
       { label: { en: 'PDF', es: 'PDF' }, href: dl('dipriva-90-day-operating-roadmap', 'pdf'), type: PDF_TYPE },
@@ -115,17 +120,15 @@ export const magnets: Magnet[] = [
     en: {
       path: '/startup/',
       name: '90-Day Operating Roadmap',
-      title: 'The 90-Day Operating Roadmap | Dipriva Consulting Group',
+      title: 'The 90-Day Operating Roadmap, Free | Dipriva',
       description:
-        'A one-page plan to move the work that runs through you to an owner with a date. Free download in English and Spanish, PDF and Word.',
-      overline: 'Startup Operations',
-      h1: 'Everything runs through you. Move it in 90 days.',
+        'A free one-page plan to hand off the work that only you can do today, with a name and a date on each task. PDF and Word, in English and Spanish.',
+      h1: ['Everything runs through you. ', 'Hand off three things in 90 days.'],
       intro:
-        'The 90-Day Operating Roadmap is one page. Fifteen minutes to fill in. It names what leaves your desk, who owns it next, and the date it moves.',
+        'One page, about 15 minutes to fill in. You write down what should leave your desk, who takes it, and the date it moves.',
       summary:
-        'The 90-Day Operating Roadmap is a free one-page plan from Dipriva Consulting Group. In three 30-day phases, a founder writes down the three things that run only through them, gives each one an owner and a finish date, and then steps back while the new owner runs it.',
+        'The 90-Day Operating Roadmap is a free one-page plan from Dipriva Consulting Group. The owner writes down the three things that run only through them, gives each one to a person with a finish date, and then steps back while that person runs it.',
       formats: 'PDF and Word, in English and Spanish',
-      insideHeading: 'What is inside',
       inside: [
         'Days 1 to 30: write down the three things that run only through you.',
         'Days 31 to 60: give each one an owner and a finish date.',
@@ -133,7 +136,7 @@ export const magnets: Magnet[] = [
         'One rule that keeps the handoff clean.',
       ],
       formHeading: 'Get the roadmap',
-      previewHeading: 'How the page works',
+      previewHeading: 'How the page works.',
       previewIntro: 'Each phase has three columns. The examples below come from the printed page.',
       preview: {
         kind: 'startup',
@@ -162,8 +165,8 @@ export const magnets: Magnet[] = [
       },
       faq: [
         {
-          q: 'Who is the 90-Day Operating Roadmap for?',
-          a: 'Founders and owners of companies with 10 to 500 employees where approvals, client updates or pricing still wait on them.',
+          q: 'Who is it for?',
+          a: 'Owners whose team still waits on them for approvals, customer updates or quotes.',
         },
         {
           q: 'What format is it?',
@@ -175,25 +178,23 @@ export const magnets: Magnet[] = [
     es: {
       path: '/es/startup/',
       name: 'Hoja de ruta operativa de 90 días',
-      title: 'Hoja de ruta operativa de 90 días | Dipriva Consulting Group',
+      title: 'Hoja de ruta operativa de 90 días, gratis | Dipriva',
       description:
-        'Un plan de una página para pasar lo que depende de usted a un responsable con fecha. Descarga gratuita en inglés y español, en PDF y Word.',
-      overline: 'Operaciones de startups',
-      h1: 'Todo pasa por usted. Cámbielo en 90 días.',
+        'Un plan gratuito de una página para delegar lo que hoy solo tú puedes hacer, con un nombre y una fecha en cada tarea. En PDF y Word, en español y en inglés.',
+      h1: ['Todo pasa por ti. ', 'Delega tres cosas en 90 días.'],
       intro:
-        'La hoja de ruta operativa de 90 días es una página. Quince minutos para completarla. Define qué sale de su escritorio, quién lo asume y en qué fecha.',
+        'Una página que se llena en unos 15 minutos. Escribes qué debe salir de tu escritorio, quién lo toma y en qué fecha.',
       summary:
-        'La hoja de ruta operativa de 90 días es un plan gratuito de una página de Dipriva Consulting Group. En tres fases de 30 días, quien dirige la empresa documenta las tres cosas que dependen solo de su persona, asigna a cada una un responsable y una fecha, y luego se retira mientras el nuevo responsable las ejecuta.',
-      formats: 'PDF y Word, en inglés y español',
-      insideHeading: 'Qué incluye',
+        'La hoja de ruta operativa de 90 días es un plan gratuito de una página de Dipriva Consulting Group. El dueño escribe las tres cosas que solo pasan por él, le da cada una a una persona con una fecha, y luego se hace a un lado mientras esa persona se encarga.',
+      formats: 'PDF y Word, en español y en inglés',
       inside: [
-        'Días 1 a 30: documente las tres cosas que dependen solo de usted.',
-        'Días 31 a 60: asigne a cada una un responsable y una fecha de cierre.',
-        'Días 61 a 90: que cada una funcione sin usted presente. Corrija lo que falle.',
-        'Una regla que mantiene ordenada la transferencia.',
+        'Días 1 a 30: escribe las tres cosas que solo pasan por ti.',
+        'Días 31 a 60: dale a cada una un responsable y una fecha.',
+        'Días 61 a 90: deja que cada una funcione sin ti. Corrige lo que falle.',
+        'Una regla que mantiene en orden la entrega.',
       ],
-      formHeading: 'Reciba la hoja de ruta',
-      previewHeading: 'Cómo funciona la página',
+      formHeading: 'Descarga la hoja de ruta',
+      previewHeading: 'Cómo funciona la página.',
       previewIntro: 'Cada fase tiene tres columnas. Los ejemplos vienen de la página impresa.',
       preview: {
         kind: 'startup',
@@ -201,33 +202,33 @@ export const magnets: Magnet[] = [
         phases: [
           {
             label: 'Días 1 a 30',
-            title: 'Póngalo por escrito',
-            body: 'Documente las tres cosas que dependen solo de usted.',
-            example: ['Informe semanal de estado al cliente', 'Líder de operaciones', 'Día 14'],
+            title: 'Ponlo por escrito',
+            body: 'Escribe las tres cosas que solo pasan por ti.',
+            example: ['Informe semanal al cliente', 'Encargado de operaciones', 'Día 14'],
           },
           {
             label: 'Días 31 a 60',
-            title: 'Delegue',
-            body: 'Asigne a cada una un responsable y una fecha de entrega.',
+            title: 'Entrégalo',
+            body: 'Dale a cada una un responsable y una fecha.',
             example: ['Aprobación de cotizaciones', 'Gerente de oficina', 'Día 45'],
           },
           {
             label: 'Días 61 a 90',
-            title: 'Retírese',
-            body: 'Ejecute cada una sin usted presente. Corrija lo que falle.',
-            example: ['Revisión mensual de precios', 'Líder de finanzas', 'Día 80'],
+            title: 'Hazte a un lado',
+            body: 'Deja que cada una funcione sin ti. Corrige lo que falle.',
+            example: ['Revisión mensual de precios', 'Encargado de finanzas', 'Día 80'],
           },
         ],
-        rule: 'Una regla: nada pasa a un nuevo responsable hasta que esté por escrito.',
+        rule: 'Una regla: nada pasa a otra persona hasta que esté por escrito.',
       },
       faq: [
         {
-          q: '¿Para quién es la hoja de ruta operativa de 90 días?',
-          a: 'Para fundadores y dueños de empresas de 10 a 500 empleados donde las aprobaciones, los informes a clientes o los precios todavía esperan por ellos.',
+          q: '¿Para quién es?',
+          a: 'Para dueños cuyo equipo todavía los espera para aprobar, avisarles a los clientes o enviar cotizaciones.',
         },
         {
           q: '¿En qué formato viene?',
-          a: 'Un PDF de una página para imprimir y un archivo de Word para completar en pantalla. Ambos vienen en inglés y en español.',
+          a: 'Un PDF de una página para imprimir y un archivo de Word para llenar en pantalla. Los dos vienen en español y en inglés.',
         },
         { q: '¿Qué pasa después de descargarla?', a: reply.es },
       ],
@@ -235,7 +236,6 @@ export const magnets: Magnet[] = [
   },
   {
     id: 'strategy',
-    service: 'strategy',
     cluster: 'Corporate Strategy',
     files: [
       { label: { en: 'PDF', es: 'PDF' }, href: dl('dipriva-sales-follow-up-kit', 'pdf'), type: PDF_TYPE },
@@ -248,28 +248,26 @@ export const magnets: Magnet[] = [
     en: {
       path: '/strategy/',
       name: 'Sales Follow-Up Kit',
-      title: 'The Sales Follow-Up Kit | Dipriva Consulting Group',
+      title: 'The Sales Follow-Up Kit, Free | Dipriva',
       description:
-        'Five touches after every proposal, five messages ready to send, and an Excel tracker that dates each one. Free download in English and Spanish.',
-      overline: 'Corporate Strategy',
-      h1: 'Proposals go quiet. Follow-up wins them back.',
+        'Five follow-ups to send after a quote, the message for each one, and an Excel tracker that sets the dates. Free, in English and Spanish.',
+      h1: ['A quote went out, ', 'and nobody wrote back.'],
       intro:
-        'The Sales Follow-Up Kit gives you five touches after every proposal and the message for each one. The Excel tracker sets every due date for you.',
+        'The Sales Follow-Up Kit gives you five messages to send after a quote, and the day to send each one. The Excel tracker sets the dates for you.',
       summary:
-        'The Sales Follow-Up Kit is a free tool from Dipriva Consulting Group for companies that send proposals and then wait. It schedules five follow-up touches on days 1, 3, 7, 14 and 30 after a proposal, gives a ready message for each, and includes an Excel tracker that dates every touch.',
+        'The Sales Follow-Up Kit is a free tool from Dipriva Consulting Group for businesses that send quotes and then wait. It sets five follow-ups, on days 1, 3, 7, 14 and 30 after the quote, gives a ready message for each one, and includes an Excel tracker that dates them all.',
       formats: 'PDF and Excel, in English and Spanish',
-      insideHeading: 'What is inside',
       inside: [
-        'A five-touch schedule: day 1, 3, 7, 14 and 30 after the proposal.',
+        'Five follow-ups: day 1, 3, 7, 14 and 30 after the quote.',
         'Five messages ready to send. Replace the brackets and go.',
-        'An Excel tracker that dates each touch, moves weekends to Monday and shows what is next.',
+        'An Excel tracker that dates each one, moves weekends to Monday and shows what is next.',
       ],
       formHeading: 'Get the kit',
-      previewHeading: 'The five touches',
-      previewIntro: 'Each touch has one job. The kit gives you the full message for each.',
+      previewHeading: 'The five follow-ups.',
+      previewIntro: 'Each one has a single job. The kit gives you the full message for each.',
       preview: {
         kind: 'strategy',
-        columns: ['Touch', 'When', 'Purpose'],
+        columns: ['Follow-up', 'When', 'Purpose'],
         touches: [
           { n: 1, day: 'Day 1', purpose: 'Confirm' },
           { n: 2, day: 'Day 3', purpose: 'Answer' },
@@ -278,18 +276,18 @@ export const magnets: Magnet[] = [
           { n: 5, day: 'Day 30', purpose: 'Close the loop' },
         ],
         notes: [
-          'Days count from the day you send the proposal. Weekend dates move to Monday.',
+          'Count the days from when you send the quote. Weekend dates move to Monday.',
           'Replace the brackets. Send each message from your own email.',
         ],
       },
       faq: [
         {
           q: 'When does each follow-up go out?',
-          a: 'On days 1, 3, 7, 14 and 30, counted from the day you send the proposal. A date that falls on a weekend moves to Monday.',
+          a: 'On days 1, 3, 7, 14 and 30, counted from the day you send the quote. A date that falls on a weekend moves to Monday.',
         },
         {
           q: 'What does the Excel tracker do?',
-          a: 'Enter the date you sent each proposal. The tracker dates all five touches, moves weekend dates to Monday and shows the next one due.',
+          a: 'You enter the date you sent each quote. The tracker dates all five follow-ups, moves weekend dates to Monday and shows the next one due.',
         },
         { q: 'What happens after I download it?', a: reply.en },
       ],
@@ -297,28 +295,26 @@ export const magnets: Magnet[] = [
     es: {
       path: '/es/estrategia/',
       name: 'Kit de seguimiento de ventas',
-      title: 'Kit de seguimiento de ventas | Dipriva Consulting Group',
+      title: 'Kit de seguimiento de ventas, gratis | Dipriva',
       description:
-        'Cinco contactos después de cada propuesta, cinco mensajes listos para enviar y una hoja de Excel que fecha cada uno. Descarga gratuita en inglés y español.',
-      overline: 'Estrategia corporativa',
-      h1: 'Las propuestas se enfrían. El seguimiento las recupera.',
+        'Cinco mensajes para dar seguimiento a una cotización, el día de cada uno y una hoja de Excel que pone las fechas. Gratis, en español y en inglés.',
+      h1: ['Enviaste una cotización ', 'y nadie contestó.'],
       intro:
-        'El kit de seguimiento de ventas le da cinco contactos después de cada propuesta y el mensaje para cada uno. La hoja de Excel calcula cada fecha por usted.',
+        'El kit de seguimiento de ventas te da cinco mensajes para enviar después de una cotización y el día de cada uno. La hoja de Excel pone las fechas por ti.',
       summary:
-        'El kit de seguimiento de ventas es una herramienta gratuita de Dipriva Consulting Group para empresas que envían propuestas y luego esperan. Programa cinco contactos los días 1, 3, 7, 14 y 30 después de la propuesta, ofrece un mensaje listo para cada uno e incluye una hoja de Excel que fecha cada contacto.',
-      formats: 'PDF y Excel, en inglés y español',
-      insideHeading: 'Qué incluye',
+        'El kit de seguimiento de ventas es una herramienta gratuita de Dipriva Consulting Group para negocios que envían cotizaciones y luego esperan. Marca cinco mensajes de seguimiento, los días 1, 3, 7, 14 y 30 después de la cotización, trae el texto de cada uno e incluye una hoja de Excel que les pone fecha.',
+      formats: 'PDF y Excel, en español y en inglés',
       inside: [
-        'Un calendario de cinco contactos: días 1, 3, 7, 14 y 30 después de la propuesta.',
-        'Cinco mensajes listos para enviar. Reemplace los corchetes y envíe.',
-        'Una hoja de Excel que fecha cada contacto, pasa los fines de semana al lunes y muestra el siguiente paso.',
+        'Cinco mensajes de seguimiento: días 1, 3, 7, 14 y 30 después de la cotización.',
+        'Cinco textos listos para enviar. Reemplaza los corchetes y envía.',
+        'Una hoja de Excel que le pone fecha a cada uno, pasa los fines de semana al lunes y muestra cuál sigue.',
       ],
-      formHeading: 'Reciba el kit',
-      previewHeading: 'Los cinco contactos',
-      previewIntro: 'Cada contacto tiene un propósito. El kit le da el mensaje completo para cada uno.',
+      formHeading: 'Descarga el kit',
+      previewHeading: 'Los cinco mensajes de seguimiento.',
+      previewIntro: 'Cada uno tiene una sola tarea. El kit trae el texto completo de cada uno.',
       preview: {
         kind: 'strategy',
-        columns: ['Contacto', 'Cuándo', 'Propósito'],
+        columns: ['Seguimiento', 'Cuándo', 'Propósito'],
         touches: [
           { n: 1, day: 'Día 1', purpose: 'Confirmar' },
           { n: 2, day: 'Día 3', purpose: 'Responder' },
@@ -327,18 +323,18 @@ export const magnets: Magnet[] = [
           { n: 5, day: 'Día 30', purpose: 'Cerrar el ciclo' },
         ],
         notes: [
-          'Los días cuentan desde que envía la propuesta. Las fechas de fin de semana pasan al lunes.',
-          'Reemplace los corchetes. Envíe cada mensaje desde su propio correo.',
+          'Cuenta los días desde que envías la cotización. Las fechas de fin de semana pasan al lunes.',
+          'Reemplaza los corchetes. Envía cada mensaje desde tu propio correo.',
         ],
       },
       faq: [
         {
-          q: '¿Cuándo se envía cada seguimiento?',
-          a: 'Los días 1, 3, 7, 14 y 30, contados desde el día en que envía la propuesta. Una fecha que cae en fin de semana pasa al lunes.',
+          q: '¿Cuándo sale cada mensaje?',
+          a: 'Los días 1, 3, 7, 14 y 30, contados desde el día en que envías la cotización. Una fecha que cae en fin de semana pasa al lunes.',
         },
         {
           q: '¿Qué hace la hoja de Excel?',
-          a: 'Anote la fecha en que envió cada propuesta. La hoja fecha los cinco contactos, pasa las fechas de fin de semana al lunes y muestra el siguiente pendiente.',
+          a: 'Anotas la fecha en que enviaste cada cotización. La hoja les pone fecha a los cinco mensajes, pasa los fines de semana al lunes y muestra cuál sigue.',
         },
         { q: '¿Qué pasa después de descargarlo?', a: reply.es },
       ],
@@ -346,7 +342,6 @@ export const magnets: Magnet[] = [
   },
   {
     id: 'ai',
-    service: 'ai',
     cluster: 'AI and Automation',
     files: [
       { label: { en: 'PDF', es: 'PDF' }, href: dl('dipriva-where-to-automate-first', 'pdf'), type: PDF_TYPE },
@@ -359,24 +354,21 @@ export const magnets: Magnet[] = [
     en: {
       path: '/ai-automation/',
       name: 'Where to Automate First',
-      title: 'Where to Automate First | Dipriva Consulting Group',
+      title: 'Where to Automate First, a Free Worksheet | Dipriva',
       description:
-        'Score the tasks your team repeats and find the one to automate first. Free worksheet in English and Spanish, PDF and Excel.',
-      overline: 'AI and Automation',
-      h1: 'Automate the right task first.',
-      intro:
-        'Where to Automate First is a one-page worksheet. List five tasks your team repeats. Score each one. The highest score goes first.',
+        'Score the tasks your team repeats and see which one to hand to a tool first. A free one-page worksheet in English and Spanish, in PDF and Excel.',
+      h1: ['Pick the right task ', 'to automate first.'],
+      intro: 'One page. List five tasks your team repeats, score each one, and start with the highest.',
       summary:
-        'Where to Automate First is a free worksheet from Dipriva Consulting Group. It scores each repeated task as hours per week times repeatability, divided by the cost of a mistake, and the task with the highest score is the first one to automate, once its steps are written down.',
+        'Where to Automate First is a free worksheet from Dipriva Consulting Group. It scores each repeated task as hours per week times how repeatable it is, divided by the cost of a mistake. The task with the highest score is the first one to automate, once its steps are written down.',
       formats: 'PDF and Excel, in English and Spanish',
-      insideHeading: 'What is inside',
       inside: [
-        'A scoring method: hours per week, how repeatable the task is, and the cost of a mistake.',
+        'A way to score each task: hours per week, how repeatable it is, and the cost of a mistake.',
         'A worked example to copy.',
-        'An Excel worksheet that scores and ranks your tasks and flags the first pick.',
+        'An Excel worksheet that scores and ranks your tasks and marks the first pick.',
       ],
       formHeading: 'Get the worksheet',
-      previewHeading: 'The scoring method',
+      previewHeading: 'How the scoring works.',
       previewIntro: 'One formula, five tasks, one first pick. Here is the worked example from the page.',
       preview: {
         kind: 'ai',
@@ -392,10 +384,10 @@ export const magnets: Magnet[] = [
       faq: [
         {
           q: 'How is each task scored?',
-          a: 'Multiply the hours per week by how repeatable the task is (1 to 3), then divide by the cost of a mistake (1 to 3). The highest score is your first automation.',
+          a: 'Multiply the hours per week by how repeatable the task is (1 to 3), then divide by the cost of a mistake (1 to 3). Start with the highest score.',
         },
         {
-          q: 'What if I cannot list the steps of the top task?',
+          q: 'What if I can’t list the steps of the top task?',
           a: 'Fix the process first. Automating a process nobody has written down makes the same mistakes faster.',
         },
         { q: 'What happens after I download it?', a: reply.en },
@@ -404,25 +396,22 @@ export const magnets: Magnet[] = [
     es: {
       path: '/es/ia-automatizacion/',
       name: 'Por dónde automatizar primero',
-      title: 'Por dónde automatizar primero | Dipriva Consulting Group',
+      title: 'Por dónde automatizar primero, hoja gratuita | Dipriva',
       description:
-        'Califique las tareas que su equipo repite y encuentre la primera que conviene automatizar. Hoja de trabajo gratuita en inglés y español, en PDF y Excel.',
-      overline: 'IA y automatización',
-      h1: 'Automatice primero la tarea correcta.',
-      intro:
-        'Por dónde automatizar primero es una hoja de trabajo de una página. Anote cinco tareas que su equipo repite. Califique cada una. La de mayor puntaje va primero.',
+        'Califica las tareas que tu equipo repite y mira cuál conviene dejarle primero a una herramienta. Hoja gratuita en español y en inglés, en PDF y Excel.',
+      h1: ['Elige la tarea correcta ', 'para automatizar primero.'],
+      intro: 'Una página. Anota cinco tareas que tu equipo repite, califica cada una y empieza por la de mayor puntaje.',
       summary:
-        'Por dónde automatizar primero es una hoja de trabajo gratuita de Dipriva Consulting Group. Califica cada tarea repetida como horas por semana por su nivel de repetición, dividido entre el costo de un error, y la tarea con mayor puntaje es la primera que se automatiza, una vez documentados sus pasos.',
-      formats: 'PDF y Excel, en inglés y español',
-      insideHeading: 'Qué incluye',
+        'Por dónde automatizar primero es una hoja de trabajo gratuita de Dipriva Consulting Group. Califica cada tarea repetida así: horas por semana por qué tan repetible es, dividido entre el costo de un error. La tarea con mayor puntaje es la primera que conviene automatizar, una vez escritos sus pasos.',
+      formats: 'PDF y Excel, en español y en inglés',
       inside: [
-        'Un método de calificación: horas por semana, qué tan repetible es la tarea y el costo de un error.',
-        'Un ejemplo resuelto para guiarse.',
-        'Una hoja de Excel que califica y ordena sus tareas y marca la primera opción.',
+        'Una forma de calificar cada tarea: horas por semana, qué tan repetible es y el costo de un error.',
+        'Un ejemplo resuelto para guiarte.',
+        'Una hoja de Excel que califica y ordena tus tareas y marca por cuál empezar.',
       ],
-      formHeading: 'Reciba la hoja de trabajo',
-      previewHeading: 'El método de calificación',
-      previewIntro: 'Una fórmula, cinco tareas, una primera opción. Este es el ejemplo resuelto de la página.',
+      formHeading: 'Descarga la hoja de trabajo',
+      previewHeading: 'Cómo se califica.',
+      previewIntro: 'Una fórmula, cinco tareas, una para empezar. Este es el ejemplo resuelto de la página.',
       preview: {
         kind: 'ai',
         columns: ['Tarea', 'Horas por semana', 'Repetible (1 a 3)', 'Costo de un error (1 a 3)', 'Puntaje'],
@@ -432,16 +421,16 @@ export const magnets: Magnet[] = [
           'Repetible: 1 = los pasos cambian cada vez. 3 = siempre los mismos pasos.',
           'Costo de un error: 1 = fácil de corregir. 3 = costoso o difícil de deshacer.',
         ],
-        rule: 'Antes de automatizar la tarea con mayor puntaje, escriba sus pasos. Si no puede enumerarlos, corrija primero el proceso.',
+        rule: 'Antes de automatizar la tarea con mayor puntaje, escribe sus pasos. Si no puedes enumerarlos, corrige primero el proceso.',
       },
       faq: [
         {
           q: '¿Cómo se califica cada tarea?',
-          a: 'Multiplique las horas por semana por qué tan repetible es la tarea (1 a 3) y divida entre el costo de un error (1 a 3). El puntaje más alto es su primera automatización.',
+          a: 'Multiplica las horas por semana por qué tan repetible es la tarea (1 a 3) y divide entre el costo de un error (1 a 3). Empieza por el puntaje más alto.',
         },
         {
           q: '¿Qué pasa si no puedo enumerar los pasos de la tarea principal?',
-          a: 'Corrija primero el proceso. Automatizar un proceso que nadie ha documentado solo repite los mismos errores más rápido.',
+          a: 'Corrige primero el proceso. Automatizar un proceso que nadie ha escrito repite los mismos errores más rápido.',
         },
         { q: '¿Qué pasa después de descargarla?', a: reply.es },
       ],
@@ -453,31 +442,58 @@ export const magnetById = (id: MagnetId) => magnets.find((m) => m.id === id)!;
 
 export const magnetLabels = {
   en: {
-    home: 'Home',
-    tools: 'Free tools',
+    tools: 'Free worksheets',
+    inside: 'What is inside',
     inShort: 'In short',
-    faq: 'Questions',
-    free: 'Free',
-    formats: 'Formats',
-    related: 'Want it done with you?',
-    relatedBody: 'This tool is the first step of our consulting work in this area.',
-    explore: 'See the service',
-    insights: 'Related insights',
-    preview: 'Preview',
+    faq: 'Questions about this worksheet.',
     sample: 'Sample row',
+    posts: 'From the blog',
+    closing: {
+      h2: 'Want someone to look at it with you?',
+      body: 'Show us the tool you’d use for this. The first check is free, and the answer comes in writing.',
+    },
   },
   es: {
-    home: 'Inicio',
-    tools: 'Herramientas gratuitas',
+    tools: 'Hojas gratuitas',
+    inside: 'Qué incluye',
     inShort: 'En resumen',
-    faq: 'Preguntas',
-    free: 'Gratis',
-    formats: 'Formatos',
-    related: '¿Prefiere hacerlo con acompañamiento?',
-    relatedBody: 'Esta herramienta es el primer paso de nuestra consultoría en esta área.',
-    explore: 'Ver el servicio',
-    insights: 'Análisis relacionados',
-    preview: 'Vista previa',
+    faq: 'Preguntas sobre esta hoja.',
     sample: 'Fila de ejemplo',
+    posts: 'Del blog',
+    closing: {
+      h2: '¿Quieres que alguien lo vea contigo?',
+      body: 'Muéstranos la herramienta digital que usarías para esto. La primera revisión es gratuita, y la respuesta llega por escrito.',
+    },
+  },
+} as const;
+
+/** The hub: one page that lists the three. */
+export const freeTools = {
+  en: {
+    meta: {
+      title: 'Free Worksheets for Business Owners | Dipriva',
+      description:
+        'Three free worksheets for owners: hand off work in 90 days, follow up on a quote, and pick the first task to automate. In English and Spanish.',
+    },
+    crumb: 'Free worksheets',
+    h1: ['Three free worksheets ', 'you can use today.'],
+    sub: 'Each one fits on a page or two, and you fill it in yourself. They come in English and Spanish.',
+    openLabel: 'See the worksheet',
+    closing: { h2: 'Rather start with a tool?', body: 'Open one you already pay for and share your screen. We’ll tell you in writing if it’s set up right.' },
+  },
+  es: {
+    meta: {
+      title: 'Hojas de trabajo gratuitas para dueños de negocio | Dipriva',
+      description:
+        'Tres hojas gratuitas para dueños de negocio: delegar en 90 días, dar seguimiento a una cotización y elegir la primera tarea para automatizar.',
+    },
+    crumb: 'Hojas gratuitas',
+    h1: ['Tres hojas gratuitas ', 'que puedes usar hoy.'],
+    sub: 'Cada una ocupa una o dos páginas, y la llenas tú. Vienen en español y en inglés.',
+    openLabel: 'Ver la hoja',
+    closing: {
+      h2: '¿Prefieres empezar por una herramienta digital?',
+      body: 'Abre una que ya pagas y comparte tu pantalla. Te decimos por escrito si está bien configurada.',
+    },
   },
 } as const;

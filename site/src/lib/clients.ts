@@ -1,5 +1,5 @@
 /**
- * Client logos shown under the Results section on the homepage. Consent for each
+ * Client logos shown under the homepage hero. Consent for each
  * client is approved and filed by Manuel. Logos are single-color stencils in
  * public/clients/ (processed from <slug>-original.png): transparent background,
  * opaque shapes, rendered as a CSS mask in the muted text color.

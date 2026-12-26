@@ -5,19 +5,7 @@
  * Worker) the form validates and shows the success state without sending.
  */
 
-declare global {
-  interface Window {
-    turnstile?: {
-      render: (el: HTMLElement, opts: Record<string, unknown>) => string;
-      reset: (id?: string) => void;
-      remove: (id?: string) => void;
-    };
-    gtag?: (...args: unknown[]) => void;
-  }
-}
-
-const TURNSTILE_SRC = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
-const EMAIL = /^[^\s@]{1,64}@[^\s@]{1,255}\.[^\s@]{2,}$/;
+import { EMAIL, loadTurnstile, readSource, turnstileTheme } from './form-tools';
 
 interface FileLink {
   label: string;
@@ -33,29 +21,6 @@ interface Messages {
   failed: string;
   sending: string;
   submit: string;
-}
-
-function readSource(): string {
-  const params = new URLSearchParams(window.location.search);
-  return (params.get('utm_source') ?? params.get('src') ?? '')
-    .toLowerCase()
-    .replace(/[^a-z0-9_\-.]/g, '')
-    .slice(0, 60);
-}
-
-function loadTurnstile(): Promise<void> {
-  if (window.turnstile) return Promise.resolve();
-  return new Promise((resolve, reject) => {
-    let script = document.querySelector<HTMLScriptElement>(`script[src="${TURNSTILE_SRC}"]`);
-    if (!script) {
-      script = document.createElement('script');
-      script.src = TURNSTILE_SRC;
-      script.async = true;
-      document.head.appendChild(script);
-    }
-    script.addEventListener('load', () => resolve());
-    script.addEventListener('error', () => reject(new Error('turnstile')));
-  });
 }
 
 function link(href: string, label: string, className: string): HTMLAnchorElement {
@@ -123,7 +88,7 @@ function init(root: HTMLElement) {
     widgetId = window.turnstile.render(widgetEl, {
       sitekey,
       language,
-      theme: document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light',
+      theme: turnstileTheme(),
       callback: (value: string) => {
         token = value;
         setError(step2, '');

@@ -1,0 +1,38 @@
+---
+import Icon from '../Icon.astro';
+import TurnOnSheet from '../parts/TurnOnSheet.astro';
+import { copy, type Lang } from '../../lib/copy';
+import { paths } from '../../lib/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = copy[lang].workshop;
+---
+
+<section id="workshop" class="bg-surface py-20 lg:py-28" aria-labelledby="workshop-title">
+  <div class="container-x grid items-center gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20">
+    <div class="reveal order-last lg:order-first"><TurnOnSheet lang={lang} /></div>
+    <div>
+      <h2 id="workshop-title" class="h2 reveal">{t.h2}</h2>
+      <p class="lede reveal mt-5 max-w-[56ch]" style="--d: 60ms">{t.body}</p>
+      <ul class="reveal mt-6 grid gap-2.5 sm:grid-cols-2" style="--d: 100ms">
+        {
+          t.points.map((point) => (
+            <li class="flex items-center gap-3 rounded-2xl border border-line bg-paper-raised px-4 py-3 leading-snug">
+              <Icon name="check" size={17} class="shrink-0" />
+              {point}
+            </li>
+          ))
+        }
+      </ul>
+      <a href={`${paths.workshop[lang]}#list`} class="btn btn-primary reveal mt-7">
+        {t.cta}
+        <Icon name="arrow" size={18} class="arrow" />
+      </a>
+      <p class="mt-3.5 max-w-[56ch] text-[0.95rem] text-muted">{t.note}</p>
+    </div>
+  </div>
+</section>

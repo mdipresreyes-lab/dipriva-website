@@ -8,11 +8,11 @@ export const WEBSITE_ID = `${SITE_URL}/#website`;
 export const IS_PRODUCTION = import.meta.env.PUBLIC_IS_PRODUCTION === true;
 
 export const CONTACT_EMAIL = 'support@dipriva.com';
-/** Microsoft Bookings, 30-minute strategy session. Same link dipriva-growth outreach emails use (config/outreach.yaml). */
-export const BOOKING_URL =
-  'https://bookings.cloud.microsoft/bookwithme/user/df9f836ac682468ab12b1891f552c6d6@dipriva.com/meetingtype/6UWVEWsqzk-ufJSvC0xFfA2?anonymous&ismsaljsauthenabled&ep=mlink';
-/** Dipriva Studio, the client review and approval workspace for TikTok (separate Worker). */
-export const STUDIO_URL = 'https://studio.dipriva.com';
+/** Microsoft Bookings, the free 30-minute Tools Check. One page per language, live since 2026-12-25. */
+export const BOOKING_URLS: Record<Lang, string> = {
+  en: 'https://bookings.cloud.microsoft/book/DiprivaAppointments@dipriva.com/',
+  es: 'https://bookings.cloud.microsoft/book/DiprivaCitas@dipriva.com/',
+};
 /** The one LinkedIn company URL: footer, company page and Organization sameAs all read this constant. */
 export const LINKEDIN_COMPANY = 'https://www.linkedin.com/company/112996520';
 export const LINKEDIN_FOUNDER = 'https://www.linkedin.com/in/manueldipres/';
@@ -28,12 +28,11 @@ export const paths = {
   schedule: { en: '/schedule/', es: '/es/agendar/' },
   privacy: { en: '/privacy/', es: '/es/privacidad/' },
   about: { en: '/about/', es: '/es/nosotros/' },
-  founder: { en: '/about/manuel-dipres/', es: '/es/nosotros/manuel-dipres/' },
   clientForm: { en: '/client_form/', es: '/es/formulario-de-cliente/' },
   blog: { en: '/blog/', es: '/es/blog/' },
-  // These four pages arrive with the new site (copy approved in December 2026).
   toolsCheck: { en: '/tools-check/', es: '/es/revision-de-herramientas/' },
   solutions: { en: '/solutions/', es: '/es/soluciones/' },
+  services: { en: '/services/', es: '/es/servicios/' },
   workshop: { en: '/workshop/', es: '/es/taller/' },
   freeTools: { en: '/free-tools/', es: '/es/recursos-gratis/' },
 } as const;
@@ -99,16 +98,22 @@ export function coreGraph() {
       url: `${SITE_URL}/`,
       logo: absolute('/apple-touch-icon.png'),
       image: absolute('/og-image.png'),
-      description:
-        'Bilingual consulting in corporate strategy, startup operations and AI automation for companies with 10 to 500 employees.',
+      description: SITE_DESCRIPTION.en,
+      slogan: 'Use your tools the right way.',
       founder: { '@id': FOUNDER_ID },
       areaServed: { '@type': 'Country', name: 'United States' },
       knowsLanguage: ['en', 'es'],
-      knowsAbout: ['Corporate Strategy', 'Startup Operations', 'AI and Automation', 'Business Process Automation'],
+      knowsAbout: [
+        'Business software setup',
+        'AI features in business software',
+        'Customer follow-up',
+        'Bilingual customer service in English and Spanish',
+        'Team training',
+      ],
       sameAs: [LINKEDIN_COMPANY, INSTAGRAM_URL, FACEBOOK_URL, GBP_URL],
       contactPoint: {
         '@type': 'ContactPoint',
-        contactType: 'sales',
+        contactType: 'customer service',
         email: CONTACT_EMAIL,
         availableLanguage: ['English', 'Spanish'],
       },
@@ -129,10 +134,68 @@ export function coreGraph() {
       jobTitle: 'Founder',
       worksFor: { '@id': ORG_ID },
       knowsLanguage: ['en', 'es'],
-      url: absolute('/about/manuel-dipres/'),
+      url: absolute(`${paths.about.en}#manuel`),
       sameAs: [LINKEDIN_FOUNDER],
     },
   ];
+}
+
+/**
+ * One Service node per thing an owner can get, for the pages that describe them. No offers or
+ * prices: prices never appear on the site, in the page or in the data behind it.
+ */
+export function serviceNode(id: string, name: string, description: string, lang: Lang, page: string) {
+  return {
+    '@type': 'Service',
+    '@id': `${absolute(page)}#${id}`,
+    name,
+    description,
+    url: absolute(page),
+    provider: { '@id': ORG_ID },
+    areaServed: { '@type': 'Country', name: 'United States' },
+    availableChannel: { '@type': 'ServiceChannel', serviceUrl: absolute(paths.schedule[lang]), availableLanguage: ['English', 'Spanish'] },
+  };
+}
+
+/** The page itself. */
+export function webPage(path: string, meta: { title: string; description: string }, lang: Lang, extra: object = {}) {
+  const url = absolute(path);
+  return {
+    '@type': 'WebPage',
+    '@id': `${url}#webpage`,
+    url,
+    name: meta.title,
+    description: meta.description,
+    inLanguage: lang,
+    isPartOf: { '@id': WEBSITE_ID },
+    about: { '@id': ORG_ID },
+    ...extra,
+  };
+}
+
+/** Questions and answers exactly as the page shows them. */
+export function faqPage(path: string, items: readonly { q: string; a: string }[], lang: Lang) {
+  const url = absolute(path);
+  return {
+    '@type': 'FAQPage',
+    '@id': `${url}#faq`,
+    inLanguage: lang,
+    isPartOf: { '@id': `${url}#webpage` },
+    mainEntity: items.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  };
+}
+
+/** Home, then the crumbs, in order. */
+export function breadcrumbs(lang: Lang, crumbs: { label: string; path: string }[]) {
+  return {
+    '@type': 'BreadcrumbList',
+    itemListElement: [{ label: lang === 'es' ? 'Inicio' : 'Home', path: homePath(lang) }, ...crumbs].map((c, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: c.label,
+      item: absolute(c.path),
+    })),
+  };
 }
 
 export function graph(nodes: object[]) {

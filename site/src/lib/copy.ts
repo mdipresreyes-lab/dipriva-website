@@ -1,741 +1,294 @@
 /**
- * All homepage, chrome and blog copy, in English and Spanish.
- * Claims rule: the only numbers allowed here are the approved firm figures
- * (90-day execution roadmap, 10 to 500 employee companies, 20+ years of experience,
- * 30-minute strategy session) and the three proof points, worded as approved.
- * Spanish uses formal "usted" throughout. No em dashes anywhere.
+ * Homepage, header, footer, chat and blog copy, in English and Spanish.
+ *
+ * The words come from the "Dipriva Site Copy" document Manuel reviewed in December 2026.
+ * Claims rule: nothing here may state a price, a promised result, a client name or a figure
+ * without a source. Past work is told in words until its starting and ending numbers are on
+ * file. Spanish uses "tú" on every page. No em dashes anywhere.
+ *
+ * Shared promises (the five answers, the three ways to get help, the reply time) live in offer.ts.
  */
 export type Lang = 'en' | 'es';
 
 export const copy = {
   en: {
     meta: {
-      title: 'Strategy, Operations and AI Automation Consulting | Dipriva',
+      title: 'Put the tools you already pay for to work | Dipriva',
       description:
-        'Dipriva engineers operational clarity for companies with 10 to 500 employees: corporate strategy, startup operations and AI automation, in English and Spanish.',
+        'Dipriva checks the tools your business already pays for, fixes what’s wrong and teaches your team to use them. The first check is free.',
     },
-    banner: 'Design prototype for review. Not the live site.',
+    banner: 'Test copy for review. Not the live site.',
     nav: {
-      services: 'Services',
-      method: 'Method',
-      results: 'Results',
-      insights: 'Insights',
+      label: 'Main',
+      check: 'Tools Check',
+      solutions: 'Solutions',
+      workshop: 'Workshop',
+      blog: 'Blog',
       about: 'About',
       menu: 'Menu',
       close: 'Close',
-      cta: 'Schedule a Session',
+      cta: 'Book a Tools Check',
       skip: 'Skip to content',
       theme: 'Switch color theme',
       switchLang: 'Español',
       switchLangShort: 'ES',
       home: 'Dipriva home',
     },
+    newTab: '(opens in a new tab)',
     hero: {
-      eyebrow: 'Corporate Strategy · Startup Operations · AI and Automation',
-      h1: ['We engineer ', 'operational clarity', ' for companies outgrowing their systems.'],
-      sub: 'Corporate strategy, startup operations and AI automation for companies with 10 to 500 employees. One 90-day execution roadmap. Delivered in English and Spanish.',
-      ctaPrimary: 'Schedule a Strategy Session',
-      ctaSecondary: 'Run the Clarity Check',
-      roadmap: {
-        label: '90-day execution roadmap',
-        phases: [
-          { days: 'Days 1 to 30', text: 'Name the work that runs only through you.' },
-          { days: 'Days 31 to 60', text: 'Give each item an owner and a finish date.' },
-          { days: 'Days 61 to 90', text: 'Run it without you in the room.' },
-        ],
-        cta: 'Get the free roadmap',
-      },
-      stats: [
-        { value: '90-day', label: 'execution roadmap' },
-        { value: '10 to 500', label: 'employees per client company' },
-        { value: '20+ years', label: 'of experience' },
-        { value: 'EN · ES', label: 'bilingual delivery' },
+      line: 'For owner-led businesses, online or in person',
+      h1: ['You already pay for the tools. ', 'Put them to work.'],
+      sub: 'We check how your email, booking page, customer list and job software are set up, fix what’s wrong, and teach your team to use them the right way. The first check is free, and we tell you in writing if you don’t need us.',
+      secondary: 'See how it works',
+      card: { title: 'The Tools Check', time: '30 minutes, online', link: 'See the five answers' },
+      stripLabel: 'Who you work with',
+      strip: [
+        { value: 'Manuel Diprés', label: 'Founder, on every check', linkedin: true },
+        { value: '20+ years', label: 'building sales and customer systems', linkedin: false },
+        { value: 'EN · ES', label: 'we work and test in both languages', linkedin: false },
+        { value: 'No software', label: 'to sell you, ours or anyone’s', linkedin: false },
       ],
-    },
-    marquee: {
-      label: 'Built for owners of',
-      items: [
-        'Insurance agencies',
-        'Roofing companies',
-        'Tax practices',
-        'Professional services firms',
-        'Founder-led teams',
-        'Bilingual workforces',
-      ],
-    },
-    problem: {
-      label: 'The constraint',
-      h2: 'Growth stalls where the owner becomes the system.',
-      body: 'Most companies with 10 to 500 employees hit the same wall. Revenue grows. Decisions still route through one desk. Follow-up depends on who has time. The team repeats work a system should carry.',
-      cards: [
-        {
-          title: 'Every decision waits on you.',
-          body: 'Approvals, pricing and hiring stall when you are out. The business moves at the speed of your inbox.',
-        },
-        {
-          title: 'Proposals go quiet.',
-          body: 'Sales live in memory, not in a system. Deals cool while the team handles delivery.',
-        },
-        {
-          title: 'Manual work compounds.',
-          body: 'Data entry, status updates and handoffs consume hours that automation returns to the team.',
-        },
-      ],
-      close:
-        'Dipriva replaces the bottleneck with infrastructure: clear priorities, owned processes and automation that holds.',
-    },
-    services: {
-      label: 'Services',
-      h2: 'Three service lines. One standard of execution.',
-      lines: [
-        {
-          key: 'strategy',
-          name: 'Corporate Strategy',
-          headline: 'Architect the decisions that set your trajectory.',
-          body: 'Positioning, pricing and growth decisions translated into a structured execution plan with owners and dates.',
-          href: '/services/corporate-strategy/',
-          cta: 'Explore Corporate Strategy',
-        },
-        {
-          key: 'ops',
-          name: 'Startup Operations',
-          headline: 'Build the systems that run without you.',
-          body: "Documented processes, clear ownership and a 90-day roadmap that moves work off the founder's desk.",
-          href: '/services/startup-operations/',
-          cta: 'Explore Startup Operations',
-        },
-        {
-          key: 'ai',
-          name: 'AI and Automation',
-          headline: 'Eliminate the manual work that slows your team.',
-          body: 'A workflow audit first. Then AI and automation deployed where they return the most time, with controls that keep them reliable.',
-          href: '/services/ai-automation/',
-          cta: 'Explore AI and Automation',
-        },
-      ],
-      studio: {
-        title: 'Dipriva Studio: TikTok content you approve',
-        body: 'Dipriva prepares your TikTok videos. You review each one in your own private workspace and decide what posts. Delivered in English and Spanish.',
-        cta: 'See Dipriva Studio',
-        newTab: '(opens in a new tab)',
-      },
-      bilingual: {
-        title: 'Bilingual by design',
-        body: 'Consulting delivered in English or Spanish, with the same precision in both.',
-      },
-      tools: {
-        title: 'Free working tools',
-        body: 'Three working kits in English and Spanish. Free to download.',
-        links: [
-          { label: '90-Day Operating Roadmap', href: '/startup/' },
-          { label: 'Sales Follow-Up Kit', href: '/strategy/' },
-          { label: 'Where to Automate First', href: '/ai-automation/' },
-        ],
-      },
-      session: {
-        title: 'Start with 30 minutes',
-        body: 'A free 30-minute strategy session to name the first constraint.',
-        cta: 'Schedule a Strategy Session',
-      },
-    },
-    method: {
-      label: 'Method',
-      h2: 'Five levers. One roadmap.',
-      intro:
-        'Every engagement starts by measuring the five levers that move a company with 10 to 500 employees. We fix the constraint with the highest return first.',
-      levers: [
-        { key: 'pricing', name: 'Pricing', body: 'What you charge, and how you defend it.' },
-        { key: 'retention', name: 'Retention', body: 'Why clients renew, and why they leave.' },
-        { key: 'acquisition', name: 'Acquisition', body: 'How leads become signed work.' },
-        { key: 'operations', name: 'Operations', body: 'Who owns each process, and where it breaks.' },
-        { key: 'leadership', name: 'Strategy and Leadership', body: 'Where the company is going, and who decides.' },
-      ],
-      nodeLabels: ['Pricing', 'Retention', 'Acquisition', 'Operations', ['Strategy and', 'Leadership']],
-      center: ['90-day', 'roadmap'],
-      steps: [
-        { title: 'Diagnose', body: 'Measure the five levers against your numbers.' },
-        { title: 'Prioritize', body: 'Rank constraints by return. Pick the first one.' },
-        {
-          title: 'Build',
-          body: 'Processes, owners and automation. Each task has a do-it-yourself path and a Dipriva-assisted path.',
-        },
-        { title: 'Hand off', body: 'Your team runs the system. The roadmap holds the dates.' },
-      ],
-    },
-    diagnostic: {
-      label: 'Clarity Check',
-      h2: 'Find the constraint in three questions.',
-      intro:
-        'A preview of the Dipriva diagnostic. Three questions, one score, one next step. Your answers stay in your browser.',
-      questions: [
-        {
-          id: 'q1',
-          dim: 'ops',
-          q: 'When you are out for a week, what happens to decisions?',
-          options: ['They wait for me.', 'Some wait, some move.', 'The team decides.'],
-        },
-        {
-          id: 'q2',
-          dim: 'strategy',
-          q: 'What happens after you send a proposal?',
-          options: ['We follow up when someone remembers.', 'One person tracks it on a list.', 'A fixed schedule runs every time.'],
-        },
-        {
-          id: 'q3',
-          dim: 'ai',
-          q: "How much of your team's week goes to repeated manual tasks?",
-          options: ['More than a day.', 'A few hours.', 'Very little.'],
-        },
-      ],
-      scoreLabel: 'Clarity score',
-      pending: 'Answer all three to see your score.',
-      note: 'Preview scoring. A full engagement measures all five levers.',
-      results: {
-        ops: {
-          text: 'Your first constraint: decisions route through you. Start with the 90-Day Operating Roadmap.',
-          cta: 'Get the roadmap',
-          href: '/startup/',
-        },
-        strategy: {
-          text: 'Your first constraint: follow-up depends on memory. Start with the Sales Follow-Up Kit.',
-          cta: 'Get the kit',
-          href: '/strategy/',
-        },
-        ai: {
-          text: 'Your first constraint: manual work consumes the week. Start with Where to Automate First.',
-          cta: 'Get the worksheet',
-          href: '/ai-automation/',
-        },
-        none: {
-          text: 'No single constraint dominates. Pressure-test the plan in a 30-minute strategy session.',
-          cta: 'Schedule a Strategy Session',
-          href: '/schedule/',
-        },
-      },
-      secondary: 'Prefer a conversation? Schedule a Strategy Session.',
-      noscript: 'The Clarity Check runs in your browser and needs JavaScript. The 90-Day Operating Roadmap works without it.',
-    },
-    proof: {
-      label: 'Results',
-      h2: 'Results from client work.',
-      cards: [
-        {
-          segment: 'Insurance agency',
-          figures: [
-            { to: 1000, prefix: '+$', suffix: '', label: 'per-client policy premiums' },
-            { to: 13, prefix: '', suffix: '%', label: 'improvement in renewal rates' },
-          ],
-          statement:
-            'Defined sales strategy increased per-client policy premiums by $1,000 and improved renewal rates by 13%.',
-        },
-        {
-          segment: 'Roofing company',
-          figures: [{ to: 20, prefix: '', suffix: '%', label: 'improvement in lead-to-close ratio' }],
-          statement: 'Sales team alignment improved the lead-to-close ratio by 20% over a 6-month window.',
-        },
-        {
-          segment: 'Tax agency',
-          figures: [{ to: 9, prefix: '', suffix: ' pts', label: 'increase in re-purchase rate' }],
-          statement:
-            'Re-purchase rate increased by 9 percentage points and services were upsold to Schedule C clients.',
-        },
-      ],
-      note: 'Results from specific client engagements. Your results depend on your starting point.',
     },
     clients: {
       label: 'Companies we are proud to work with',
       newTab: 'opens in a new tab',
     },
-    system: {
-      label: 'Proof of practice',
-      h2: 'We run Dipriva on the systems we build.',
-      intro:
-        'Our own marketing runs on governed AI. Agents draft every post. Nothing publishes until it clears every gate.',
-      steps: [
-        { title: 'Plan', body: 'A weekly plan set by cadence rules and verified trends.' },
-        { title: 'Draft', body: 'Scheduled AI agents write each post to the brand standard.' },
-        { title: 'Code checks', body: 'Brand terms, platform limits and every figure against an approved source.' },
-        { title: 'Staff review', body: 'Staff reviews each post before it publishes.' },
-        { title: 'Hold or veto', body: 'Staff can hold or veto any post before it publishes.' },
-        { title: 'Publish', body: 'Official platform APIs only. Every result logged.' },
-      ],
-      facts: [
-        'Outside figures publish only when the exact sentence appears on the cited page.',
-        'No social data feeds a lead list. A lead exists only when a person submits their own details.',
-      ],
-      close:
-        'This is the standard we install for clients: AI that does the work, under controls that make it safe to trust.',
-      cta: 'See AI and Automation',
-      href: '/services/ai-automation/',
+    check: {
+      h2: 'Find out in 30 minutes if your tool is set up right.',
+      body: 'Open a tool you already pay for and share your screen. We test it the way your customers use it, then write down what we found. The check is free, and the page is yours even if you never hire us.',
+      list: 'You get one of five answers, in writing.',
     },
-    next: {
-      label: 'Next steps',
-      h2: 'What happens after you reach out.',
-      steps: [
-        { when: 'Immediately', body: 'Your request is logged the moment you submit it.' },
-        { when: 'Within 2 business days', body: 'Manuel reads your request and replies personally.' },
-        { when: 'Strategy session', body: 'A free 30-minute session to name the first constraint.' },
-        { when: 'Written scope', body: 'If we proceed, you receive a written scope and price before any work begins.' },
-      ],
+    solutions: {
+      h2: 'If you want help after that, you choose how much.',
+      link: 'See all three solutions',
     },
-    insights: {
-      label: 'Insights',
-      h2: 'Field notes on strategy, operations and AI.',
-      intro: 'Analysis for owners and executives who run on numbers.',
-      all: 'All insights',
+    workshop: {
+      h2: 'Learn your tools in a room with other owners.',
+      body: 'The Owner Workshop is a working session in plain language. You bring the list of tools you pay for, and you leave with a written list of what to turn on first.',
+      points: ['You work on your own tools.', 'No software pitch.', 'For owners and their managers.', 'You keep the list.'],
+      cta: 'Tell me the next date',
+      note: 'In person. No date or city yet. We’ll write to you once, when both are set.',
+      sheet: {
+        title: 'Turn-On List',
+        sample: 'Sample',
+        lines: ['Tools I pay for', 'Off, or half set up', 'What to turn on first', 'Who will do it'],
+      },
+    },
+    work: {
+      h2: 'Work we have done, and what changed.',
+      cards: [
+        {
+          who: 'Insurance agency',
+          title: 'Premium per client and renewals went up.',
+          body: 'We set up how the team tracks sales and when it meets to review them, and trained people to keep it going.',
+        },
+        {
+          who: 'Roofing company',
+          title: 'They closed more of their leads.',
+          body: 'We reworked how new leads come in, get followed up and get closed, and trained the sales team to do it the same way.',
+        },
+        {
+          who: 'Tax agency',
+          title: 'More of their clients came back.',
+          body: 'The office was moving. We helped build its new website and social pages, and automated client intake and booking.',
+        },
+      ],
+      note: 'These are specific clients. Your results depend on where you start.',
+    },
+    posts: {
+      h2: 'From the blog',
+      all: 'All posts',
       minRead: 'min read',
-      langNote: '',
-    },
-    about: {
-      label: 'Founder-led',
-      h2: 'Judge us by the work product.',
-      body: 'Dipriva is founder-led. Manuel Diprés built it after more than 20 years building revenue operations and go-to-market systems for businesses in the Americas and Europe. He works in English and Spanish, and he reads every request himself.',
-      role: 'Founder, Dipriva Consulting Group',
-      cta: "Read Manuel's background",
-      href: '/about/manuel-dipres/',
-      documents: ['Implementation Playbook', 'Client Strategy Draft', '90-Day Execution Roadmap'],
-      sample: 'Sample',
-      confidential: 'Confidential',
-      page: 'Page 1',
-      standards: [
-        'Owners and dates on every line.',
-        'Every figure carries its source.',
-        'Every deliverable marked confidential.',
-        'English or Spanish, same precision.',
-      ],
     },
     faq: {
-      label: 'Questions',
       h2: 'Questions owners ask first.',
       items: [
         {
-          q: 'Who does Dipriva work with?',
-          a: 'Owners and executives of companies with 10 to 500 employees that are growing faster than their systems. Larger companies are welcome. Our published client results come from an insurance agency, a roofing company and a tax agency.',
+          q: 'Do you sell software, or get paid by companies that do?',
+          a: 'No to both, and we take no commissions. If you need something new, you buy it directly and the account is in your name.',
         },
         {
-          q: 'How does an engagement start?',
-          a: 'With a free 30-minute strategy session. If there is a fit, you receive a written scope and price before work begins.',
+          q: 'When do I not need you?',
+          a: 'When your tools already answer customers quickly, or someone on your team has time to learn them. Start with the company’s own support line. Your nearest Small Business Development Center also gives owners free advice.',
         },
         {
-          q: 'What do I receive?',
-          a: 'A 90-day execution roadmap with owners and dates. Implementation follows the scope you approve, with a do-it-yourself path or a Dipriva-assisted path for each task.',
+          q: 'What does the check cover?',
+          a: 'The tool you show us, on the day you show it. It is not a security, legal or compliance review.',
         },
         {
-          q: 'Do you work in Spanish?',
-          a: 'Yes. Manuel works with clients in English and Spanish, and every free tool on this site is available in both languages.',
+          q: 'Do you need my password?',
+          a: 'No. You sign in, share your screen and stay in control.',
         },
         {
-          q: 'Where is Dipriva based?',
-          a: 'Dipriva is based in West Michigan and works with companies across the United States and its territories.',
+          q: 'Where do you work, and in what language?',
+          a: 'Online with owners anywhere, and in person by arrangement, in English or Spanish. Our office is in Grand Rapids, Michigan.',
         },
       ],
-    },
-    final: {
-      h2: 'Find the constraint. Then remove it.',
-      body: 'Schedule a free 30-minute strategy session. We will name the first constraint to remove.',
-      primary: 'Schedule a Strategy Session',
-      secondary: 'Download a free tool',
     },
     footer: {
-      tagline: 'Engineering operational clarity.',
-      servicesTitle: 'Services',
-      toolsTitle: 'Free tools',
+      tagline: 'Use your tools the right way.',
+      solutionsTitle: 'Solutions',
       companyTitle: 'Company',
       contactTitle: 'Contact',
-      company: [
-        { label: 'About', href: '/about/' },
-        { label: 'Insights', href: '/blog/' },
-        { label: 'West Michigan', href: '/industries/west-michigan/' },
-        { label: 'Privacy', href: '/privacy/' },
-      ],
-      based: 'West Michigan · United States and territories',
+      company: { about: 'About', workshop: 'Workshop', blog: 'Blog', freeTools: 'Free worksheets', westMichigan: 'West Michigan', privacy: 'Privacy' },
+      operatedBy: 'Dipriva Consulting Group is operated by',
+      analytics: 'Analytics preferences',
     },
     lea: {
       open: 'Chat with Lea',
       title: 'Lea',
-      subtitle: 'Powered by AI · Dipriva Consulting Group',
+      subtitle: 'AI assistant · Dipriva Consulting Group',
+      // The dipriva-chat Worker repeats this greeting word for word. Change both on the same day.
       greeting:
-        'Welcome to Dipriva Consulting Group, I am Lea. We help business owners put AI and automation to work on the repetitive parts of their business, backed by strategy and operations discipline. What brings you here today?',
+        'Hi, I’m Lea, Dipriva’s AI assistant. Ask me about the free Tools Check, our services or the Owner Workshop, or I can help you pick a time. What can I answer for you?',
       placeholder: 'Type a message',
       send: 'Send',
       close: 'Close chat',
-      demoReply:
-        'This QA build does not connect to the live assistant. Schedule a Strategy Session, or write to support@dipriva.com.',
+      demoReply: 'This test copy isn’t connected to the live assistant. Write to support@dipriva.com and Manuel will answer you.',
       thinking: 'Lea is typing',
-      errorFallback: 'I cannot continue this conversation right now. Please email support@dipriva.com directly.',
+      errorFallback: 'Something went wrong on our side. Write to support@dipriva.com and Manuel will answer you.',
     },
-    mobileCta: 'Schedule a Strategy Session',
+    founderRole: 'Founder, Dipriva Consulting Group',
   },
 
   es: {
     meta: {
-      title: 'Consultoría en estrategia, operaciones e IA | Dipriva',
+      title: 'Pon a trabajar las herramientas que ya pagas | Dipriva',
       description:
-        'Dipriva diseña claridad operacional para empresas de 10 a 500 empleados: estrategia corporativa, operaciones de startups y automatización con IA, en inglés y en español.',
+        'Dipriva revisa las herramientas digitales que tu negocio ya paga, corrige lo que está mal y le enseña a tu equipo a usarlas. La primera revisión es gratuita.',
     },
-    banner: 'Prototipo de diseño para revisión. No es el sitio en vivo.',
+    banner: 'Copia de prueba para revisión. No es el sitio en vivo.',
     nav: {
-      services: 'Servicios',
-      method: 'Método',
-      results: 'Resultados',
-      insights: 'Análisis',
+      label: 'Principal',
+      check: 'Revisión gratuita',
+      solutions: 'Soluciones',
+      workshop: 'Taller',
+      blog: 'Blog',
       about: 'Nosotros',
       menu: 'Menú',
       close: 'Cerrar',
-      cta: 'Agende una sesión',
+      cta: 'Agenda tu revisión',
       skip: 'Saltar al contenido',
       theme: 'Cambiar el tema de color',
       switchLang: 'English',
       switchLangShort: 'EN',
       home: 'Inicio de Dipriva',
     },
+    newTab: '(se abre en una pestaña nueva)',
     hero: {
-      eyebrow: 'Estrategia corporativa · Operaciones de startups · IA y automatización',
-      h1: ['Diseñamos ', 'claridad operacional', ' para empresas que crecen más rápido que sus sistemas.'],
-      sub: 'Estrategia corporativa, operaciones de startups y automatización con IA para empresas de 10 a 500 empleados. Una hoja de ruta de ejecución de 90 días. En inglés y en español.',
-      ctaPrimary: 'Agende una sesión estratégica',
-      ctaSecondary: 'Haga el diagnóstico de claridad',
-      roadmap: {
-        label: 'Hoja de ruta de ejecución de 90 días',
-        phases: [
-          { days: 'Días 1 a 30', text: 'Identifique el trabajo que depende solo de usted.' },
-          { days: 'Días 31 a 60', text: 'Asigne a cada tarea un responsable y una fecha de cierre.' },
-          { days: 'Días 61 a 90', text: 'Que funcione sin usted presente.' },
-        ],
-        cta: 'Reciba la hoja de ruta gratuita',
-      },
-      stats: [
-        { value: '90 días', label: 'hoja de ruta de ejecución' },
-        { value: '10 a 500', label: 'empleados por empresa cliente' },
-        { value: '20+ años', label: 'de experiencia' },
-        { value: 'EN · ES', label: 'atención bilingüe' },
+      line: 'Para negocios dirigidos por sus dueños, en línea o en persona',
+      h1: ['Ya pagas por tus herramientas digitales. ', 'Ponlas a trabajar.'],
+      sub: 'Revisamos cómo están configurados tu correo, tu página de citas, tu lista de clientes y el programa con que manejas tus trabajos, corregimos lo que está mal y le enseñamos a tu equipo a usarlos como debe ser. La primera revisión es gratuita, y te decimos por escrito si no nos necesitas.',
+      secondary: 'Mira cómo funciona',
+      card: { title: 'Revisión de Herramientas Digitales', time: '30 minutos, en línea', link: 'Mira las cinco respuestas' },
+      stripLabel: 'Con quién trabajas',
+      strip: [
+        { value: 'Manuel Diprés', label: 'Fundador, en cada revisión', linkedin: true },
+        { value: 'Más de 20 años', label: 'creando sistemas de ventas y de clientes', linkedin: false },
+        { value: 'ES · EN', label: 'trabajamos y probamos en los dos idiomas', linkedin: false },
+        { value: 'Ningún software', label: 'que venderte, ni nuestro ni de nadie', linkedin: false },
       ],
-    },
-    marquee: {
-      label: 'Diseñado para dueños de',
-      items: [
-        'Agencias de seguros',
-        'Empresas de techado',
-        'Oficinas de impuestos',
-        'Firmas de servicios profesionales',
-        'Equipos dirigidos por su fundador',
-        'Equipos bilingües',
-      ],
-    },
-    problem: {
-      label: 'La restricción',
-      h2: 'El crecimiento se detiene cuando el dueño se convierte en el sistema.',
-      body: 'La mayoría de las empresas de 10 a 500 empleados choca con el mismo muro. Los ingresos crecen. Las decisiones siguen pasando por un solo escritorio. El seguimiento depende de quién tenga tiempo. El equipo repite trabajo que un sistema debería absorber.',
-      cards: [
-        {
-          title: 'Cada decisión lo espera a usted.',
-          body: 'Aprobaciones, precios y contrataciones se detienen cuando usted no está. La empresa avanza al ritmo de su bandeja de entrada.',
-        },
-        {
-          title: 'Las propuestas se enfrían.',
-          body: 'Las ventas viven en la memoria, no en un sistema. Los negocios se enfrían mientras el equipo atiende la operación.',
-        },
-        {
-          title: 'El trabajo manual se acumula.',
-          body: 'Captura de datos, reportes de avance y traspasos consumen horas que la automatización le devuelve al equipo.',
-        },
-      ],
-      close:
-        'Dipriva reemplaza el cuello de botella con infraestructura: prioridades claras, procesos con responsable y automatización que se sostiene.',
-    },
-    services: {
-      label: 'Servicios',
-      h2: 'Tres líneas de servicio. Un mismo estándar de ejecución.',
-      lines: [
-        {
-          key: 'strategy',
-          name: 'Estrategia corporativa',
-          headline: 'Diseñe las decisiones que definen su rumbo.',
-          body: 'Posicionamiento, precios y decisiones de crecimiento convertidos en un plan de ejecución estructurado, con responsables y fechas.',
-          href: '/es/servicios/estrategia-corporativa/',
-          cta: 'Ver Estrategia corporativa',
-        },
-        {
-          key: 'ops',
-          name: 'Operaciones de startups',
-          headline: 'Construya los sistemas que operan sin usted.',
-          body: 'Procesos documentados, responsables claros y una hoja de ruta de 90 días que saca el trabajo del escritorio del fundador.',
-          href: '/es/servicios/operaciones-de-startups/',
-          cta: 'Ver Operaciones de startups',
-        },
-        {
-          key: 'ai',
-          name: 'IA y automatización',
-          headline: 'Elimine el trabajo manual que frena a su equipo.',
-          body: 'Primero, una auditoría de flujos de trabajo. Después, IA y automatización donde más tiempo devuelven, con controles que las mantienen confiables.',
-          href: '/es/servicios/ia-y-automatizacion/',
-          cta: 'Ver IA y automatización',
-        },
-      ],
-      studio: {
-        title: 'Dipriva Studio: contenido de TikTok que usted aprueba',
-        body: 'Dipriva prepara sus videos de TikTok. Usted revisa cada uno en su propio espacio de trabajo privado y decide qué se publica. Servicio en inglés y en español.',
-        cta: 'Ver Dipriva Studio',
-        newTab: '(se abre en una pestaña nueva)',
-      },
-      bilingual: {
-        title: 'Bilingüe por diseño',
-        body: 'Consultoría en inglés o en español, con la misma precisión en ambos idiomas.',
-      },
-      tools: {
-        title: 'Herramientas de trabajo gratuitas',
-        body: 'Tres kits de trabajo en inglés y en español. Descarga gratuita.',
-        links: [
-          { label: 'Hoja de ruta operativa de 90 días', href: '/es/startup/' },
-          { label: 'Kit de seguimiento de ventas', href: '/es/estrategia/' },
-          { label: 'Por dónde automatizar primero', href: '/es/ia-automatizacion/' },
-        ],
-      },
-      session: {
-        title: 'Empiece con 30 minutos',
-        body: 'Una sesión estratégica gratuita de 30 minutos para identificar la primera restricción.',
-        cta: 'Agende una sesión estratégica',
-      },
-    },
-    method: {
-      label: 'Método',
-      h2: 'Cinco palancas. Una hoja de ruta.',
-      intro:
-        'Cada proyecto empieza midiendo las cinco palancas que mueven a una empresa de 10 a 500 empleados. Primero resolvemos la restricción con mayor retorno.',
-      levers: [
-        { key: 'pricing', name: 'Precios', body: 'Cuánto cobra y cómo lo sostiene.' },
-        { key: 'retention', name: 'Retención', body: 'Por qué renuevan sus clientes y por qué se van.' },
-        { key: 'acquisition', name: 'Adquisición', body: 'Cómo los prospectos se convierten en contratos firmados.' },
-        { key: 'operations', name: 'Operaciones', body: 'Quién es responsable de cada proceso y dónde falla.' },
-        { key: 'leadership', name: 'Estrategia y liderazgo', body: 'Hacia dónde va la empresa y quién decide.' },
-      ],
-      nodeLabels: ['Precios', 'Retención', 'Adquisición', 'Operaciones', ['Estrategia y', 'liderazgo']],
-      center: ['Hoja de ruta', 'de 90 días'],
-      steps: [
-        { title: 'Diagnosticar', body: 'Medimos las cinco palancas con sus cifras.' },
-        { title: 'Priorizar', body: 'Ordenamos las restricciones por retorno y elegimos la primera.' },
-        {
-          title: 'Construir',
-          body: 'Procesos, responsables y automatización. Cada tarea tiene una opción para hacerla usted mismo y otra con apoyo de Dipriva.',
-        },
-        { title: 'Transferir', body: 'Su equipo opera el sistema. La hoja de ruta fija las fechas.' },
-      ],
-    },
-    diagnostic: {
-      label: 'Diagnóstico de claridad',
-      h2: 'Encuentre la restricción en tres preguntas.',
-      intro:
-        'Una vista previa del diagnóstico de Dipriva. Tres preguntas, una puntuación, un siguiente paso. Sus respuestas no salen de su navegador.',
-      questions: [
-        {
-          id: 'q1',
-          dim: 'ops',
-          q: 'Cuando usted se ausenta una semana, ¿qué pasa con las decisiones?',
-          options: ['Me esperan a mí.', 'Algunas esperan, otras avanzan.', 'El equipo decide.'],
-        },
-        {
-          id: 'q2',
-          dim: 'strategy',
-          q: '¿Qué pasa después de enviar una propuesta?',
-          options: [
-            'Damos seguimiento cuando alguien se acuerda.',
-            'Una persona la registra en una lista.',
-            'Un calendario fijo se cumple siempre.',
-          ],
-        },
-        {
-          id: 'q3',
-          dim: 'ai',
-          q: '¿Cuánto de la semana de su equipo se va en tareas manuales repetidas?',
-          options: ['Más de un día.', 'Algunas horas.', 'Muy poco.'],
-        },
-      ],
-      scoreLabel: 'Puntuación de claridad',
-      pending: 'Responda las tres preguntas para ver su puntuación.',
-      note: 'Puntuación preliminar. Un proyecto completo mide las cinco palancas.',
-      results: {
-        ops: {
-          text: 'Su primera restricción: las decisiones pasan por usted. Empiece con la hoja de ruta operativa de 90 días.',
-          cta: 'Reciba la hoja de ruta',
-          href: '/es/startup/',
-        },
-        strategy: {
-          text: 'Su primera restricción: el seguimiento depende de la memoria. Empiece con el kit de seguimiento de ventas.',
-          cta: 'Reciba el kit',
-          href: '/es/estrategia/',
-        },
-        ai: {
-          text: 'Su primera restricción: el trabajo manual consume la semana. Empiece con Por dónde automatizar primero.',
-          cta: 'Reciba la hoja de trabajo',
-          href: '/es/ia-automatizacion/',
-        },
-        none: {
-          text: 'Ninguna restricción domina. Ponga a prueba el plan en una sesión estratégica de 30 minutos.',
-          cta: 'Agende una sesión estratégica',
-          href: '/es/agendar/',
-        },
-      },
-      secondary: '¿Prefiere conversar? Agende una sesión estratégica.',
-      noscript:
-        'El diagnóstico de claridad funciona en su navegador y requiere JavaScript. La hoja de ruta operativa de 90 días funciona sin él.',
-    },
-    proof: {
-      label: 'Resultados',
-      h2: 'Resultados del trabajo con clientes.',
-      cards: [
-        {
-          segment: 'Agencia de seguros',
-          figures: [
-            { to: 1000, prefix: '+$', suffix: '', label: 'en primas por cliente' },
-            { to: 13, prefix: '', suffix: '%', label: 'de mejora en renovaciones' },
-          ],
-          statement:
-            'Una estrategia de ventas definida aumentó las primas por cliente en $1,000 y mejoró la tasa de renovación en un 13%.',
-        },
-        {
-          segment: 'Empresa de techado',
-          figures: [{ to: 20, prefix: '', suffix: '%', label: 'de mejora en la tasa de cierre' }],
-          statement:
-            'La alineación del equipo de ventas mejoró la tasa de conversión de prospecto a cierre en un 20% en un periodo de 6 meses.',
-        },
-        {
-          segment: 'Agencia de impuestos',
-          figures: [{ to: 9, prefix: '', suffix: ' pts', label: 'más en la tasa de recompra' }],
-          statement:
-            'La tasa de recompra aumentó 9 puntos porcentuales y se vendieron servicios adicionales a clientes del Anexo C (Schedule C).',
-        },
-      ],
-      note: 'Resultados de proyectos específicos con clientes. Sus resultados dependen de su punto de partida.',
     },
     clients: {
       label: 'Empresas con las que nos enorgullece trabajar',
       newTab: 'se abre en una pestaña nueva',
     },
-    system: {
-      label: 'Prueba en la práctica',
-      h2: 'Operamos Dipriva con los sistemas que construimos.',
-      intro:
-        'Nuestro propio marketing funciona con IA gobernada. Agentes de IA redactan cada publicación. Nada se publica sin superar cada control.',
-      steps: [
-        { title: 'Plan', body: 'Un plan semanal según reglas de cadencia y tendencias verificadas.' },
-        { title: 'Redacción', body: 'Agentes de IA programados redactan cada publicación con el estándar de la marca.' },
-        {
-          title: 'Controles de código',
-          body: 'Términos de marca, límites de cada plataforma y cada cifra contra una fuente aprobada.',
-        },
-        { title: 'Revisión del personal', body: 'El personal revisa cada publicación antes de su difusión.' },
-        { title: 'Detener o vetar', body: 'El personal puede detener o vetar cualquier publicación antes de su difusión.' },
-        { title: 'Publicación', body: 'Solo APIs oficiales de cada plataforma. Cada resultado queda registrado.' },
-      ],
-      facts: [
-        'Las cifras externas se publican solo cuando la frase exacta aparece en la página citada.',
-        'Ningún dato de redes sociales alimenta una lista de prospectos. Un prospecto existe solo cuando una persona envía sus propios datos.',
-      ],
-      close:
-        'Este es el estándar que instalamos para nuestros clientes: IA que hace el trabajo, con controles que la hacen confiable.',
-      cta: 'Ver IA y automatización',
-      href: '/es/servicios/ia-y-automatizacion/',
+    check: {
+      h2: 'Descubre en 30 minutos si tu herramienta está bien configurada.',
+      body: 'Abre una herramienta que ya pagas y comparte tu pantalla. La probamos como la usan tus clientes y luego escribimos lo que encontramos. La revisión es gratuita, y la página es tuya aunque nunca nos contrates.',
+      list: 'Recibes una de cinco respuestas, por escrito.',
     },
-    next: {
-      label: 'Siguientes pasos',
-      h2: 'Qué pasa después de contactarnos.',
-      steps: [
-        { when: 'De inmediato', body: 'Su solicitud queda registrada en el momento en que la envía.' },
-        { when: 'En 2 días hábiles', body: 'Manuel lee su solicitud y le responde personalmente.' },
-        { when: 'Sesión estratégica', body: 'Una sesión gratuita de 30 minutos para identificar la primera restricción.' },
+    solutions: {
+      h2: 'Si quieres ayuda después, tú decides cuánta.',
+      link: 'Mira las tres soluciones',
+    },
+    workshop: {
+      h2: 'Aprende a usar tus herramientas junto a otros dueños.',
+      body: 'El Taller para Dueños de Negocio es una sesión de trabajo en lenguaje sencillo. Traes la lista de herramientas que pagas y te llevas una lista escrita de qué activar primero.',
+      points: ['Trabajas con tus herramientas.', 'Sin venta de software.', 'Para dueños y sus gerentes.', 'La lista es tuya.'],
+      cta: 'Avísame de la próxima fecha',
+      note: 'En persona. Todavía no hay fecha ni ciudad. Te escribiremos una sola vez, cuando las haya.',
+      sheet: {
+        title: 'Lista de Activación',
+        sample: 'Ejemplo',
+        lines: ['Herramientas que pago', 'Desactivado o a medias', 'Qué activar primero', 'Quién lo hará'],
+      },
+    },
+    work: {
+      h2: 'Trabajo que hemos hecho y lo que cambió.',
+      cards: [
         {
-          when: 'Alcance por escrito',
-          body: 'Si avanzamos, recibe un alcance y un precio por escrito antes de iniciar cualquier trabajo.',
+          who: 'Agencia de seguros',
+          title: 'Subieron la prima por cliente y las renovaciones.',
+          body: 'Organizamos cómo el equipo lleva el control de sus ventas y cuándo se reúne para revisarlas, y capacitamos al personal para mantenerlo.',
+        },
+        {
+          who: 'Empresa de techado',
+          title: 'Convirtieron a más de sus interesados en clientes.',
+          body: 'Reorganizamos cómo llegan los interesados nuevos, cómo se les da seguimiento y cómo se cierra la venta, y capacitamos al equipo de ventas para hacerlo de la misma manera.',
+        },
+        {
+          who: 'Oficina de impuestos',
+          title: 'Más de sus clientes volvieron.',
+          body: 'La oficina se estaba mudando. Ayudamos a crear su nuevo sitio web y sus páginas en redes sociales, y automatizamos el registro de clientes y las citas.',
         },
       ],
+      note: 'Son clientes específicos. Tus resultados dependen de tu punto de partida.',
     },
-    insights: {
-      label: 'Análisis',
-      h2: 'Notas de campo sobre estrategia, operaciones e IA.',
-      intro: 'Análisis para dueños y directivos que dirigen con números.',
-      all: 'Todos los análisis',
+    posts: {
+      h2: 'Del blog',
+      all: 'Todos los artículos',
       minRead: 'min de lectura',
-      langNote: '',
-    },
-    about: {
-      label: 'Dirigida por su fundador',
-      h2: 'Júzguenos por el trabajo entregado.',
-      body: 'Dipriva es una firma dirigida por su fundador. Manuel Diprés la creó después de más de 20 años construyendo operaciones de ingresos y sistemas comerciales para empresas en las Américas y Europa. Trabaja en inglés y en español, y lee personalmente cada solicitud.',
-      role: 'Fundador, Dipriva Consulting Group',
-      cta: 'Conozca la trayectoria de Manuel',
-      href: '/es/nosotros/manuel-dipres/',
-      documents: ['Manual de implementación', 'Borrador de estrategia', 'Hoja de ruta de 90 días'],
-      sample: 'Muestra',
-      confidential: 'Confidencial',
-      page: 'Página 1',
-      standards: [
-        'Responsables y fechas en cada línea.',
-        'Cada cifra lleva su fuente.',
-        'Cada entregable marcado como confidencial.',
-        'Inglés o español, con la misma precisión.',
-      ],
     },
     faq: {
-      label: 'Preguntas',
-      h2: 'Lo primero que preguntan los dueños.',
+      h2: 'Lo que los dueños preguntan primero.',
       items: [
         {
-          q: '¿Con quién trabaja Dipriva?',
-          a: 'Con dueños y directivos de empresas de 10 a 500 empleados que crecen más rápido que sus sistemas. También trabajamos con empresas más grandes. Nuestros resultados publicados provienen de una agencia de seguros, una empresa de techado y una agencia de impuestos.',
+          q: '¿Venden software o les paga alguna empresa que lo venda?',
+          a: 'No a las dos cosas, y no recibimos comisiones. Si necesitas algo nuevo, lo compras directamente y la cuenta queda a tu nombre.',
         },
         {
-          q: '¿Cómo empieza un proyecto?',
-          a: 'Con una sesión estratégica gratuita de 30 minutos. Si hay afinidad, recibe un alcance y un precio por escrito antes de iniciar el trabajo.',
+          q: '¿Cuándo no los necesito?',
+          a: 'Cuando tus herramientas ya responden rápido a tus clientes o alguien de tu equipo tiene tiempo de aprender a usarlas. Empieza por la línea de soporte de la propia empresa. El Small Business Development Center más cercano también asesora gratis a dueños de negocio.',
         },
         {
-          q: '¿Qué recibo?',
-          a: 'Una hoja de ruta de ejecución de 90 días con responsables y fechas. La implementación sigue el alcance que usted aprueba, con una opción para hacerla usted mismo o con apoyo de Dipriva en cada tarea.',
+          q: '¿Qué cubre la revisión?',
+          a: 'La herramienta que nos muestras, el día que la muestras. No es una revisión de seguridad, legal ni de cumplimiento normativo.',
         },
         {
-          q: '¿Trabajan en español?',
-          a: 'Sí. Manuel trabaja con clientes en inglés y en español, y cada herramienta gratuita de este sitio está disponible en ambos idiomas.',
+          q: '¿Necesitan mi contraseña?',
+          a: 'No. Entras a tu cuenta, compartes tu pantalla y mantienes el control.',
         },
         {
-          q: '¿Dónde está Dipriva?',
-          a: 'Dipriva tiene su sede en West Michigan y trabaja con empresas en todo Estados Unidos y sus territorios.',
+          q: '¿Dónde trabajan y en qué idioma?',
+          a: 'En línea con dueños en cualquier lugar, y en persona previo acuerdo, en español o en inglés. Nuestra oficina está en Grand Rapids, Michigan.',
         },
       ],
-    },
-    final: {
-      h2: 'Encuentre la restricción. Después, elimínela.',
-      body: 'Agende una sesión estratégica gratuita de 30 minutos. Identificaremos la primera restricción a eliminar.',
-      primary: 'Agende una sesión estratégica',
-      secondary: 'Descargue una herramienta gratuita',
     },
     footer: {
-      tagline: 'Ingeniería de claridad operacional.',
-      servicesTitle: 'Servicios',
-      toolsTitle: 'Herramientas gratuitas',
+      tagline: 'Usa tus herramientas como debe ser.',
+      solutionsTitle: 'Soluciones',
       companyTitle: 'Empresa',
       contactTitle: 'Contacto',
-      company: [
-        { label: 'Nosotros', href: '/es/nosotros/' },
-        { label: 'Análisis', href: '/es/blog/' },
-        { label: 'West Michigan', href: '/es/industrias/oeste-de-michigan/' },
-        { label: 'Privacidad', href: '/es/privacidad/' },
-      ],
-      based: 'West Michigan · Estados Unidos y territorios',
+      company: { about: 'Nosotros', workshop: 'Taller', blog: 'Blog', freeTools: 'Hojas gratuitas', westMichigan: 'West Michigan', privacy: 'Privacidad' },
+      operatedBy: 'Dipriva Consulting Group es operada por',
+      analytics: 'Preferencias de analítica',
     },
     lea: {
-      open: 'Converse con Lea',
+      open: 'Conversa con Lea',
       title: 'Lea',
-      subtitle: 'Con tecnología de IA · Dipriva Consulting Group',
+      subtitle: 'Asistente de IA · Dipriva Consulting Group',
+      // The dipriva-chat Worker repeats this greeting word for word. Change both on the same day.
       greeting:
-        'Bienvenido a Dipriva Consulting Group, soy Lea. Ayudamos a dueños de negocio a poner la inteligencia artificial y la automatización a trabajar en las tareas repetitivas de su negocio, con disciplina de estrategia y operaciones. ¿Qué lo trae hoy?',
-      placeholder: 'Escriba un mensaje',
+        'Hola, soy Lea, la asistente de IA de Dipriva. Pregúntame por la revisión gratuita, nuestros servicios o el Taller para Dueños de Negocio, o te ayudo a elegir día y hora. ¿En qué te ayudo?',
+      placeholder: 'Escribe un mensaje',
       send: 'Enviar',
       close: 'Cerrar el chat',
-      demoReply:
-        'Esta versión de QA no está conectada a la asistente en vivo. Agende una sesión estratégica o escriba a support@dipriva.com.',
+      demoReply: 'Esta copia de prueba no está conectada a la asistente. Escribe a support@dipriva.com y Manuel te responde.',
       thinking: 'Lea está escribiendo',
-      errorFallback: 'No puedo continuar esta conversación en este momento. Por favor escriba directamente a support@dipriva.com.',
+      errorFallback: 'Algo falló de nuestro lado. Escribe a support@dipriva.com y Manuel te responde.',
     },
-    mobileCta: 'Agende una sesión estratégica',
+    founderRole: 'Fundador, Dipriva Consulting Group',
   },
 } as const;
 
@@ -752,6 +305,7 @@ export const blogCopy: Record<
     h1: string;
     intro: string;
     all: string;
+    filter: string;
     by: string;
     minRead: string;
     onThisPage: string;
@@ -770,65 +324,67 @@ export const blogCopy: Record<
   }
 > = {
   en: {
-    title: 'Dipriva Insights',
-    metaTitle: 'Insights on Strategy, Operations and AI | Dipriva',
+    title: 'Blog',
+    metaTitle: 'Blog: Plain Answers About Your Business Tools | Dipriva',
     description:
-      'Analysis for owners and executives of companies with 10 to 500 employees: corporate strategy, startup operations and AI automation.',
-    h1: 'Field notes on strategy, operations and AI.',
-    intro: 'Analysis for owners and executives of companies with 10 to 500 employees. Written to be used.',
+      'Plain answers for business owners about the tools they already pay for: what to turn on, what to leave off and how to set it up. In English and Spanish.',
+    h1: 'Plain answers about the tools you already have.',
+    intro: 'What to turn on, what to leave off, and how to set it up. Written for owners, in English and Spanish.',
     all: 'All',
+    filter: 'Filter by topic',
     by: 'By',
     minRead: 'min read',
     onThisPage: 'On this page',
-    related: 'Related insights',
-    back: 'All insights',
+    related: 'More posts',
+    back: 'All posts',
     home: 'Home',
     undated: 'Undated',
-    takeaways: 'Key takeaways',
-    faq: 'Frequently asked questions',
+    takeaways: 'The short version',
+    faq: 'Questions',
     sources: 'Sources',
     publishedOn: 'Published',
-    retrievedOn: 'Retrieved',
+    retrievedOn: 'Read on',
     updated: 'Updated',
     share: { label: 'Share', linkedin: 'Share on LinkedIn', facebook: 'Share on Facebook', x: 'Share on X', email: 'Share by email', copy: 'Copy link', copied: 'Link copied' },
     ctaByCluster: {
       'Corporate Strategy': {
-        title: 'Proposals go quiet. Follow-up wins them back.',
-        body: 'Five touches after every proposal and the message for each one. Free in English and Spanish.',
+        title: 'A quote went out and nobody wrote back.',
+        body: 'Five follow-ups, the message for each one, and a tracker that sets the dates. Free, in English and Spanish.',
         cta: 'Get the Sales Follow-Up Kit',
         href: '/strategy/',
       },
       'Startup Operations': {
-        title: 'Everything runs through you. Move it in 90 days.',
-        body: 'A one-page plan that names what leaves your desk, who owns it next and the date it moves.',
+        title: 'Everything still runs through you.',
+        body: 'One page that names what leaves your desk, who takes it and by when. Free, in English and Spanish.',
         cta: 'Get the 90-Day Operating Roadmap',
         href: '/startup/',
       },
       'AI and Automation': {
-        title: 'Find where to automate first.',
-        body: 'Score the tasks your team repeats and find the one to automate first. Free in English and Spanish.',
+        title: 'Not sure what to hand to a tool first?',
+        body: 'Score the tasks your team repeats and find the one to start with. Free, in English and Spanish.',
         cta: 'Get the worksheet',
         href: '/ai-automation/',
       },
     },
   },
   es: {
-    title: 'Análisis de Dipriva',
-    metaTitle: 'Análisis de estrategia, operaciones e IA | Dipriva',
+    title: 'Blog',
+    metaTitle: 'Blog: respuestas claras sobre tus herramientas | Dipriva',
     description:
-      'Análisis para dueños y directivos de empresas de 10 a 500 empleados: estrategia corporativa, operaciones de startups y automatización con IA.',
-    h1: 'Notas de campo sobre estrategia, operaciones e IA.',
-    intro: 'Análisis para dueños y directivos de empresas de 10 a 500 empleados. Escrito para usarse.',
+      'Respuestas claras para dueños de negocio sobre las herramientas digitales que ya pagan: qué activar, qué dejar apagado y cómo configurarlo. En español y en inglés.',
+    h1: 'Respuestas claras sobre las herramientas digitales que ya tienes.',
+    intro: 'Qué activar, qué dejar apagado y cómo configurarlo. Escrito para dueños, en español y en inglés.',
     all: 'Todos',
+    filter: 'Filtrar por tema',
     by: 'Por',
     minRead: 'min de lectura',
     onThisPage: 'En esta página',
-    related: 'Análisis relacionados',
-    back: 'Todos los análisis',
+    related: 'Más artículos',
+    back: 'Todos los artículos',
     home: 'Inicio',
     undated: 'Sin fecha',
-    takeaways: 'Puntos clave',
-    faq: 'Preguntas frecuentes',
+    takeaways: 'En pocas palabras',
+    faq: 'Preguntas',
     sources: 'Fuentes',
     publishedOn: 'Publicado',
     retrievedOn: 'Consultado',
@@ -836,21 +392,21 @@ export const blogCopy: Record<
     share: { label: 'Compartir', linkedin: 'Compartir en LinkedIn', facebook: 'Compartir en Facebook', x: 'Compartir en X', email: 'Compartir por correo', copy: 'Copiar enlace', copied: 'Enlace copiado' },
     ctaByCluster: {
       'Corporate Strategy': {
-        title: 'Las propuestas se enfrían. El seguimiento las recupera.',
-        body: 'Cinco contactos después de cada propuesta y el mensaje para cada uno. Gratis en inglés y en español.',
-        cta: 'Reciba el kit de seguimiento de ventas',
+        title: 'Enviaste una cotización y nadie contestó.',
+        body: 'Cinco mensajes de seguimiento, el texto de cada uno y una hoja que pone las fechas. Gratis, en español y en inglés.',
+        cta: 'Descarga el kit de seguimiento de ventas',
         href: '/es/estrategia/',
       },
       'Startup Operations': {
-        title: 'Todo pasa por usted. Muévalo en 90 días.',
-        body: 'Un plan de una página que nombra lo que sale de su escritorio, quién lo asume y la fecha en que cambia de manos.',
-        cta: 'Reciba la hoja de ruta operativa de 90 días',
+        title: 'Todo sigue pasando por ti.',
+        body: 'Una página que dice qué sale de tu escritorio, quién lo toma y para cuándo. Gratis, en español y en inglés.',
+        cta: 'Descarga la hoja de ruta operativa de 90 días',
         href: '/es/startup/',
       },
       'AI and Automation': {
-        title: 'Encuentre por dónde automatizar primero.',
-        body: 'Califique las tareas que su equipo repite y encuentre la primera que conviene automatizar. Gratis en inglés y en español.',
-        cta: 'Reciba la hoja de trabajo',
+        title: '¿No sabes qué dejarle primero a una herramienta?',
+        body: 'Califica las tareas que tu equipo repite y encuentra por cuál empezar. Gratis, en español y en inglés.',
+        cta: 'Descarga la hoja de trabajo',
         href: '/es/ia-automatizacion/',
       },
     },

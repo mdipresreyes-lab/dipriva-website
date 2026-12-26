@@ -1,7 +1,8 @@
 ---
 import Icon from '../Icon.astro';
 import { copy, type Lang } from '../../lib/copy';
-import { schedulePath } from '../../lib/site';
+import { CTA, steps } from '../../lib/offer';
+import { LINKEDIN_FOUNDER, schedulePath } from '../../lib/site';
 
 interface Props {
   lang: Lang;
@@ -9,43 +10,44 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = copy[lang].hero;
-const [before, emphasis, after] = t.h1;
+const [start, emphasis] = t.h1;
 ---
 
-<section class="relative overflow-hidden" data-hero aria-labelledby="hero-title">
+<section id="top" class="relative overflow-hidden border-b border-line" data-hero aria-labelledby="hero-title">
   <div class="grid-paper grid-fade pointer-events-none absolute inset-0" aria-hidden="true"></div>
   <canvas id="flow" class="flow pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true"></canvas>
 
-  <div class="container-x relative pt-12 pb-16 sm:pt-16 lg:pt-16 lg:pb-20">
-    <div class="grid items-center gap-14 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-12">
+  <div class="container-x relative pt-10 pb-12 sm:pt-14 lg:pb-14">
+    <div class="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_370px] lg:gap-14">
       <div>
-        <p class="eyebrow reveal">{t.eyebrow}</p>
-        <h1 id="hero-title" class="display mt-6 text-[clamp(2.5rem,4.9vw,4.3rem)] text-ink">
-          {before}<span class="swipe">{emphasis}</span>{after}
+        <p class="text-[1.06rem] font-medium leading-normal text-balance text-muted">{t.line}</p>
+        <h1
+          id="hero-title"
+          class:list={['display mt-4 max-w-[760px] text-ink', lang === 'es' ? 'text-[clamp(2.35rem,4.65vw,4.2rem)]' : 'text-[clamp(2.6rem,5.3vw,4.75rem)]']}
+        >
+          {start}<span class="swipe">{emphasis}</span>
         </h1>
-        <p class="lede reveal mt-7 max-w-[58ch]" style="--d: 120ms">{t.sub}</p>
-        <div class="reveal mt-9 flex flex-wrap gap-3" style="--d: 200ms">
+        <p class="lede reveal mt-6 max-w-[62ch]" style="--d: 80ms">{t.sub}</p>
+        <div class="reveal mt-8 flex flex-wrap gap-3" style="--d: 140ms">
           <a href={schedulePath(lang)} class="btn btn-primary">
-            {t.ctaPrimary}
+            {CTA[lang]}
             <Icon name="arrow" size={18} class="arrow" />
           </a>
-          <a href="#diagnostic" class="btn btn-ghost">{t.ctaSecondary}</a>
+          <a href="#tools-check" class="btn btn-ghost hidden sm:inline-flex">{t.secondary}</a>
         </div>
       </div>
 
-      <aside class="roadmap-card reveal card p-6 sm:p-7" style="--d: 260ms" aria-label={t.roadmap.label}>
-        <div class="flex items-center justify-between gap-4">
-          <p class="eyebrow !text-ink">{t.roadmap.label}</p>
-          <span class="grid size-8 place-content-center rounded-full bg-brand font-display text-sm text-on-brand" aria-hidden="true">D</span>
+      <aside class="check-card reveal card hidden p-6 sm:block sm:p-7" style="--d: 200ms" aria-labelledby="check-card-title">
+        <div class="flex items-start justify-between gap-4 border-b border-line pb-4">
+          <div>
+            <p id="check-card-title" class="font-display text-[1.35rem] leading-tight font-semibold">{t.card.title}</p>
+            <p class="mt-1 text-[0.95rem] font-medium text-muted">{t.card.time}</p>
+          </div>
+          <span class="grid size-8 shrink-0 place-content-center rounded-full bg-brand font-display text-sm text-on-brand" aria-hidden="true">D</span>
         </div>
-        <div class="relative mt-6 h-1.5 overflow-hidden rounded-full bg-surface" aria-hidden="true">
-          <span class="roadmap-fill absolute inset-y-0 left-0 rounded-full bg-brand"></span>
-          <span class="absolute inset-y-0 left-1/3 w-px bg-paper-raised"></span>
-          <span class="absolute inset-y-0 left-2/3 w-px bg-paper-raised"></span>
-        </div>
-        <ol class="mt-6 space-y-5">
+        <ol class="mt-5 space-y-4">
           {
-            t.roadmap.phases.map((phase, i) => (
+            steps[lang].map((step, i) => (
               <li class="grid grid-cols-[auto_1fr] gap-4">
                 <span
                   class:list={[
@@ -57,33 +59,44 @@ const [before, emphasis, after] = t.h1;
                   {i + 1}
                 </span>
                 <div>
-                  <p class="text-xs font-semibold tracking-wide text-muted">{phase.days}</p>
-                  <p class="mt-1 font-display text-[1.08rem] leading-snug font-semibold">{phase.text}</p>
+                  <p class="mt-0.5 text-sm font-semibold text-muted">{step.title}</p>
+                  <p class="mt-0.5 font-display text-[1.1rem] leading-snug font-semibold">{step.body}</p>
                 </div>
               </li>
             ))
           }
         </ol>
-        <a href="/startup/" class="link-arrow mt-7 text-sm">
-          {t.roadmap.cta}
+        <a href="#answers" class="link-arrow mt-6 text-[0.95rem]">
+          {t.card.link}
           <Icon name="arrow" size={15} class="arrow" />
         </a>
       </aside>
     </div>
 
-    <dl
-      class="reveal mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-4"
-      style="--d: 320ms"
+    <ul
+      class="reveal mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line lg:mt-12 lg:grid-cols-4"
+      style="--d: 240ms"
+      aria-label={t.stripLabel}
     >
       {
-        t.stats.map((s) => (
-          <div class="flex flex-col-reverse gap-1 bg-paper-raised px-5 py-4">
-            <dt class="text-xs leading-snug text-muted">{s.label}</dt>
-            <dd class="font-display text-xl font-semibold tracking-tight sm:text-2xl">{s.value}</dd>
-          </div>
+        t.strip.map((cell) => (
+          <li class="relative bg-paper-raised px-4 py-4 sm:px-5">
+            <span class="block font-display text-[1.15rem] leading-tight font-semibold sm:text-2xl">
+              {cell.linkedin ? (
+                <a href={LINKEDIN_FOUNDER} rel="noopener" target="_blank" class="after:absolute after:inset-0 hover:underline hover:underline-offset-4">
+                  {cell.value}
+                  <span class="sr-only">, LinkedIn {copy[lang].newTab}</span>
+                </a>
+              ) : (
+                cell.value
+              )}
+            </span>
+            <span class="mt-1 block text-[0.85rem] leading-snug text-muted">{cell.label}</span>
+            {cell.linkedin && <Icon name="linkedin" size={18} class="absolute top-4 right-4 hidden text-muted sm:block" />}
+          </li>
         ))
       }
-    </dl>
+    </ul>
   </div>
 </section>
 
@@ -104,40 +117,9 @@ const [before, emphasis, after] = t.h1;
       opacity: 0.5;
     }
   }
-  .roadmap-card {
+  .check-card {
     box-shadow: var(--shadow);
-    backdrop-filter: blur(6px);
-    background: color-mix(in oklab, var(--paper-raised) 92%, transparent);
-  }
-  .roadmap-fill {
-    width: 34%;
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .roadmap-card {
-      animation: float 7s ease-in-out infinite;
-    }
-    .roadmap-fill {
-      width: 0%;
-      animation: fill-roadmap 9s cubic-bezier(0.65, 0, 0.35, 1) 1.2s infinite;
-    }
-  }
-  @keyframes float {
-    50% {
-      translate: 0 -8px;
-    }
-  }
-  @keyframes fill-roadmap {
-    0% {
-      width: 0%;
-    }
-    70%,
-    88% {
-      width: 100%;
-    }
-    100% {
-      width: 100%;
-      opacity: 0;
-    }
+    background: color-mix(in oklab, var(--paper-raised) 94%, transparent);
   }
 </style>
 
