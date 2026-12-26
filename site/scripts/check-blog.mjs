@@ -5,7 +5,8 @@
 //   - the generic template labels (THE SIGNAL and the rest, English and Spanish)
 //   - a description outside 120 to 160 characters
 //   - a keyword missing from the title or description, or from the first 100 words
-//   - no link to a service page, or none to a lead page (in the post's own language)
+//   - no link to a page of the offer (Tools Check, Solutions, Services, Workshop), or none to a
+//     free worksheet, in the post's own language
 //   - a figure (percentage, dollar amount, multiple) with no sources entry
 //       warning on the posts listed in scripts/blog-baseline.json, failure on every other post
 //   - a Spanish post whose translationOf does not name a real English post
@@ -17,6 +18,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse as parseYaml } from 'yaml';
+import { currentLink } from '../src/lib/internalLinks.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const siteRoot = path.resolve(here, '..');
@@ -46,17 +48,19 @@ const GENERIC_LABELS = {
 };
 
 // Page paths come from the site's own data files so this gate cannot drift from the real URLs.
-const servicesSrc = fs.readFileSync(path.join(siteRoot, 'src', 'lib', 'services.ts'), 'utf8');
+const siteSrc = fs.readFileSync(path.join(siteRoot, 'src', 'lib', 'site.ts'), 'utf8');
 const magnetsSrc = fs.readFileSync(path.join(siteRoot, 'src', 'lib', 'magnets.ts'), 'utf8');
-const serviceSlugs = [...servicesSrc.matchAll(/^\s{6}slug: '([^']+)'/gm)].map((m) => m[1]); // en, es, en, es, en, es
-const servicePaths = {
-  en: serviceSlugs.filter((_, i) => i % 2 === 0).map((s) => `/services/${s}/`),
-  es: serviceSlugs.filter((_, i) => i % 2 === 1).map((s) => `/es/servicios/${s}/`),
-};
+const offerPaths = { en: [], es: [] };
+for (const key of ['toolsCheck', 'solutions', 'services', 'workshop']) {
+  const m = siteSrc.match(new RegExp(`^\\s+${key}: \\{ en: '(/[^']+)', es: '(/es/[^']+)' \\}`, 'm'));
+  if (!m) continue;
+  offerPaths.en.push(m[1]);
+  offerPaths.es.push(m[2]);
+}
 const leadPaths = { en: [], es: [] };
 for (const m of magnetsSrc.matchAll(/^\s{6}path: '(\/[^']+)'/gm)) leadPaths[m[1].startsWith('/es/') ? 'es' : 'en'].push(m[1]);
-if (servicePaths.en.length !== 3 || servicePaths.es.length !== 3 || leadPaths.en.length !== 3 || leadPaths.es.length !== 3) {
-  console.error(`check-blog: could not read the service and lead page paths (found ${servicePaths.en.length}/${servicePaths.es.length} service, ${leadPaths.en.length}/${leadPaths.es.length} lead).`);
+if (offerPaths.en.length !== 4 || leadPaths.en.length !== 3 || leadPaths.es.length !== 3) {
+  console.error(`check-blog: could not read the offer and worksheet paths (found ${offerPaths.en.length} offer, ${leadPaths.en.length}/${leadPaths.es.length} worksheet).`);
   process.exit(1);
 }
 
@@ -126,7 +130,8 @@ const firstWords = (md, n) => plainText(md).split(/\s+/).filter(Boolean).slice(0
 function linkTargets(md) {
   const out = new Set();
   const add = (u) => {
-    let url = u.trim().replace(/^<|>$/g, '');
+    // A link to a page that moved counts as its new page, which is where the build points it.
+    let url = currentLink(u.trim().replace(/^<|>$/g, ''));
     url = url.replace(/^https?:\/\/(?:www\.)?dipriva\.com/i, '');
     if (!url.startsWith('/')) return;
     url = url.split('#')[0].split('?')[0];
@@ -223,10 +228,10 @@ function checkPost(post, englishSlugs, englishPosts) {
     if (!hasPhrase(firstWords(body, 100), keyword)) fail(`keyword "${keyword}" is not in the first 100 words`);
   }
 
-  // Links to a service page and a lead page.
+  // Links to a page of the offer and to a free worksheet.
   const targets = linkTargets(body);
-  if (!servicePaths[lang].some((p) => targets.has(p))) fail(`no link to a service page (${servicePaths[lang].join(', ')})`);
-  if (!leadPaths[lang].some((p) => targets.has(p))) fail(`no link to a lead page (${leadPaths[lang].join(', ')})`);
+  if (!offerPaths[lang].some((p) => targets.has(p))) fail(`no link to a page of the offer (${offerPaths[lang].join(', ')})`);
+  if (!leadPaths[lang].some((p) => targets.has(p))) fail(`no link to a free worksheet (${leadPaths[lang].join(', ')})`);
 
   // Figures need a sources entry (or an illustrative marker).
   const sources = Array.isArray(meta.sources) ? meta.sources : [];

@@ -1,0 +1,57 @@
+---
+import Base from '../../layouts/Base.astro';
+import Actions from '../parts/Actions.astro';
+import Closing from '../parts/Closing.astro';
+import PageHero from '../parts/PageHero.astro';
+import Ways from '../parts/Ways.astro';
+import type { Lang } from '../../lib/copy';
+import { solutions } from '../../lib/help';
+import { breadcrumbs, paths, webPage } from '../../lib/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const c = solutions[lang];
+const path = paths.solutions[lang];
+const schema = [webPage(path, c.meta, lang), breadcrumbs(lang, [{ label: c.crumb, path }])];
+---
+
+<Base lang={lang} title={c.meta.title} description={c.meta.description} alternate={paths.solutions} schema={schema}>
+  <PageHero lang={lang} id="solutions-title" crumbs={[{ label: c.crumb }]} h1={c.h1} sub={c.sub}>
+    <Actions lang={lang} other class="mt-8" />
+  </PageHero>
+
+  <section class="py-16 lg:py-24" aria-labelledby="problems-title">
+    <div class="container-x">
+      <h2 id="problems-title" class="h2 reveal max-w-[24ch]">{c.problemsH2}</h2>
+      <ul class="mt-10 grid gap-4 md:grid-cols-2">
+        {
+          c.problems.map((p, i) => (
+            <li class="card reveal flex flex-col p-6 sm:p-8" style={`--d: ${(i % 2) * 70}ms`}>
+              <h3 class="font-display text-[clamp(1.4rem,2vw,1.7rem)] leading-tight font-semibold">{p.title}</h3>
+              <p class="mt-3 leading-relaxed text-muted">{p.body}</p>
+              <div class="mt-auto pt-6">
+                <p class="border-t border-line pt-5 leading-relaxed">
+                  <span class="font-semibold">{c.fixLabel}: </span>
+                  {p.fix}
+                </p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="reveal mt-10 max-w-[44ch] font-display text-[clamp(1.35rem,2.1vw,1.75rem)] leading-snug font-medium italic">{c.ai}</p>
+    </div>
+  </section>
+
+  <section id="help" class="bg-surface py-20 lg:py-28" aria-labelledby="help-title">
+    <div class="container-x">
+      <h2 id="help-title" class="h2 reveal max-w-[26ch]">{c.ways.h2}</h2>
+      <div class="reveal mt-10"><Ways lang={lang} detailed /></div>
+    </div>
+  </section>
+
+  <Closing lang={lang} id="closing-title" h2={c.closing.h2} body={c.closing.body} />
+</Base>

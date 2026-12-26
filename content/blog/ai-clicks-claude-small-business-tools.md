@@ -1,10 +1,10 @@
 ---
 title: 'Google now counts your AI clicks. Claude does the work.'
 date: '2026-12-06'
-updated: '2026-12-06'
+updated: '2026-12-26'
 slug: ai-clicks-claude-small-business-tools
 seoTitle: 'Google Counts AI Clicks, Claude Does the Work'
-description: 'Google now reports the clicks its AI answers send you, and Claude works inside QuickBooks and HubSpot. What a firm with 10 to 500 employees does with both.'
+description: 'Google now reports the clicks its AI answers send you, and Claude works inside QuickBooks and HubSpot. What a small firm can do with both this month.'
 cluster: 'AI and Automation'
 keyword: 'AI clicks'
 author: 'Manuel Diprés'
@@ -12,7 +12,7 @@ published: true
 takeaways:
   - 'Google''s December 1 Search Console update adds clicks and average CTR to the generative AI performance reports, so a firm can now see how many AI clicks its pages receive, against impressions.'
   - 'Claude for Small Business puts Claude inside QuickBooks, HubSpot, and the tools a firm already pays for, and nothing sends, posts, or pays until the owner approves it.'
-  - 'Claude Duet works as a proactive partner on its own virtual machine, with a morning brief and approval before every consequential action, and Dipriva sets up the measurement and the connections inside a 90-day execution roadmap.'
+  - 'Claude Duet works as a proactive partner on its own virtual machine, with a morning brief and approval before every consequential action.'
 faq:
   - q: 'What did Google add to Search Console on December 1?'
     a: 'Clicks and average CTR joined impressions in the generative AI performance reports for Search and Discover. Google also added AI query groups and impression share, generative AI reporting for platform properties, and a unified overview with property groups.'
@@ -165,13 +165,11 @@ First, open Search Console and open the generative AI performance report. Turn o
 
 Second, connect one tool to Claude. QuickBooks first. Run one job: the cash position against incoming PayPal settlements, with the reminders queued for approval, not sent. Watch what Claude does, approve or correct it, and run the same job again next week. One tool, one job, one approval at a time. That is the whole start.
 
-## Dipriva sets up the measurement and the connections
+## Start with one page and one tool
 
-This is the selling point, stated plainly: Dipriva can help a firm set up the measurement and the connections, and the work fits inside the 90-day execution roadmap Dipriva uses for firms with 10 to 500 employees.
+Do the measurement yourself. Open the AI clicks report, find the page that gets shown and not clicked, and rewrite its first paragraph so it answers the buyer's first question. Put a monthly date on the calendar and read the report again.
 
-The work has four parts. First, Dipriva reads the AI clicks report monthly, so the firm knows which pages the AI answers cite and which ones readers actually open. Second, Dipriva rewrites the pages that earn impressions but no clicks, starting with the service pages that should bring buyers, so each one answers the buyer's first question with the firm's own process and specifics. Third, Dipriva connects QuickBooks first, with the approval rule written down: Claude reads and drafts, nothing sends, posts, or pays without the owner's approval, and the first jobs run watched. Fourth, Dipriva joins the Duet waitlist for the firm and names the jobs Duet may run when the preview opens, with the same approval rule in place.
-
-The roadmap ends the way it always does: the measurement has a named owner and a monthly date, the connections have their approval rules written down, and the firm keeps both after Dipriva leaves. A [30-minute strategy session](/schedule/) is the first step, and the session names the one page to fix first and the one tool to connect first. The work itself sits inside Dipriva's [AI and automation service](/services/ai-automation/), and the starting point is the [Where to Automate First](/ai-automation/) guide.
+For the connection, check the setup before you trust it. In a free [Tools Check](/tools-check/), you open QuickBooks, HubSpot or another tool you already pay for, share your screen for 30 minutes, and get the answer in writing: it works, it's switched off, it's set up wrong, it costs extra, or it can't do this. If you want to pick the first job on your own, score your team's tasks with the free [Where to Automate First](/ai-automation/) worksheet.
 
 ## Seven steps that put AI measurement and Claude to work
 

@@ -1,10 +1,10 @@
 ---
 title: 'La capacidad en temporada de impuestos es un problema de flujo de trabajo, no de contratación'
 date: '2026-11-08'
-updated: '2026-11-08'
+updated: '2026-12-26'
 slug: capacidad-temporada-impuestos-flujo-trabajo-no-contratacion
 seoTitle: 'Capacidad en temporada de impuestos: flujo de trabajo'
-description: 'Flujo de trabajo de capacidad para firmas de 10 a 500 empleados: Canopy de recepción a entrega, un costo conocido por cliente, y un plan escrito para 2027.'
+description: 'Flujo de trabajo de capacidad para firmas de impuestos: Canopy de la recepción a la entrega, un costo conocido por cliente y un plan escrito para 2027.'
 cluster: 'AI and Automation'
 keyword: 'flujo de trabajo de capacidad'
 author: 'Manuel Diprés'
@@ -14,7 +14,7 @@ translationOf: tax-season-capacity-workflow-not-hiring
 takeaways:
   - 'Canopy anunció la disponibilidad general de Tax Workflow Automation el 3 de noviembre de 2026, una suite con IA que lleva el trabajo de impuestos desde la primera solicitud de documentos hasta la declaración firmada y pagada en un solo flujo conectado.'
   - 'La capacidad la define el flujo de trabajo, no la cantidad de personal. La recepción, la preparación, la entrega, la firma y el pago necesitan un paso fijo, un responsable fijo y una fecha fija, o la lista se detiene en el mismo lugar cada temporada.'
-  - 'Dipriva crea ese plan de capacidad para firmas de impuestos, con el flujo de Canopy, un costo conocido por cliente y un precio fijo por declaración fijado por la firma, para que 2027 funcione con un plan escrito en lugar de contrataciones adicionales.'
+  - 'Un plan de capacidad escrito, con un costo conocido por cliente y un precio fijo por declaración fijado por la firma, permite que 2027 funcione con el plan y no con contrataciones adicionales.'
 faq:
   - q: '¿Qué es Canopy Tax Workflow Automation?'
     a: 'Es una suite con IA de Canopy, anunciada como disponible en general el 3 de noviembre de 2026, que lleva el trabajo de impuestos desde la primera solicitud de documentos hasta la declaración firmada y pagada en un solo flujo conectado, con Smart Intake, Smart Prep y Smart Delivery.'
@@ -22,8 +22,8 @@ faq:
     a: 'No. Canopy lo cobra por crédito de cliente, desde $34 por crédito por cliente con facturación anual, con descuentos por volumen disponibles. Un crédito por cliente cubre el uso ilimitado de recepción y entregas con IA para ese cliente durante el plazo de la suscripción.'
   - q: '¿Qué significa preparación con precio fijo por declaración en este artículo?'
     a: 'Significa que la firma fija su propio precio fijo por declaración antes de que empiece la temporada, con el costo de Canopy por cliente y el costo de preparación por declaración conocidos con anticipación, para que la firma pueda planear la capacidad por declaración en lugar de contratar y esperar que el cálculo funcione.'
-  - q: '¿Cómo ayuda Dipriva a una firma de impuestos a planear la capacidad para 2027?'
-    a: 'Dipriva audita el flujo de recepción, preparación, entrega, firma y pago, crea un plan escrito de capacidad con un responsable con nombre para cada paso, y entrega ese plan a la firma con fechas para revisión.'
+  - q: '¿Alguien puede revisar una herramienta que ya pagamos?'
+    a: 'Sí. En una Revisión de Herramientas Digitales gratuita, usted comparte su pantalla durante 30 minutos, Dipriva ve una herramienta con usted y usted recibe la respuesta por escrito. No es una revisión fiscal, legal ni de seguridad.'
 sources:
   - url: 'https://www.businesswire.com/news/home/20261103840497/en/Canopy-Brings-the-Autonomous-Firm-to-Tax-Season-With-General-Availability-of-AI-Tax-Workflow-Automation'
     publisher: 'Business Wire'
@@ -58,7 +58,7 @@ sources:
     quote: 'Each credit gives you unlimited use for one client for the rest of your subscription term.'
 ---
 
-Un flujo de trabajo de capacidad es el trabajo que convierte una suite nueva de automatización de impuestos en capacidad para la temporada de presentación de 2027. Este artículo explica el lanzamiento de Canopy Tax Workflow Automation el 3 de noviembre de 2026, dónde falla la capacidad en una firma de impuestos, qué necesita un plan de flujo de trabajo, qué cobra Canopy por cliente, y el plan de capacidad que Dipriva crea para firmas de impuestos de 10 a 500 empleados.
+Un flujo de trabajo de capacidad es el trabajo que convierte una suite nueva de automatización de impuestos en capacidad para la temporada de presentación de 2027. Este artículo explica el lanzamiento de Canopy Tax Workflow Automation el 3 de noviembre de 2026, dónde falla la capacidad en una firma de impuestos, qué necesita un plan de flujo de trabajo, qué cobra Canopy por cliente, y el plan de capacidad que une todo.
 
 ## Canopy lleva la recepción a la entrega en un flujo
 
@@ -112,17 +112,13 @@ Ese cambio no elimina la pregunta de precio. La mueve al lugar correcto. La firm
 
 La preparación con precio fijo por declaración, en este artículo, significa que la firma fija su propio precio fijo por declaración antes de que empiece la temporada. La firma conoce el costo de Canopy por cliente, conoce el costo de preparación por declaración, y fija un precio fijo por declaración para sus clientes. Ese precio fijo es el plan de capacidad. Le dice a la firma cuántas declaraciones puede tomar, cuántos revisores necesita, y cuánto gana por declaración, antes de contratar a nadie. Contratar es una respuesta a una brecha de capacidad. Un orden fijo de recepción, una regla fija de preparación, un flujo fijo de entrega, y un precio fijo por declaración son otras respuestas, y cuestan menos que una contratación que se va después de la temporada.
 
-## Dipriva crea el plan de capacidad para 2027
+## Arme el plan de capacidad en este orden
 
-Este es el punto de venta, dicho con claridad: Dipriva puede ayudar a una firma de impuestos a crear un flujo de trabajo de capacidad para la temporada de impuestos y a usar la automatización dentro de él. Canopy entrega la suite de flujo y la plataforma de gestión de práctica. Dipriva entrega la auditoría, el flujo, y la entrega, para empresas de 10 a 500 empleados, incluidas prácticas de impuestos que se preparan para la temporada de presentación de 2027.
+Empiece por lo que la firma ya usa: los canales de recepción, los tipos de documentos que llegan, el sistema de impuestos en uso, los pasos de revisión que ocurren hoy y los puntos donde las declaraciones se detienen. Esa lista evita el error más común de configuración: conectar una herramienta nueva de flujo a un proceso de recepción que ya pierde documentos y luego mantener una versión más rápida de la misma pérdida.
 
-El trabajo empieza con una auditoría de lo que la firma ya usa. Dipriva enumera los canales de recepción, los tipos de documentos que llegan, el sistema de impuestos en uso, los pasos de revisión que ocurren hoy, y los puntos donde las declaraciones se detienen. Esa auditoría evita el error más común de configuración: conectar una herramienta nueva de flujo a un proceso de recepción que ya pierde documentos, y luego mantener una versión más rápida de la misma pérdida.
+Después, arme el flujo en orden. Primero, la recepción y los nombres, porque las entradas limpias deciden todo lo que sigue. Segundo, el seguimiento de documentos faltantes, con una fecha fija y un responsable fijo, porque una declaración no se puede revisar antes de que sus documentos estén completos. Tercero, la preparación y el orden de revisión, porque los revisores necesitan una lista, no cinco bandejas de entrada. Cuarto, la entrega, la firma y el pago, porque una declaración no está terminada hasta que está firmada y pagada. Quinto, el plan de capacidad, porque usted necesita saber cuántas declaraciones pueden firmar sus revisores por semana, y a qué precio fijo por declaración, antes de prometer un objetivo de temporada.
 
-Luego, Dipriva configura el flujo en el orden en que la firma lo va a usar. Primero, la recepción y los nombres, porque las entradas limpias deciden todo lo que sigue. Segundo, el seguimiento de documentos faltantes, con una fecha fija y un responsable fijo, porque una declaración no se puede revisar antes de que sus documentos estén completos. Tercero, la preparación y el orden de revisión, porque los revisores necesitan una lista, no cinco bandejas de entrada. Cuarto, la entrega, la firma y el pago, porque una declaración no está terminada hasta que está firmada y pagada. Quinto, el plan de capacidad, porque la firma necesita saber cuántas declaraciones pueden firmar sus revisores por semana, y a qué precio fijo por declaración, antes de prometer un objetivo de temporada.
-
-El trabajo de Dipriva en esta área forma parte de sus [proyectos de IA y automatización](/es/servicios/ia-y-automatizacion/). El proyecto no es una venta de herramientas. Es una construcción de configuración y automatización, medida por si las declaraciones llegan completas, si los casos se resuelven por un responsable, si las firmas ocurren a tiempo, si las entregas se firman y se pagan, y si el flujo sigue en marcha después de que Dipriva se retire. Esas son medidas operativas, y son las medidas que el documento de entrega registra.
-
-La hoja de ruta de ejecución de 90 días que usa Dipriva empieza con diagnóstico, luego priorización, luego construcción y luego entrega. El diagnóstico encuentra dónde se pierde tiempo: revisión de recepción, seguimiento de documentos, escritura repetida de cifras, trabajo repetido de revisión, y la prisa al final de la temporada para firmar y cobrar. La priorización elige los flujos que eliminan la mayor pérdida primero, no los flujos que se ven más impresionantes en una demostración. La construcción crea el flujo, la plantilla y la revisión. La entrega asigna un responsable con nombre y una fecha, para que la firma conserve el flujo después de que Dipriva se retire. Una herramienta sin esa secuencia es una prueba. Una herramienta con esa secuencia es un sistema.
+Dé a cada paso un responsable con nombre y una fecha. Una herramienta sin eso es una prueba.
 
 ## Siete pasos que convierten el flujo en capacidad
 
@@ -136,6 +132,4 @@ La hoja de ruta de ejecución de 90 días que usa Dipriva empieza con diagnósti
 
 Esa lista es todo el plan de capacidad en miniatura. No requiere un departamento nuevo, una contratación nueva, ni un conjunto nuevo de herramientas. Requiere entradas limpias, un paso fijo de preparación, un flujo fijo de entrega, y un flujo escrito. Las firmas que completan esos siete pasos tienen un plan de capacidad que pueden ejecutar. Las firmas que los omiten tienen una herramienta de flujo que solo pueden demostrar.
 
-Si usted quiere ese plan de capacidad creado para su firma, empiece con [Dónde automatizar primero](/es/ia-automatizacion/). Esa página es el paso inicial para el trabajo de IA y automatización en Dipriva. Desde allí, usted puede [agendar una sesión de estrategia de 30 minutos](/es/agendar/) y traer la lista de tipos de documentos, el sistema de impuestos que usa, y el punto donde las declaraciones se detienen hoy. Dipriva auditará ese flujo, creará el plan de capacidad y su automatización en el orden anterior, y le entregará un flujo con responsables y fechas. Canopy creó la suite de flujo. Dipriva crea el plan de capacidad que hace que el flujo funcione cada semana de la temporada de impuestos.
-
-Dipriva Consulting Group, 2435 Eastern Ave SE Suite 202, Grand Rapids, MI 49507
+Antes de agregar una herramienta, revise las que ya paga. En una [Revisión de Herramientas Digitales](/es/revision-de-herramientas/) gratuita, usted comparte su pantalla durante 30 minutos y sabe por escrito si su portal de recepción o su página de citas está bien configurada. Para elegir la primera tarea por su cuenta, califique las de su equipo con la hoja gratuita [Por dónde automatizar primero](/es/ia-automatizacion/).

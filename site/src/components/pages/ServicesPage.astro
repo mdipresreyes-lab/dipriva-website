@@ -1,0 +1,97 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../Icon.astro';
+import Actions from '../parts/Actions.astro';
+import Closing from '../parts/Closing.astro';
+import PageHero from '../parts/PageHero.astro';
+import Questions from '../parts/Questions.astro';
+import { copy, type Lang } from '../../lib/copy';
+import { servicesCopy } from '../../lib/help';
+import { STUDIO_URL, breadcrumbs, faqPage, paths, serviceNode, webPage } from '../../lib/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const c = servicesCopy[lang];
+const path = paths.services[lang];
+const schema = [
+  webPage(path, c.meta, lang),
+  ...c.items.map((s) => serviceNode(s.id, s.name, s.body, lang, path)),
+  faqPage(path, c.faq.items, lang),
+  breadcrumbs(lang, [{ label: c.crumb, path }]),
+];
+---
+
+<Base lang={lang} title={c.meta.title} description={c.meta.description} alternate={paths.services} schema={schema}>
+  <PageHero lang={lang} id="services-title" crumbs={[{ label: c.crumb }]} h1={c.h1} sub={c.sub}>
+    <Actions lang={lang} other class="mt-8" />
+  </PageHero>
+
+  <div class="container-x space-y-4 py-16 lg:py-24">
+    {
+      c.items.map((s) => (
+        <section id={s.id} class="card reveal grid scroll-mt-28 gap-8 p-6 sm:p-9 lg:grid-cols-[1fr_1.1fr] lg:gap-14 lg:p-11" aria-labelledby={`${s.id}-title`}>
+          <div>
+            <p class="font-semibold text-muted">{s.way}</p>
+            <h2 id={`${s.id}-title`} class="mt-2 font-display text-[clamp(1.8rem,3vw,2.6rem)] leading-[1.1] font-semibold text-balance">
+              {s.name}
+            </h2>
+            <p class="mt-4 max-w-[46ch] text-[1.06rem] leading-relaxed text-muted">{s.body}</p>
+          </div>
+          <div>
+            <h3 class="font-semibold">{c.getLabel}</h3>
+            <ul class="mt-3 border-b border-line">
+              {s.get.map((item) => (
+                <li class="flex gap-3 border-t border-line py-3.5 leading-relaxed">
+                  <Icon name="check" size={18} class="mt-1 shrink-0" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+            <p class="mt-4 leading-relaxed text-muted">{s.fit}</p>
+            {s.id === 'setup' && <p class="mt-2 text-[0.95rem] leading-relaxed text-muted">{c.care}</p>}
+          </div>
+        </section>
+      ))
+    }
+  </div>
+
+  <section class="bg-surface py-20 lg:py-28" aria-labelledby="rules-title">
+    <div class="container-x">
+      <h2 id="rules-title" class="h2 reveal max-w-[22ch]">{c.rules.h2}</h2>
+      <ul class="mt-10 grid gap-4 sm:grid-cols-2">
+        {
+          c.rules.items.map((rule, i) => (
+            <li class="card reveal p-6 sm:p-7" style={`--d: ${(i % 2) * 70}ms`}>
+              <h3 class="font-display text-[1.35rem] leading-snug font-semibold">{rule.title}</h3>
+              <p class="mt-3 leading-relaxed text-muted">{rule.body}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <div class="container-x pt-16 lg:pt-24">
+    <section
+      id="studio"
+      class="card reveal flex scroll-mt-28 flex-col gap-6 p-6 sm:p-9 lg:flex-row lg:items-center lg:justify-between lg:gap-12"
+      aria-labelledby="studio-title"
+    >
+      <div>
+        <h2 id="studio-title" class="h3">{c.studio.title}</h2>
+        <p class="mt-3 max-w-[62ch] leading-relaxed text-muted">{c.studio.body}</p>
+      </div>
+      <a href={STUDIO_URL} target="_blank" rel="noopener" class="link-arrow shrink-0">
+        {c.studio.cta}
+        <span class="sr-only">{copy[lang].newTab}</span>
+        <Icon name="arrowUpRight" size={16} class="arrow" />
+      </a>
+    </section>
+  </div>
+
+  <Questions lang={lang} id="questions" h2={c.faq.h2} items={c.faq.items} />
+  <Closing lang={lang} id="closing-title" h2={c.closing.h2} body={c.closing.body} />
+</Base>

@@ -1,15 +1,11 @@
 /**
- * West Michigan page, English and Spanish. Ported from the live page
- * (client/src/pages/IndustriesWestMichigan.tsx) and restructured to match the
- * service pages: answer-first summary, problem, services, fit, results, tools, FAQ, CTA.
+ * West Michigan page, English and Spanish. Its one job: show people searching nearby that
+ * Dipriva is local and works in both languages.
  *
  * Rules this page keeps:
- * - The three client results come from copy.ts as approved. They carry no location, so
- *   this page never calls them West Michigan clients (the live page did; that framing is dropped).
- * - No address, phone number or coordinates. Dipriva states only that it is based in
- *   West Michigan, which the home page, founder page and llms.txt already say.
- * - FAQ answers reuse facts already published on the site.
- * Spanish uses formal "usted". No em dashes.
+ * - It never calls anyone a West Michigan client. Past work carries no location.
+ * - The free check is online. Build sessions and workshops are the in-person part.
+ * - It names free local help, because some owners need only that.
  */
 import type { Lang } from './copy';
 
@@ -19,169 +15,116 @@ export const westMichiganPath = (lang: Lang) =>
 type Localized = {
   meta: { title: string; description: string };
   crumb: string;
-  home: string;
-  eyebrow: string;
-  h1: string;
+  line: string;
+  h1: readonly [string, string];
   sub: string;
-  /** Answer-first summary: three self-contained, quotable sentences. */
-  summary: string;
-  inShort: string;
-  problem: { label: string; h2: string; body: string };
-  services: { label: string; h2: string; body: string; explore: string };
-  fit: { label: string; h2: string; items: string[] };
-  proof: { label: string; h2: string; note: string };
-  tools: { label: string; h2: string; body: string; get: string };
-  faq: { label: string; h2: string; items: { q: string; a: string }[] };
-  cta: { h2: string; body: string; button: string };
+  local: { h2: string; items: { title: string; body: string }[] };
+  office: { h2: string; body: string; map: string };
+  faq: { h2: string; items: { q: string; a: string }[] };
+  closing: { h2: string; body: string };
 };
 
 export const westMichigan: Record<Lang, Localized> = {
   en: {
     meta: {
-      title: 'West Michigan Business Consulting | Dipriva Consulting Group',
+      title: 'Help With Your Business Tools in West Michigan | Dipriva',
       description:
-        'Dipriva is based in West Michigan and builds sales and operating systems for companies with 10 to 500 employees, in English and Spanish.',
+        'Dipriva is in Grand Rapids. We check the tools your business already pays for, AI features included, in English and Spanish. The first check is free.',
     },
     crumb: 'West Michigan',
-    home: 'Home',
-    eyebrow: 'West Michigan',
-    h1: 'West Michigan business consulting: build the system that sells your work.',
-    sub: 'You are excellent at what you do. Dipriva builds the sales and operating system that turns that skill into a steady stream of new clients.',
-    inShort: 'In short',
-    summary:
-      'Dipriva Consulting Group is based in West Michigan and serves companies with 10 to 500 employees there and across the United States and its territories, in English and Spanish. It builds the sales and operating systems that turn strong delivery into consistent new business: corporate strategy, startup operations and AI automation, tied together by one 90-day execution roadmap. Every engagement starts with a free 30-minute strategy session.',
-    problem: {
-      label: 'The problem',
-      h2: 'Excellent operators, no system that sells their work',
-      body: 'West Michigan has exceptional operators: builders, service providers and specialists who are deeply skilled at delivering for their clients. What many owners lack is a repeatable system for winning new ones. The pipeline is inconsistent. Follow-up falls through. Proposals go out and disappear. The problem is not the expertise. It is the absence of an operating system that sells it.',
-    },
-    services: {
-      label: 'What Dipriva builds',
-      h2: 'Three service lines, one 90-day execution roadmap.',
-      body: 'Dipriva closes the gap between delivery excellence and sales consistency. We find where deals stall, then build the structure that turns expertise into a repeatable close, with an owner and a date on every step.',
-      explore: 'Explore',
-    },
-    fit: {
-      label: 'Who it is for',
-      h2: 'Owners who win on skill and want to win on a system.',
+    line: 'For owner-led businesses in Grand Rapids and West Michigan',
+    h1: ['Someone local to check ', 'the tools you already pay for.'],
+    sub: 'Our office is in Grand Rapids. We check your email, booking page, customer list or job software with you, in English or Spanish, and tell you in writing what to fix, or that it already works.',
+    local: {
+      h2: 'What being nearby changes.',
       items: [
-        'Owners of companies with 10 to 500 employees who win on referrals but cannot scale beyond them',
-        'Founders whose close rate depends on their personal involvement in every deal',
-        'Service businesses where proposals go out but follow-up is inconsistent or absent',
-        'Growing companies where the owner is both the best salesperson and the main delivery resource',
+        {
+          title: 'We can sit down with you.',
+          body: 'Private Build Sessions and Owner Workshops happen in person. The free check stays online, so it takes 30 minutes and not half a day.',
+        },
+        {
+          title: 'We test in English and Spanish.',
+          body: 'If some of your customers write in Spanish, we look at what your tools send back to them.',
+        },
+        {
+          title: 'We’ll name the free help.',
+          body: 'The Michigan Small Business Development Center gives owners free advice, and Grand Rapids Community College runs AI workshops. If that’s all you need, we’ll say so.',
+        },
       ],
     },
-    proof: {
-      label: 'Client results',
-      h2: 'Results from client work.',
-      note: 'These results come from client engagements and are not tied to a location. Your results depend on your starting point.',
-    },
-    tools: {
-      label: 'Free tools',
-      h2: 'Start with a free tool, in English or Spanish.',
-      body: 'Each tool is the first step of the consulting work in its area. No call is needed to get one.',
-      get: 'Get the tool',
+    office: {
+      h2: 'Where to find us.',
+      body: 'We meet in person by arrangement. Book a check or write first, and we’ll agree on a day.',
+      map: 'Open in Google Maps',
     },
     faq: {
-      label: 'Questions',
-      h2: 'Questions owners here ask first.',
+      h2: 'Questions owners here ask.',
       items: [
         {
-          q: 'Is Dipriva a West Michigan consulting firm?',
-          a: 'Yes. Dipriva is based in West Michigan and works with companies of 10 to 500 employees across the United States and its territories. Larger companies are welcome.',
+          q: 'Do you only work with West Michigan businesses?',
+          a: 'No. We work online with owners anywhere, and in person by arrangement, in English or Spanish.',
         },
         {
-          q: 'Do you only work with West Michigan companies?',
-          a: 'No. Dipriva is based in West Michigan and works with companies across the United States and its territories, in English or Spanish.',
+          q: 'Can you come to my business?',
+          a: 'Yes, for a Private Build Session, by arrangement. It starts with the free Tools Check online.',
         },
         {
-          q: 'Do you work with West Michigan businesses in Spanish?',
-          a: 'Yes. Manuel works with clients in English and Spanish, and every free tool on this site is available in both languages.',
-        },
-        {
-          q: 'How does an engagement start?',
-          a: 'With a free 30-minute strategy session. If there is a fit, you receive a written scope and price before work begins.',
+          q: 'Do you help with AI?',
+          a: 'Yes, starting with the AI features inside the tools you already use. We help you decide which ones to turn on, which need a person watching, and which to leave off.',
         },
       ],
     },
-    cta: {
-      h2: 'Start with a conversation.',
-      body: 'Schedule a free 30-minute strategy session. We will name the first constraint to remove.',
-      button: 'Schedule a Strategy Session',
-    },
+    closing: { h2: 'Start with one tool.', body: 'The check is free, it’s online, and the answer comes in writing.' },
   },
   es: {
     meta: {
-      title: 'Consultoría empresarial en West Michigan | Dipriva Consulting Group',
+      title: 'Ayuda con tus herramientas en West Michigan | Dipriva',
       description:
-        'Dipriva tiene su sede en West Michigan y construye sistemas comerciales y operativos para empresas de 10 a 500 empleados, en inglés y en español.',
+        'Dipriva está en Grand Rapids. Revisamos las herramientas digitales que tu negocio ya paga, incluidas sus funciones de IA, en español y en inglés. Empieza gratis.',
     },
     crumb: 'West Michigan',
-    home: 'Inicio',
-    eyebrow: 'West Michigan',
-    h1: 'Consultoría empresarial en West Michigan: construya el sistema que vende su trabajo.',
-    sub: 'Usted es excelente en lo que hace. Dipriva construye el sistema comercial y operativo que convierte esa habilidad en un flujo constante de clientes nuevos.',
-    inShort: 'En resumen',
-    summary:
-      'Dipriva Consulting Group tiene su sede en West Michigan y atiende a empresas de 10 a 500 empleados en esa región y en todo Estados Unidos y sus territorios, en inglés y en español. Construye los sistemas comerciales y operativos que convierten una buena ejecución en clientes nuevos de forma constante: estrategia corporativa, operaciones de startups y automatización con IA, unidas por una hoja de ruta de ejecución de 90 días. Cada proyecto comienza con una sesión estratégica gratuita de 30 minutos.',
-    problem: {
-      label: 'El problema',
-      h2: 'Operadores excelentes, sin un sistema que venda su trabajo',
-      body: 'West Michigan tiene operadores excepcionales: constructores, prestadores de servicios y especialistas con gran habilidad para cumplirles a sus clientes. A muchos dueños les falta un sistema repetible para conseguir clientes nuevos. El flujo de prospectos es irregular. El seguimiento se pierde. Las propuestas salen y desaparecen. El problema no es la experiencia. Es la ausencia de un sistema operativo que la venda.',
-    },
-    services: {
-      label: 'Qué construye Dipriva',
-      h2: 'Tres líneas de servicio, una hoja de ruta de ejecución de 90 días.',
-      body: 'Dipriva cierra la brecha entre la excelencia en la entrega y la constancia en las ventas. Identificamos dónde se estancan los negocios y construimos la estructura que convierte la experiencia en un cierre repetible, con un responsable y una fecha en cada paso.',
-      explore: 'Ver',
-    },
-    fit: {
-      label: 'Para quién es',
-      h2: 'Dueños que ganan por su habilidad y quieren ganar con un sistema.',
+    line: 'Para negocios dirigidos por sus dueños en Grand Rapids y West Michigan',
+    h1: ['Alguien de aquí para revisar ', 'las herramientas digitales que ya pagas.'],
+    sub: 'Nuestra oficina está en Grand Rapids. Revisamos contigo tu correo, tu página de citas, tu lista de clientes o el programa con que manejas tus trabajos, en español o en inglés, y te decimos por escrito qué corregir, o que ya funciona.',
+    local: {
+      h2: 'Lo que cambia al estar cerca.',
       items: [
-        'Dueños de empresas de 10 a 500 empleados que ganan clientes por recomendación, pero no pueden crecer más allá de ellas',
-        'Fundadores cuya tasa de cierre depende de su participación personal en cada negocio',
-        'Empresas de servicios donde las propuestas salen, pero el seguimiento es irregular o inexistente',
-        'Empresas en crecimiento donde el dueño es a la vez el mejor vendedor y el principal recurso de entrega',
+        {
+          title: 'Podemos sentarnos contigo.',
+          body: 'Las Sesiones Privadas de Configuración y los Talleres para Dueños de Negocio son en persona. La revisión gratuita es en línea, para que te tome 30 minutos y no medio día.',
+        },
+        {
+          title: 'Probamos en español y en inglés.',
+          body: 'Si algunos de tus clientes escriben en español, miramos qué les contestan tus herramientas.',
+        },
+        {
+          title: 'Te decimos dónde hay ayuda gratis.',
+          body: 'El Michigan Small Business Development Center asesora gratis a dueños de negocio, y Grand Rapids Community College ofrece talleres de IA. Si eso es todo lo que necesitas, te lo decimos.',
+        },
       ],
     },
-    proof: {
-      label: 'Resultados con clientes',
-      h2: 'Resultados del trabajo con clientes.',
-      note: 'Estos resultados provienen de proyectos con clientes y no están ligados a una ubicación. Sus resultados dependen de su punto de partida.',
-    },
-    tools: {
-      label: 'Herramientas gratuitas',
-      h2: 'Empiece con una herramienta gratuita, en inglés o en español.',
-      body: 'Cada herramienta es el primer paso de la consultoría en su área. No necesita una llamada para recibirla.',
-      get: 'Reciba la herramienta',
+    office: {
+      h2: 'Dónde encontrarnos.',
+      body: 'Nos reunimos en persona previo acuerdo. Agenda una revisión o escríbenos primero, y acordamos el día.',
+      map: 'Abrir en Google Maps',
     },
     faq: {
-      label: 'Preguntas',
-      h2: 'Las preguntas que los dueños de la región hacen primero.',
+      h2: 'Lo que preguntan los dueños de aquí.',
       items: [
         {
-          q: '¿Dipriva es una firma de consultoría de West Michigan?',
-          a: 'Sí. Dipriva tiene su sede en West Michigan y trabaja con empresas de 10 a 500 empleados en todo Estados Unidos y sus territorios. Las empresas más grandes son bienvenidas.',
+          q: '¿Solo trabajan con negocios de West Michigan?',
+          a: 'No. Trabajamos en línea con dueños en cualquier lugar, y en persona previo acuerdo, en español o en inglés.',
         },
         {
-          q: '¿Solo trabajan con empresas de West Michigan?',
-          a: 'No. Dipriva tiene su sede en West Michigan y trabaja con empresas en todo Estados Unidos y sus territorios, en inglés o en español.',
+          q: '¿Pueden venir a mi negocio?',
+          a: 'Sí, para una Sesión Privada de Configuración, previo acuerdo. Todo empieza con la revisión gratuita en línea.',
         },
         {
-          q: '¿Trabajan en español con negocios de West Michigan?',
-          a: 'Sí. Manuel trabaja con clientes en inglés y en español, y todas las herramientas gratuitas de este sitio están disponibles en ambos idiomas.',
-        },
-        {
-          q: '¿Cómo empieza un proyecto?',
-          a: 'Con una sesión estratégica gratuita de 30 minutos. Si hay afinidad, recibe un alcance y un precio por escrito antes de iniciar el trabajo.',
+          q: '¿Ayudan con la IA?',
+          a: 'Sí, empezando por las funciones de IA que ya traen tus herramientas. Te ayudamos a decidir cuáles activar, cuáles necesitan que una persona las vigile y cuáles dejar apagadas.',
         },
       ],
     },
-    cta: {
-      h2: 'Empiece con una conversación.',
-      body: 'Agende una sesión estratégica gratuita de 30 minutos. Nombraremos la primera restricción que hay que eliminar.',
-      button: 'Agende una sesión estratégica',
-    },
+    closing: { h2: 'Empieza por una herramienta.', body: 'La revisión es gratuita, es en línea, y la respuesta llega por escrito.' },
   },
 };

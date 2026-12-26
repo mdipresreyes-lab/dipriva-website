@@ -1,10 +1,18 @@
 {
-  "consentVersion": "2026-10-08-v1",
-  "replyBusinessDays": 2,
+  "consentVersion": "2026-12-26-v2",
+  "replyBusinessDays": 1,
+  "replyCutoffHour": 15,
+  "replyTimeZone": "America/Detroit",
   "magnets": {
     "startup": {"page": "/startup", "serviceLine": "ops", "label": {"en": "90-Day Operating Roadmap", "es": "Hoja de ruta operativa de 90 días"}},
     "strategy": {"page": "/strategy", "serviceLine": "strategy", "label": {"en": "Sales Follow-Up Kit", "es": "Kit de seguimiento de ventas"}},
     "ai": {"page": "/ai-automation", "serviceLine": "ai", "label": {"en": "Where to Automate First", "es": "Por dónde automatizar primero"}}
+  },
+  "workshop": {
+    "page": "/workshop",
+    "label": {"en": "Owner Workshop list", "es": "Lista del Taller para Dueños de Negocio"},
+    "cityMaxChars": 80,
+    "toolMaxChars": 140
   },
   "groups": [
     {"id": "ops", "label": {"en": "Operations", "es": "Operaciones"}},
@@ -17,7 +25,7 @@
     {"id": "strategy_proposals", "group": "strategy", "label": {"en": "Proposals go quiet and follow-up slips", "es": "Las propuestas se enfrían y el seguimiento se descuida"}},
     {"id": "strategy_referrals", "group": "strategy", "label": {"en": "We win on referrals but have no repeatable sales system", "es": "Ganamos clientes por referidos, pero no tenemos un sistema de ventas repetible"}},
     {"id": "ai_manual", "group": "ai", "label": {"en": "My team repeats the same manual tasks", "es": "Mi equipo repite las mismas tareas manuales"}},
-    {"id": "ai_start", "group": "ai", "label": {"en": "I want AI in the business but do not know where to start", "es": "Quiero usar IA en el negocio, pero no sé por dónde empezar"}}
+    {"id": "ai_start", "group": "ai", "label": {"en": "I want AI in the business but don’t know where to start", "es": "Quiero usar IA en el negocio, pero no sé por dónde empezar"}}
   ],
   "otherLabel": {"en": "Something else", "es": "Otra cosa"},
   "otherMaxChars": 140,
@@ -25,15 +33,15 @@
   "copy": {
     "helper": {
       "en": "Pick every one that applies. Your picks shape the one suggestion Manuel sends back.",
-      "es": "Elija todas las que apliquen. Sus respuestas definen la sugerencia que Manuel le enviará."
+      "es": "Elige todas las que apliquen. Tus respuestas definen la sugerencia que Manuel te enviará."
     },
     "insightsConsent": {
       "en": "Send me Dipriva insights now and then. Unsubscribe anytime.",
-      "es": "Envíenme ideas de Dipriva de vez en cuando. Puede darse de baja en cualquier momento."
+      "es": "Envíame ideas de Dipriva de vez en cuando. Puedes darte de baja en cualquier momento."
     },
     "notice": {
       "en": "We use your details to send your download and reply to your request.",
-      "es": "Usamos sus datos para enviarle su descarga y responder a su solicitud."
+      "es": "Usamos tus datos para enviarte la descarga y responder a tu solicitud."
     }
   }
 }

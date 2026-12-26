@@ -6,8 +6,8 @@ import { renderOgImage } from '../../lib/ogImage';
 export const getStaticPaths: GetStaticPaths = async () => {
   const [en, es] = await Promise.all([getPosts('en'), getPosts('es')]);
   return [
-    ...en.map((p) => ({ params: { slug: p.id }, props: { title: p.data.title, label: clusterLabel('en', p.data.cluster), section: 'Insights' } })),
-    ...es.map((p) => ({ params: { slug: `es/${p.id}` }, props: { title: p.data.title, label: clusterLabel('es', p.data.cluster), section: 'Análisis' } })),
+    ...en.map((p) => ({ params: { slug: p.id }, props: { title: p.data.title, label: clusterLabel('en', p.data.cluster), section: 'Blog' } })),
+    ...es.map((p) => ({ params: { slug: `es/${p.id}` }, props: { title: p.data.title, label: clusterLabel('es', p.data.cluster), section: 'Blog' } })),
   ];
 };
 

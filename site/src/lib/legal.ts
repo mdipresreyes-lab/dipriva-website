@@ -13,6 +13,9 @@
  *
  * One addition (2026-12-23), approved by Manuel the same day: the Dipriva Studio
  * section on client content.
+ *
+ * Changes of 2026-12-26 that wait for Manuel's approval: "strategy session" became
+ * "Tools Check" in two places, and the Owner Workshop list has its own section.
  */
 import type { Lang } from './copy';
 
@@ -79,7 +82,7 @@ export const privacy: Record<Lang, Policy> = {
           },
           {
             kind: 'p',
-            text: 'If you book a strategy session through Microsoft Bookings, Microsoft Bookings collects the name, email address and phone number you enter, and Microsoft processes that information under its own privacy terms.',
+            text: 'If you book a Tools Check or another meeting through Microsoft Bookings, Microsoft Bookings collects the name, email address and phone number you enter, and Microsoft processes that information under its own privacy terms.',
           },
         ],
       },
@@ -103,6 +106,16 @@ export const privacy: Record<Lang, Policy> = {
           {
             kind: 'p',
             text: 'We use these details to send your download and to reply to your request. We do not store your phone number or IP address with your request. Cloudflare Turnstile checks that each request comes from a person, and Cloudflare processes technical information about your browser for that check under its own privacy policy. The insights box is unticked by default. We send Dipriva insights emails only if you tick it, and every insights email includes a way to unsubscribe. Leaving the box unticked does not affect your download.',
+          },
+        ],
+      },
+      {
+        id: 'workshop-list',
+        title: 'Owner Workshop List',
+        blocks: [
+          {
+            kind: 'p',
+            text: 'If you ask to hear about the next Owner Workshop, we collect your name, city, email address and preferred language, the tool you name if you choose to, and the link or campaign that brought you to the page, when there is one. We use these details to plan the workshop and to write to you once, when the date and city are set. We do not use them for other emails. Cloudflare Turnstile checks that each request comes from a person, as described above. We keep the list for no more than 24 months.',
           },
         ],
       },
@@ -132,7 +145,7 @@ export const privacy: Record<Lang, Policy> = {
           {
             kind: 'ul',
             items: [
-              'Contact you to schedule and conduct a strategy session',
+              'Contact you to schedule and conduct a Tools Check or another meeting',
               'Understand your business challenges and needs',
               'Analyze your business and financial information to prepare your growth strategy and tailored recommendations',
               'Follow up on your inquiry',
@@ -379,7 +392,7 @@ export const privacy: Record<Lang, Policy> = {
           },
           {
             kind: 'p',
-            text: 'Si usted reserva una sesión de estrategia a través de Microsoft Bookings, Microsoft Bookings recopila el nombre, el correo electrónico y el número de teléfono que usted ingresa, y Microsoft procesa esa información conforme a sus propios términos de privacidad.',
+            text: 'Si usted reserva una Revisión de Herramientas Digitales u otra reunión a través de Microsoft Bookings, Microsoft Bookings recopila el nombre, el correo electrónico y el número de teléfono que usted ingresa, y Microsoft procesa esa información conforme a sus propios términos de privacidad.',
           },
         ],
       },
@@ -403,6 +416,16 @@ export const privacy: Record<Lang, Policy> = {
           {
             kind: 'p',
             text: 'Usamos estos datos para enviarle su descarga y responder a su solicitud. No guardamos su número de teléfono ni su dirección IP con su solicitud. Cloudflare Turnstile verifica que cada solicitud provenga de una persona, y Cloudflare procesa información técnica de su navegador para esa verificación conforme a su propia política de privacidad. La casilla de ideas aparece sin marcar. Solo le enviamos correos de ideas de Dipriva si usted la marca, y cada uno incluye una forma de darse de baja. Dejar la casilla sin marcar no afecta su descarga.',
+          },
+        ],
+      },
+      {
+        id: 'lista-del-taller',
+        title: 'Lista del Taller para Dueños de Negocio',
+        blocks: [
+          {
+            kind: 'p',
+            text: 'Si usted pide que le avisemos del próximo Taller para Dueños de Negocio, recopilamos su nombre, su ciudad, su correo electrónico y su idioma preferido, la herramienta que mencione si así lo desea, y el enlace o la campaña que le trajo a la página, cuando lo hay. Usamos estos datos para planificar el taller y para escribirle una sola vez, cuando haya fecha y ciudad. No los usamos para otros correos. Cloudflare Turnstile verifica que cada solicitud provenga de una persona, como se describe arriba. Conservamos la lista por un máximo de 24 meses.',
           },
         ],
       },
@@ -432,7 +455,7 @@ export const privacy: Record<Lang, Policy> = {
           {
             kind: 'ul',
             items: [
-              'Contactarle para programar y llevar a cabo una sesión de estrategia',
+              'Contactarle para programar y llevar a cabo una Revisión de Herramientas Digitales u otra reunión',
               'Comprender sus desafíos y necesidades empresariales',
               'Analizar su información empresarial y financiera para preparar su estrategia de crecimiento y recomendaciones personalizadas',
               'Dar seguimiento a su consulta',

@@ -1,10 +1,10 @@
 ---
 title: 'One Gemini Hub, Four Jobs: Brand, Finance, Customers, and the Listing'
 date: '2026-10-25'
-updated: '2026-10-25'
+updated: '2026-12-26'
 slug: gemini-small-business-hub-setup
 seoTitle: 'One Gemini Hub, Four Jobs for Small Firms'
-description: 'Gemini small business hub setup for firms with 10 to 500 employees: brand, finance, customers, and the listing in one hub, with a routine that keeps it working.'
+description: 'Gemini small business hub setup, step by step: brand, finance, customers, and the listing in one hub, with a weekly routine that keeps it working.'
 cluster: 'AI and Automation'
 keyword: 'Gemini small business hub setup'
 author: 'Manuel Diprés'
@@ -12,7 +12,7 @@ published: true
 takeaways:
   - 'The Gemini small business hub gathers brand, finance, customer insight, and the business listing in one Gemini landing page, so owners stop rebuilding the same work in separate apps.'
   - 'Setup decides the result: connected apps, a saved brand style, a named owner, and a human check on financial output turn the hub into a routine instead of another trial.'
-  - 'Dipriva builds that setup and automation routine, with owners and dates, and hands it back to the team that will run it every week.'
+  - 'Setup decides if the hub lasts: each routine needs a named owner, a source to check against, an approval step, and a date.'
 faq:
   - q: 'What is the Gemini small business hub?'
     a: 'It is a business landing page in the Gemini app, announced by Google on October 20, 2026, where owners can build their brand, analyze finances, understand customer insights, and more, with connections to apps they already use.'
@@ -20,8 +20,8 @@ faq:
     a: 'No. Google lists Gemini Enterprise Business edition, for AI agents and Gemini chat grounded in company data, as starting at $21 per user per month. The October 20 hub announcement lists no separate price for the hub and describes a rollout for all Gemini app users.'
   - q: 'What should a firm set up first in the hub?'
     a: 'Clean the business listing and brand assets, connect only the apps the team will use each week, save the brand style once, and set the source record that wins when a finance graphic and a ledger disagree.'
-  - q: 'How does Dipriva help with the hub?'
-    a: 'Dipriva audits the current apps and routines, sets up the hub and its automations, trains the named owners, and hands back a written routine with owners and dates, so the team can run it without Dipriva in the room.'
+  - q: 'Can someone check my setup?'
+    a: 'Yes. In a free Tools Check, you share your screen for 30 minutes, Dipriva looks at one tool with you, and you get the answer in writing: it works, it is switched off, it is set up wrong, it costs extra, or it cannot do this.'
 sources:
   - url: 'https://blog.google/innovation-and-ai/products/gemini-app/new-tools-small-business-owners/'
     publisher: 'Google'
@@ -51,7 +51,7 @@ sources:
     figures: ['$21']
 ---
 
-Gemini small business hub setup is the work that turns a new Google landing page into a routine your team can run. This post covers what Google announced on October 20, 2026, the four jobs the hub gathers, the price distinction that matters before you buy, and the setup and automation routine Dipriva builds for firms with 10 to 500 employees.
+Gemini small business hub setup is the work that turns a new Google landing page into a routine your team can run. This post covers what Google announced on October 20, 2026, the four jobs the hub gathers, the price distinction that matters before you buy, and the weekly routine that keeps it running.
 
 ## Google built one hub for small business work
 
@@ -77,7 +77,7 @@ Most firms do not fail at AI because they pick the wrong tool. They fail because
 
 Setup changes that pattern in a specific way. Setup names the apps that connect and the apps that stay out. Setup names the person who owns each routine. Setup names the source record that wins when records disagree. Setup names the approval step for financial, customer facing, and public output. Setup writes those decisions down where the team can find them, with dates for review. That written routine is what turns a landing page into operations.
 
-Dipriva builds setup in that order for a reason. The 90-day execution roadmap Dipriva uses starts with diagnosis, then prioritization, then building, then handoff. Diagnosis finds where time leaks: inbox triage, proposals, follow up, reporting, and the weekly scramble to produce a finance view for the owner. Prioritization picks the routines that remove the largest leak first, not the routines that look most impressive in a demo. Building creates the routine, the template, and the check. Handoff gives the routine a named owner and a date, so the firm keeps it after Dipriva leaves. A hub without that sequence is a trial. A hub with that sequence is a system.
+That order matters. Find where time leaks first: inbox triage, proposals, follow up, reporting, and the weekly scramble to produce a finance view for the owner. Pick the routines that remove the largest leak, not the ones that look most impressive in a demo. Build the routine, the template, and the check. Then give the routine a named owner and a date. A hub without that sequence is a trial. A hub with that sequence is a system.
 
 ## One brand style stops repeated rework
 
@@ -91,23 +91,19 @@ As an illustration, not a client result and not a statistic: a roofing firm save
 
 Finance is where speed without a check creates the largest risk. A graphic can be clear, colorful, and wrong. It can use the wrong month, mix a cash view with an accrual view, include a duplicate export, or leave out a category the owner needs to see. The owner who shares that graphic with a partner, a lender, or a team has not saved time. The owner has created a second conversation to correct the first one.
 
-Dipriva sets a simple rule for finance output from the hub: the source record wins, every time. Before a finance graphic leaves the firm, a named person checks the period, the source file, the total, and the category against the record the firm already trusts, whether that record lives in Xero, Shopify, or a spreadsheet the owner controls. If the graphic and the record disagree, the record wins, the prompt or the source gets fixed, and the graphic does not go out. That check takes minutes, and it protects every later decision that uses the graphic.
+Set a simple rule for finance output from the hub: the source record wins, every time. Before a finance graphic leaves the firm, a named person checks the period, the source file, the total, and the category against the record the firm already trusts, whether that record lives in Xero, Shopify, or a spreadsheet the owner controls. If the graphic and the record disagree, the record wins, the prompt or the source gets fixed, and the graphic does not go out. That check takes minutes, and it protects every later decision that uses the graphic.
 
 That rule also sets a boundary for automation. Automation can prepare the graphic, organize the inputs, and draft the summary. Automation does not approve the graphic, change a financial record, or send a financial statement to a third party without a human approval step. Owners keep the final say on financial, customer facing, and public changes. That boundary is not a lack of trust in the tool. It is the control that makes the tool safe to use every week.
 
-## Dipriva builds the setup and the routine
+## Set it up in the order you'll use it
 
-This is the selling point, stated plainly: Dipriva can help with setup and use automation for the Gemini hub. Google supplies the hub and the connections. Dipriva supplies the audit, the setup, the automation routines, and the handoff, for firms with 10 to 500 employees, including roofing companies, insurance agencies, tax practices, and professional services firms.
+Start with what the firm already runs: the apps in use, the apps that are paid for but unused, the brand assets that exist, the finance sources that exist, and the routines that already happen each week, even if they happen informally. That list prevents the most common setup error: connecting everything the hub allows, and then maintaining connections no one uses. A smaller set of connections, used every week, beats a larger set that no one maintains.
 
-The work starts with an audit of what the firm already runs. Dipriva lists the apps in use, the apps that are paid for but unused, the brand assets that exist, the finance sources that exist, and the routines that already happen each week, even if they happen informally. That audit prevents the most common setup error: connecting everything the hub allows, and then maintaining connections no one uses. A smaller set of connections, used every week, beats a larger set that no one maintains.
+Then set up the hub in this order. First, the business listing and the brand style, because buyers see those first. Second, the finance source and the human check, because money decisions need a trusted record. Third, the customer insight routine, because customer work is where follow up speed matters. Fourth, the routines that repeat each week. Each one gets a named owner, a source, an approval step, and a date.
 
-Next, Dipriva sets up the hub in the order the firm will use it. First, the business listing and the brand style, because buyers see those first. Second, the finance source and the human check, because money decisions need a trusted record. Third, the customer insight routine, because customer work is where follow up speed matters. Fourth, the automation routines that repeat each week: a brand asset routine, a weekly finance graphic routine, a customer insight summary routine, and a listing checklist routine. Each routine gets a named owner, a source, an approval step, and a date.
+Look at price only after that list, because the distinction matters. Google lists Google Workspace, with business editions of Gmail, Meet, Drive, Docs, and more loaded with premium AI features, as starting at $14 per user per month. Google lists Gemini Enterprise Business edition, for AI agents and Gemini chat grounded in company data across Workspace, Microsoft 365, and more, as starting at $21 per user per month. The hub announcement itself lists no separate price for the hub. Choose the tier that matches the routine you will actually run, instead of buying agents before you have a routine for them. Starting at means the final seat price can differ by edition and term, so the firm should check the current terms before it buys.
 
-Price enters the setup only after that audit, and the distinction matters. Google lists Google Workspace, with business editions of Gmail, Meet, Drive, Docs, and more loaded with premium AI features, as starting at $14 per user per month. Google lists Gemini Enterprise Business edition, for AI agents and Gemini chat grounded in company data across Workspace, Microsoft 365, and more, as starting at $21 per user per month. The hub announcement itself lists no separate price for the hub. Dipriva helps the firm choose the tier that matches the routine it will actually run, instead of buying agents before the firm has a routine for them. Starting at means the final seat price can differ by edition and term, so the firm should check the current terms before it buys.
-
-That price discipline is part of the service. A firm that buys the agent tier without a routine pays for capacity it does not use. A firm that stays on the hub and Workspace path without an automation routine keeps doing the same manual work in a new place. Dipriva closes that gap by building the routine first, then matching the tier to the routine, with owners and dates for review. The firm gets automation it uses, not automation it owns.
-
-Dipriva work in this area sits inside its [AI and automation engagements](/services/ai-automation/). The engagement is not a tool sale. It is a setup and automation build, measured by whether the routines run after Dipriva leaves, whether the brand stays consistent, whether finance graphics trace to a source, and whether the listing stays current. Those are operational measures, and they are the measures the handoff document tracks.
+A firm that buys the agent tier without a routine pays for capacity it does not use. A firm that stays on the hub without a routine keeps doing the same manual work in a new place. Build the routine first, then match the tier to it.
 
 ## Seven steps that turn the hub into routine
 
@@ -121,4 +117,4 @@ Dipriva work in this area sits inside its [AI and automation engagements](/servi
 
 That list is the whole setup in miniature. It does not require a new department, a new hire, or a new stack of tools. It requires clean inputs, a saved style, a trusted finance source, a human check, and a written routine. Firms that complete those seven steps have a hub they can run. Firms that skip them have a hub they can demo.
 
-If you want that setup built for your firm, start with [Where to Automate First](/ai-automation/). That page is the lead step for AI and automation work at Dipriva. From there, you can [book a 30-minute strategy session](/schedule/) and bring the list of apps your firm runs today. Dipriva will audit that list, set up the hub and its automations in the order above, and hand you a routine with owners and dates. Google built the hub. Dipriva builds the setup that makes the hub work every week.
+If you'd like someone to look at it with you, book a free [Tools Check](/tools-check/). You open the hub or one app you already pay for, share your screen for 30 minutes, and get the answer in writing. To pick the first job on your own, score your team's tasks with the free [Where to Automate First](/ai-automation/) worksheet.

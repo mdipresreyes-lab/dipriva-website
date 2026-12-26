@@ -8,7 +8,7 @@
 import Icon from '../Icon.astro';
 import type { Lang } from '../../lib/copy';
 import { CONTACT_EMAIL, IS_PRODUCTION, paths } from '../../lib/site';
-import { LEADS_ENDPOINT, TURNSTILE_SITE_KEY, leadForm, type Magnet } from '../../lib/magnets';
+import { AFTER_DOWNLOAD, LEADS_ENDPOINT, TURNSTILE_SITE_KEY, leadForm, type Magnet } from '../../lib/magnets';
 
 interface Props {
   magnet: Magnet;
@@ -40,47 +40,42 @@ const ui = {
     privacy: 'Privacy policy',
     submit: 'Send me the download',
     sending: 'Sending',
-    spam: 'The spam check did not pass. Try again.',
-    failed: `We could not send your request. Try again, or email ${CONTACT_EMAIL}.`,
+    spam: 'The spam check didn’t pass. Try again.',
+    failed: `We couldn’t send your request. Try again, or write to ${CONTACT_EMAIL}.`,
     required: 'Fill in your name, a valid email and your business name.',
     doneHeading: 'Your download is ready.',
     otherLang: 'Spanish version',
-    schedule: 'Prefer to talk now? Schedule a consultation.',
-    noscript: `This form needs JavaScript. Email ${CONTACT_EMAIL} and Manuel will send the download.`,
-    dryRun: 'QA build: this request was checked but not sent.',
+    schedule: 'Want someone to look at it with you? Book a free Tools Check.',
+    noscript: `This form needs JavaScript. Write to ${CONTACT_EMAIL} and Manuel will send you the download.`,
+    dryRun: 'Test copy: this was checked but not sent.',
   },
   es: {
     step: 'Paso',
     of: 'de 2',
-    needsHeading: '¿Qué está frenando su negocio?',
-    otherPlaceholder: 'Cuéntenos en una línea',
+    needsHeading: '¿Qué está frenando tu negocio?',
+    otherPlaceholder: 'Cuéntanos en una línea',
     next: 'Siguiente',
     back: 'Atrás',
-    pickOne: 'Elija al menos una opción o cuéntenos en una línea.',
+    pickOne: 'Elige al menos una opción o cuéntanos en una línea.',
     name: 'Nombre',
-    email: 'Correo electrónico',
+    email: 'Correo',
     business: 'Nombre del negocio',
     size: 'Tamaño del equipo (opcional)',
-    sizeNone: 'Elija una opción',
+    sizeNone: 'Elige una opción',
     sizeLabels: ['1 a 9', '10 a 50', '51 a 500', 'Más de 500'],
     privacy: 'Política de privacidad',
-    submit: 'Envíenme la descarga',
+    submit: 'Envíame la descarga',
     sending: 'Enviando',
-    spam: 'La verificación contra spam no se completó. Inténtelo de nuevo.',
-    failed: `No pudimos enviar su solicitud. Inténtelo de nuevo o escriba a ${CONTACT_EMAIL}.`,
-    required: 'Escriba su nombre, un correo válido y el nombre de su negocio.',
-    doneHeading: 'Su descarga está lista.',
+    spam: 'La verificación contra spam no se completó. Inténtalo de nuevo.',
+    failed: `No pudimos enviar tu solicitud. Inténtalo de nuevo o escribe a ${CONTACT_EMAIL}.`,
+    required: 'Escribe tu nombre, un correo válido y el nombre de tu negocio.',
+    doneHeading: 'Tu descarga está lista.',
     otherLang: 'Versión en inglés',
-    schedule: '¿Prefiere hablar ahora? Agende una consulta.',
-    noscript: `Este formulario necesita JavaScript. Escriba a ${CONTACT_EMAIL} y Manuel le enviará la descarga.`,
-    dryRun: 'Versión QA: la solicitud se verificó pero no se envió.',
+    schedule: '¿Quieres que alguien lo vea contigo? Agenda tu revisión gratuita.',
+    noscript: `Este formulario necesita JavaScript. Escribe a ${CONTACT_EMAIL} y Manuel te enviará la descarga.`,
+    dryRun: 'Copia de prueba: se revisó, pero no se envió.',
   },
 }[lang];
-
-const doneBody =
-  lang === 'en'
-    ? `Manuel reads every request and replies within ${leadForm.replyBusinessDays} business days with one suggestion based on your picks.`
-    : `Manuel lee cada solicitud y responde en un plazo de ${leadForm.replyBusinessDays} días hábiles con una sugerencia basada en sus respuestas.`;
 
 // Download links are written into the page only after a successful request.
 const files = JSON.stringify(
@@ -112,8 +107,8 @@ const id = `lead-${magnet.id}`;
 
     <fieldset data-step="1" class="space-y-6">
       <legend class="w-full">
-        <span class="eyebrow block">{ui.step} <span data-step-num>1</span> {ui.of}</span>
-        <span class="mt-3 block font-display text-[1.45rem] leading-snug font-semibold">{ui.needsHeading}</span>
+        <span class="block text-sm font-medium text-muted">{ui.step} 1 {ui.of}</span>
+        <span class="mt-2 block font-display text-[1.45rem] leading-snug font-semibold">{ui.needsHeading}</span>
       </legend>
       <p class="text-sm leading-relaxed text-muted">{leadForm.copy.helper[lang]}</p>
 
@@ -159,7 +154,7 @@ const id = `lead-${magnet.id}`;
     </fieldset>
 
     <fieldset data-step="2" class="space-y-5" hidden>
-      <legend class="eyebrow">{ui.step} 2 {ui.of}</legend>
+      <legend class="text-sm font-medium text-muted">{ui.step} 2 {ui.of}</legend>
       <label class="block space-y-2">
         <span class="text-sm font-medium">{ui.name}</span>
         <input type="text" name="name" autocomplete="name" required maxlength="100" class="field" />
@@ -216,7 +211,7 @@ const id = `lead-${magnet.id}`;
     </p>
     <div class="flex flex-wrap gap-3" data-done-files></div>
     <p class="text-sm text-muted">{ui.otherLang}: <span data-done-other></span></p>
-    <p class="leading-relaxed">{doneBody}</p>
+    <p class="leading-relaxed">{AFTER_DOWNLOAD[lang]}</p>
     {!IS_PRODUCTION && <p class="text-xs font-semibold text-muted" data-dry-run hidden>{ui.dryRun}</p>}
     <a href={paths.schedule[lang]} class="link-arrow">
       {ui.schedule}
@@ -226,67 +221,8 @@ const id = `lead-${magnet.id}`;
 </div>
 
 <style>
-  .lead-form :global(.pick) {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-    padding: 12px 14px;
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    cursor: pointer;
-    line-height: 1.45;
-    transition:
-      border-color 0.2s ease,
-      background-color 0.2s ease;
-  }
-  .lead-form :global(.pick:hover) {
-    border-color: var(--line-strong);
-  }
-  .lead-form :global(.pick:has(input:checked)) {
-    border-color: var(--ink);
-    background: var(--surface);
-  }
-  .lead-form :global(.pick:has(input:focus-visible)) {
-    outline: 2px solid var(--focus);
-    outline-offset: 2px;
-  }
-  .lead-form :global(.pick input) {
-    margin-top: 3px;
-    width: 16px;
-    height: 16px;
-    flex-shrink: 0;
-    accent-color: var(--brand);
-  }
-  .lead-form :global(.field) {
-    width: 100%;
-    border: 1px solid var(--line-strong);
-    border-radius: 12px;
-    background: var(--paper);
-    color: var(--ink);
-    padding: 12px 14px;
-    font-size: 1rem;
-  }
-  .lead-form :global(.field:focus) {
-    outline: 2px solid var(--focus);
-    outline-offset: 1px;
-    border-color: transparent;
-  }
-  .lead-form :global(.form-error:empty) {
-    display: none;
-  }
-  .lead-form :global(.form-error) {
-    font-size: 0.9rem;
-    font-weight: 600;
-    color: #9b2c2c;
-  }
-  :global([data-theme='dark']) .lead-form :global(.form-error) {
-    color: #f4a7a7;
-  }
   .lead-form[data-step='2'] .step-bar {
     background: var(--brand);
-  }
-  :global(html:not(.js)) .js-only {
-    display: none;
   }
 </style>
 

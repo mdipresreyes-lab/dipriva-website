@@ -21,8 +21,6 @@ interface Props {
   ogImage?: string;
   /** Extra JSON-LD nodes for this page; merged with the organization graph. */
   schema?: object[];
-  /** Section anchors in the header point at the homepage from other pages. */
-  onHome?: boolean;
   /** Keep the page out of search results even in production (intake forms). */
   noindex?: boolean;
   /** Pages whose main action is a form hide the floating schedule button. */
@@ -36,9 +34,8 @@ const {
   alternate,
   switchTo,
   ogType = 'website',
-  ogImage = '/og-image.png',
+  ogImage = Astro.props.lang === 'es' ? '/og-image-es.png' : '/og-image.png',
   schema = [],
-  onHome = false,
   noindex = false,
   hideMobileCta = false,
 } = Astro.props;
@@ -82,7 +79,7 @@ const speculation = {
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <link rel="alternate" type="application/rss+xml" title={lang === 'es' ? 'Dipriva Consulting Group: Análisis' : 'Dipriva Consulting Group: Insights'} href={lang === 'es' ? '/es/blog/rss.xml' : '/rss.xml'} />
+    <link rel="alternate" type="application/rss+xml" title={lang === 'es' ? 'Blog de Dipriva' : 'The Dipriva blog'} href={lang === 'es' ? '/es/blog/rss.xml' : '/rss.xml'} />
 
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content="Dipriva Consulting Group" />
@@ -126,7 +123,7 @@ const speculation = {
         </div>
       )
     }
-    <Header lang={lang} alternate={switchTo ?? alternate} onHome={onHome} />
+    <Header lang={lang} alternate={switchTo ?? alternate} />
     <main id="main" tabindex="-1">
       <slot />
     </main>

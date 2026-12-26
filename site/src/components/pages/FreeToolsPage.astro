@@ -1,0 +1,55 @@
+---
+/** The three free worksheets in one place. Each keeps its own page and address. */
+import Base from '../../layouts/Base.astro';
+import Icon from '../Icon.astro';
+import Closing from '../parts/Closing.astro';
+import PageHero from '../parts/PageHero.astro';
+import type { Lang } from '../../lib/copy';
+import { freeTools, magnets } from '../../lib/magnets';
+import { absolute, breadcrumbs, paths, webPage } from '../../lib/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const c = freeTools[lang];
+const path = paths.freeTools[lang];
+const schema = [
+  webPage(path, c.meta, lang, {
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: magnets.map((m, i) => ({ '@type': 'ListItem', position: i + 1, name: m[lang].name, url: absolute(m[lang].path) })),
+    },
+  }),
+  breadcrumbs(lang, [{ label: c.crumb, path }]),
+];
+---
+
+<Base lang={lang} title={c.meta.title} description={c.meta.description} alternate={paths.freeTools} schema={schema}>
+  <PageHero lang={lang} id="free-title" crumbs={[{ label: c.crumb }]} h1={c.h1} sub={c.sub} />
+
+  <section class="py-16 lg:py-24" aria-label={c.crumb}>
+    <div class="container-x">
+      <ul class="grid gap-4 lg:grid-cols-3">
+        {
+          magnets.map((m, i) => (
+            <li class="card group reveal relative flex flex-col p-6 sm:p-8" style={`--d: ${i * 70}ms`}>
+              <h2 class="font-display text-[1.55rem] leading-tight font-semibold">
+                <a href={m[lang].path} class="after:absolute after:inset-0">{m[lang].name}</a>
+              </h2>
+              <p class="mt-4 leading-relaxed text-muted">{m[lang].intro}</p>
+              <p class="mt-5 text-[0.95rem] text-muted">{m[lang].formats}</p>
+              <p class="mt-auto inline-flex items-center gap-2 pt-7 font-semibold group-hover:underline group-hover:underline-offset-4" aria-hidden="true">
+                {c.openLabel}
+                <Icon name="arrow" size={18} />
+              </p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <Closing lang={lang} id="closing-title" h2={c.closing.h2} body={c.closing.body} />
+</Base>

@@ -1,0 +1,46 @@
+---
+import Icon from '../Icon.astro';
+import { copy, type Lang } from '../../lib/copy';
+import { blogIndexPath, postPath } from '../../lib/blog';
+import type { Post } from '../../lib/blog';
+import { formatDate, readingMinutes } from '../../lib/site';
+
+interface Props {
+  lang: Lang;
+  posts: Post[];
+}
+
+const { lang, posts } = Astro.props;
+const t = copy[lang].posts;
+---
+
+<section id="blog" class="bg-surface py-20 lg:py-28" aria-labelledby="blog-title">
+  <div class="container-x">
+    <div class="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
+      <h2 id="blog-title" class="h2 reveal">{t.h2}</h2>
+      <a href={blogIndexPath(lang)} class="link-arrow reveal">
+        {t.all}
+        <Icon name="arrow" size={16} class="arrow" />
+      </a>
+    </div>
+    <ul class="mt-9 grid gap-4 md:grid-cols-3">
+      {
+        posts.map((post, i) => (
+          <li class="card spotlight reveal group flex flex-col p-6 pb-4" style={`--d: ${i * 70}ms`}>
+            <h3 class="font-display text-[1.35rem] leading-snug font-semibold">
+              <a href={postPath(lang, post.id)} class="after:absolute after:inset-0">
+                {post.data.title}
+              </a>
+            </h3>
+            <p class="mt-auto flex items-center justify-between gap-3 pt-6 text-sm text-muted">
+              <span>
+                {formatDate(post.data.date, lang)} · {readingMinutes(post.data.words)} {t.minRead}
+              </span>
+              <Icon name="arrowUpRight" size={18} class="shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

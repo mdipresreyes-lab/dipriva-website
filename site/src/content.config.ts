@@ -5,7 +5,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse as parseYaml } from 'yaml';
-import { slashInternalLinks } from './lib/internalLinks.mjs';
+import { fixInternalLinks } from './lib/internalLinks.mjs';
 
 /**
  * Blog posts are Markdown files written in Claude Code sessions and merged to main:
@@ -120,8 +120,8 @@ function diprivaBlogLoader(sub: string, lang: 'en' | 'es'): Loader {
           id: d.slug,
           data,
           body,
-          // Internal links without a trailing slash are rewritten to the slash form.
-          rendered: await renderMarkdown(body).then((r) => ({ ...r, html: slashInternalLinks(r.html) })),
+          // Internal links get their slash, and a link to a page that moved gets the new address.
+          rendered: await renderMarkdown(body).then((r) => ({ ...r, html: fixInternalLinks(r.html) })),
           digest: generateDigest(raw),
         });
       }

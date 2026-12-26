@@ -20,7 +20,32 @@ export function withTrailingSlash(href) {
   return `${origin}${pathname}/${rest}`;
 }
 
-/** Apply the rule to every <a href="..."> in rendered HTML. */
-export function slashInternalLinks(html) {
-  return html.replace(/(<a\s[^>]*?\bhref=")([^"]*)(")/g, (_m, open, href, close) => `${open}${withTrailingSlash(href)}${close}`);
+/**
+ * Pages that moved for good when the new site opened (December 2026): old address, new address.
+ * One list, three readers: links in posts are rewritten here at build time, the blog gate counts an
+ * old link as its new page, and write-edge-files.mjs turns every pair into a permanent redirect.
+ */
+export const MOVED = {
+  '/services/corporate-strategy/': '/services/',
+  '/services/startup-operations/': '/services/',
+  '/services/ai-automation/': '/solutions/',
+  '/about/manuel-dipres/': '/about/',
+  '/es/servicios/estrategia-corporativa/': '/es/servicios/',
+  '/es/servicios/operaciones-de-startups/': '/es/servicios/',
+  '/es/servicios/ia-y-automatizacion/': '/es/soluciones/',
+  '/es/nosotros/manuel-dipres/': '/es/nosotros/',
+};
+
+/** The address a link should carry today: the slash form, and the new page when the old one moved. */
+export function currentLink(href) {
+  const slashed = withTrailingSlash(href);
+  const m = typeof slashed === 'string' ? slashed.match(INTERNAL) : null;
+  if (!m) return slashed;
+  const [, origin = '', pathname, rest = ''] = m;
+  return MOVED[pathname] ? `${origin}${MOVED[pathname]}${rest}` : slashed;
+}
+
+/** Apply both rules to every <a href="..."> in rendered HTML. */
+export function fixInternalLinks(html) {
+  return html.replace(/(<a\s[^>]*?\bhref=")([^"]*)(")/g, (_m, open, href, close) => `${open}${currentLink(href)}${close}`);
 }

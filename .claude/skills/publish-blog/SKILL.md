@@ -13,10 +13,10 @@ The Make.com pipeline that used to commit posts stopped on 2026-09-04. Nothing e
 
 - **No em dash (code point 2014), anywhere.** Not in the post, the frontmatter, the commit message or the PR text. Use a period, comma, colon or parentheses.
 - **Never invent a figure, source, quote, date or name.** A figure is a percentage, a dollar amount or a multiple. Every outside figure needs a page where the exact sentence appears. If you cannot verify it, remove the figure or the sentence and say so in the PR.
-- **Audience:** owners and executives of companies with 10 to 500 employees. Larger companies are welcome. Never write "10 to 50".
-- **Firm figures allowed without a source:** 90-day execution roadmap, 10 to 500 employee companies, 20+ years of experience, 30-minute strategy session. Client results only as approved in `dipriva-social/config/proof-points.json` (insurance agency +$1,000 per-client premiums and 13% renewals, roofing company 20% lead-to-close, tax agency 9 percentage points re-purchase). Nothing else about clients.
-- **Voice:** direct, declarative, no hedging, no filler, no emoji. Banned words live in `site/config/brand-rules.json` (leverage, synergy, holistic, empower, journey and others, English and Spanish). The build's brand gate fails on them.
-- **Spanish:** professional business Spanish, formal "usted", written for Spanish search. Not a word for word translation.
+- **Audience:** the owner of a business, usually with fewer than 50 people, who answers customers, runs the work and pays the bills. Say "owner" or name the trade. Never name a company size as the audience: "10 to 500 employees" and "10 to 50" are both retired.
+- **Firm figures allowed without a source:** 20+ years building sales and customer systems, and the free 30-minute Tools Check. Nothing else. Past work is told in words, as in `dipriva-social/config/proof-points.json`. The old client figures ($1,000, 13%, 20%, 9 points) are retired until their starting and ending numbers are on file.
+- **Voice:** plain, straight, useful, on the owner's side. The `dipriva-brand` skill holds the standards (copy: `design/voice.md` in DiprivaOps). Give the answer in the first two sentences, name the tool, leave one thing to do. No prices for Dipriva's own work, no promised results. Banned words live in `site/config/brand-rules.json` (English and Spanish). The build's brand gate fails on them.
+- **Spanish:** neutral business Spanish in "tú", written for Spanish search. Not a word for word translation. Say "herramientas digitales" the first time. Posts from before December 26, 2026 still use "usted": when you edit one, either keep usted on the whole page or change the whole page. Never mix them.
 - **"Diprivian"** never appears in a post, in structured data or in hidden text.
 - **Never change an existing slug.** Slugs are permanent URLs.
 - **Never push to `main`.** Branch `claude/blog-<slug>`, one pull request.
@@ -32,8 +32,8 @@ The Make.com pipeline that used to commit posts stopped on 2026-09-04. Nothing e
 | Schema (zod, fails the build on bad frontmatter) | `site/src/content.config.ts` |
 | Gate (runs in `npm run build`) | `site/scripts/check-blog.mjs` |
 | Post template (takeaways, FAQ, sources, share links, OG image) | `site/src/components/blog/BlogPost.astro` |
-| Service pages | `/services/corporate-strategy/`, `/services/startup-operations/`, `/services/ai-automation/` and `/es/servicios/estrategia-corporativa/`, `/es/servicios/operaciones-de-startups/`, `/es/servicios/ia-y-automatizacion/` |
-| Lead pages | `/strategy/` (Sales Follow-Up Kit), `/startup/` (90-Day Operating Roadmap), `/ai-automation/` (Where to Automate First) and `/es/estrategia/`, `/es/startup/`, `/es/ia-automatizacion/` |
+| Offer pages | `/tools-check/`, `/solutions/`, `/services/`, `/workshop/` and `/es/revision-de-herramientas/`, `/es/soluciones/`, `/es/servicios/`, `/es/taller/` |
+| Free worksheets | `/strategy/` (Sales Follow-Up Kit), `/startup/` (90-Day Operating Roadmap), `/ai-automation/` (Where to Automate First) and `/es/estrategia/`, `/es/startup/`, `/es/ia-automatizacion/` |
 
 ## The draft
 
@@ -43,7 +43,7 @@ Manuel's draft has 7 sections with these labels, as headings or as bare lines: T
 
 ### 1. Read before writing
 
-Read `docs/HANDOFF.md` (open decisions), `site/README.md`, `site/scripts/check-blog.mjs` and one finished post for format: `content/blog/agentic-workflow-governance-autonomous-enterprise-execution.md` and its Spanish translation in `content/blog/es/`.
+Read `docs/HANDOFF.md` (open decisions), `site/README.md`, `site/scripts/check-blog.mjs` and one finished post for format: `content/blog/naic-ai-checklist-insurers-agency-governance-file.md` and its Spanish translation in `content/blog/es/`.
 
 ### 2. Clean the draft
 
@@ -63,14 +63,14 @@ The seven labels are generic and the gate fails on them. Replace each with a `##
 | Label | What it usually holds | Heading pattern |
 |---|---|---|
 | THE SIGNAL | what changed in the market or the data | the change and why it matters |
-| THE LENS | what it means for owners of 10 to 500 employee companies | who is exposed and where |
-| THE INTERWEAVE | how Dipriva's service lines apply | the method or controls |
+| THE LENS | what it means for an owner | who it touches and how |
+| THE INTERWEAVE | how to do it, in order | the method, as steps the owner can take |
 | THE DEEPER CONCEPT | the principle behind it | the principle, named |
 | THE DEEPER TIP | one action for this week | the action, with the time it takes |
 | DIPRIVA ANGLE | the contrarian view | the claim, stated plainly |
 | DIPRIVA TIPS | the numbered actions | the count and the outcome |
 
-Rules: no `# ` heading in the body (the page title is the only H1). Write a one or two sentence intro before the first `##` that contains the keyword phrase and says what the post covers. Add in-body links to at least one service page and one lead page (relative, ending in a slash), placed where they read naturally.
+Rules: no `# ` heading in the body (the page title is the only H1). Write a one or two sentence intro before the first `##` that contains the keyword phrase and says what the post covers. Add in-body links to at least one offer page and one free worksheet (relative, ending in a slash), placed where they read naturally. No section sells: the owner should be able to do the work from the post alone, and one short paragraph offers the free Tools Check.
 
 ### 4. Fill the frontmatter
 
@@ -83,7 +83,7 @@ YAML, single quotes, 2-space list indent. Copy the format of the finished exampl
 | `date` | Today, `'YYYY-MM-DD'`. `updated`: today. |
 | `seoTitle` | 60 characters at most. Aim for 50 or fewer so " \| Dipriva" fits under 60. |
 | `description` | 120 to 160 characters (the gate counts). Says who it is for. |
-| `cluster` | One of `'Corporate Strategy'`, `'Startup Operations'`, `'AI and Automation'`. |
+| `cluster` | One of `'Corporate Strategy'` (readers see "Pricing and sales"), `'Startup Operations'` ("Daily work"), `'AI and Automation'` ("AI at work"). The keys stay as they are; the gate and the worksheet at the end of each post read them. |
 | `keyword` | A natural search phrase. It must appear word for word in the title or description AND in the first 100 words of the body. |
 | `author` | `'Manuel Diprés'` |
 | `published` | `true` (boolean) |
@@ -120,8 +120,8 @@ Save to `content/blog/es/<es-slug>.md`.
 
 - Frontmatter: `lang: es`, `translationOf: '<English slug>'`, the same `date`, `updated`, `cluster` key (English), `author`. A Spanish `title`, `seoTitle`, `description` (120 to 160 characters), `keyword`, `takeaways` and `faq`, written for Spanish search. The Spanish `slug` is ASCII, hyphenated, built from the Spanish search phrase, and differs from the English slug.
 - `sources`: the same URLs as the English post, with the same publisher, title, dates and quote (the cited pages are English, so quotes and titles stay English). The `figures` list uses each figure as it appears in the Spanish text. `illustrative` likewise.
-- Same sections and facts. Formal "usted". US number style (`$50,000`, `33.9%`, `el 40%`). No new figure, no changed figure.
-- Links point to the Spanish service and lead pages. Contact and schedule: `/es/agendar/`.
+- Same sections and facts, in "tú". US number style (`$50,000`, `33.9%`, `el 40%`). No new figure, no changed figure.
+- Links point to the Spanish offer pages and worksheets. Booking: `/es/agendar/`.
 
 ### 8. Gate and build
 
@@ -131,13 +131,13 @@ node scripts/check-blog.mjs      # 0 failures for both posts
 npm ci && npm run build          # brand gate 0 failures, lead form check passes, all pages build
 ```
 
-Check in `site/dist/`: the English and Spanish post pages exist, each has one H1, a canonical ending in a slash, reciprocal hreflang, JSON-LD that parses (BlogPosting with `citation` and `dateModified`, FAQPage, BreadcrumbList), a 1200 x 630 OG image at `dist/og/`, and the Key takeaways, FAQ and Sources sections. Search the changed files for the em dash: `grep -rnP "\x{2014}" content/blog site/src` must return nothing.
+Check in `site/dist/`: the English and Spanish post pages exist, each has one H1, a canonical ending in a slash, reciprocal hreflang, JSON-LD that parses (BlogPosting with `citation` and `dateModified`, FAQPage, BreadcrumbList), a 1200 x 630 OG image at `dist/og/`, and the short version, questions and sources sections. Search the changed files for the em dash: `grep -rnP "\x{2014}" content/blog site/src` must return nothing.
 
 If the build fails, fix the cause. Never edit the gate, the schema or the baseline to get green.
 
 ### 9. Open the pull request
 
-The pull request goes to the branch that currently builds the Astro site: `redesign` until Manuel cuts over to production, `main` afterward. If unsure, ask. Never push to `main`.
+The pull request goes to `main`. Merging it puts the post on the live site and starts a LinkedIn article post. Never push to `main`.
 
 ```bash
 git checkout -b claude/blog-<slug>

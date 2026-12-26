@@ -1,10 +1,10 @@
 ---
 title: 'Regulators have an AI checklist for insurers. Agencies should read it first.'
 date: '2026-12-20'
-updated: '2026-12-20'
+updated: '2026-12-26'
 slug: naic-ai-checklist-insurers-agency-governance-file
 seoTitle: 'NAIC AI Checklist: The Agency Governance File'
-description: 'State regulators adopted an AI checklist for insurers on December 14. Here is the AI governance file an insurance agency with 10 to 500 employees builds now.'
+description: 'State regulators adopted an AI checklist for insurers on December 14. Here is the AI governance file an insurance agency can build now, step by step.'
 cluster: 'AI and Automation'
 keyword: 'AI governance file'
 author: 'Manuel Diprés'
@@ -12,7 +12,7 @@ published: true
 takeaways:
   - 'On December 14, 2026, state insurance regulators adopted the NAIC AI Risk Evaluation Supplement v7.0, a checklist for risk-based review of how insurers use AI, after a multistate pilot and public input.'
   - 'The supplement targets insurers, not agencies, and it creates no new legal duties. The questions carriers must answer will still reach the agencies that sell and service their policies.'
-  - 'An AI governance file is the agency answer: every AI tool listed, the data it touches, who approves its output, and the carrier questions it must answer, built inside a 90-day execution roadmap.'
+  - 'An AI governance file is the agency answer: every AI tool listed, the data it touches, who approves its output, and the carrier questions it must answer.'
 faq:
   - q: 'What did state insurance regulators adopt on December 14?'
     a: 'The Artificial Intelligence (AI) Risk Evaluation Supplement v7.0, adopted in a public Executive Committee and Plenary session after a multistate pilot and public input. It supports risk-based regulatory review of insurers'' AI use through four optional exhibits.'
@@ -147,15 +147,13 @@ One action, done this month: list every AI tool the agency uses, what data it to
 
 Then set the three rules the file supports. Approved tools only for client data, with the list posted where staff work. A named approver for anything that leaves the building: quotes, coverage answers, claim letters, marketing that names a carrier. An override note in the client file whenever a person reverses a tool's output, with the reason in one line.
 
-If the agency is deciding where AI work starts at all, Dipriva's [Where to Automate First](/ai-automation/) guide sequences the first steps. For the governance file, the sequence in this post is enough: inventory, rules, owner, review date.
+If the agency is deciding where AI work starts at all, the free [Where to Automate First](/ai-automation/) worksheet ranks the first jobs. For the governance file, the sequence in this post is enough: inventory, rules, owner, review date.
 
-## Dipriva builds the governance file with you
+## Four parts and one owner
 
-This is the selling point, stated plainly: Dipriva builds the AI governance file with the agency, inside the 90-day execution roadmap Dipriva uses for firms with 10 to 500 employees.
+The file has four parts. First, the inventory: every AI tool named, sorted by operation area, with the data it touches and an inherent risk level per line. Second, the approval rules written down: approved tools for client data, a named approver for output that leaves the building, and the override note as standard practice. Third, the vendor questions: what each quoting, service, and claims tool does with policyholder data, asked of the vendor in writing and filed with the answer. Fourth, a named owner and a review date, so the file is re-read on a schedule instead of after a carrier asks.
 
-The work has four parts. First, the inventory: every AI tool named, sorted by operation area, with the data it touches and an inherent risk level per line. Second, the approval rules written down: approved tools for client data, a named approver for output that leaves the building, and the override note as standard practice. Third, the vendor questions: what each quoting, service, and claims tool does with policyholder data, asked of the vendor in writing and filed with the answer. Fourth, a named owner and a review date, so the file is re-read on a schedule instead of after a carrier asks.
-
-The roadmap ends the way it always does: the file has an owner, the rules are written where staff can follow them, and the agency keeps both after Dipriva leaves. A [30-minute strategy session](/schedule/) is the first step, and the session names the first tool to inventory and the first rule to write. The work itself sits inside Dipriva's [AI and automation service](/services/ai-automation/), with 20+ years of experience behind the method.
+Build it with your own staff, and take the legal questions to your counsel. If you're not sure what an AI feature inside one of your tools does, or if it's switched on, a free [Tools Check](/tools-check/) answers that for one tool: you share your screen for 30 minutes and get the answer in writing. It is not a security, legal or compliance review.
 
 ## Seven steps to an agency AI governance file
 

@@ -57,39 +57,6 @@ if (finePointer) {
   });
 }
 
-// Count-up figures. The final value is already in the HTML for crawlers and
-// for visitors without JavaScript; this only animates toward it.
-const counters = document.querySelectorAll<HTMLElement>('[data-countup]');
-if (counters.length && 'IntersectionObserver' in window && !reduceMotion) {
-  const format = (value: number, el: HTMLElement) =>
-    `${el.dataset.prefix ?? ''}${Math.round(value).toLocaleString('en-US')}${el.dataset.suffix ?? ''}`;
-  const run = (el: HTMLElement) => {
-    const to = Number(el.dataset.to);
-    const start = performance.now();
-    const duration = 1400;
-    const tick = (now: number) => {
-      const p = Math.min(1, (now - start) / duration);
-      const eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = format(to * eased, el);
-      if (p < 1) requestAnimationFrame(tick);
-    };
-    el.textContent = format(0, el);
-    requestAnimationFrame(tick);
-  };
-  const io = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) {
-          run(entry.target as HTMLElement);
-          io.unobserve(entry.target);
-        }
-      }
-    },
-    { threshold: 0.6 },
-  );
-  counters.forEach((el) => io.observe(el));
-}
-
 // Close the mobile menu after following an in-page link.
 const mobileNav = document.getElementById('mobile-nav') as (HTMLElement & { hidePopover?: () => void }) | null;
 mobileNav?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => mobileNav.hidePopover?.()));
@@ -175,7 +142,7 @@ function sectionInView(): string | null {
   return window.scrollY < 200 ? null : (current.at(-1)?.id ?? null);
 }
 
-document.querySelectorAll<HTMLAnchorElement>('a[hreflang]').forEach((a) =>
+document.querySelectorAll<HTMLAnchorElement>('a[data-lang-switch]').forEach((a) =>
   a.addEventListener('click', () => {
     const gtag = (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag;
     gtag?.('event', 'language_toggle', {

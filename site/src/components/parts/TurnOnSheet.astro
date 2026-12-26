@@ -1,0 +1,87 @@
+---
+/** The tilted sample pages, with the real lines of the Turn-On List on the front one. */
+import { copy, type Lang } from '../../lib/copy';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = copy[lang].workshop.sheet;
+---
+
+<div class="sheets relative mx-auto h-[380px] w-full max-w-[440px] sm:h-[400px]" role="img" aria-label={`${t.title}: ${t.lines.join(', ')}`}>
+  <div class="sheet-page sheet-back" aria-hidden="true"><span class="sheet-mark">D</span></div>
+  <div class="sheet-page sheet-mid" aria-hidden="true"><span class="sheet-mark">D</span></div>
+  <div class="sheet-page sheet-front" aria-hidden="true">
+    <div class="flex items-center justify-between">
+      <span class="sheet-mark">D</span>
+      <span class="text-[0.8rem] text-muted">{t.sample}</span>
+    </div>
+    <p class="mt-3.5 font-display text-[1.4rem] leading-tight font-semibold">{t.title}</p>
+    {t.lines.map((line) => <p class="sheet-line">{line}</p>)}
+  </div>
+</div>
+
+<style>
+  .sheet-page {
+    position: absolute;
+    background: var(--paper-raised);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 20px 22px;
+    box-shadow: var(--shadow);
+    transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .sheet-back {
+    left: 0;
+    top: 72px;
+    width: 60%;
+    height: 284px;
+    transform: rotate(-7deg);
+  }
+  .sheet-mid {
+    left: 10%;
+    top: 40px;
+    width: 62%;
+    height: 314px;
+    transform: rotate(-1deg);
+  }
+  .sheet-front {
+    left: 25%;
+    top: 14px;
+    width: 70%;
+    height: 356px;
+    transform: rotate(5deg);
+  }
+  .sheet-mark {
+    display: grid;
+    place-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+    background: var(--brand);
+    color: var(--on-brand);
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.95rem;
+    line-height: 1;
+  }
+  .sheet-line {
+    margin-top: 10px;
+    padding-bottom: 26px;
+    border-bottom: 1px solid var(--line-strong);
+    font-size: 0.88rem;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--muted);
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .sheets:hover .sheet-back {
+      transform: rotate(-11deg) translateX(-3%);
+    }
+    .sheets:hover .sheet-front {
+      transform: rotate(7deg) translateX(3%);
+    }
+  }
+</style>

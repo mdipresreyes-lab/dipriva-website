@@ -1,10 +1,10 @@
 ---
 title: 'Google ahora cuenta sus clics de IA. Claude hace el trabajo.'
 date: '2026-12-06'
-updated: '2026-12-06'
+updated: '2026-12-26'
 slug: clics-ia-search-console-claude-pymes
 seoTitle: 'Google cuenta los clics de IA'
-description: 'Google ya muestra los clics de IA que llegan a su sitio, y Claude trabaja en QuickBooks y HubSpot. Qué hace con ambos una firma de 10 a 500 empleados.'
+description: 'Google ya muestra los clics de IA que llegan a su sitio, y Claude trabaja en QuickBooks y HubSpot. Qué puede hacer con ambos una empresa pequeña este mes.'
 cluster: 'AI and Automation'
 keyword: 'clics de IA'
 author: 'Manuel Diprés'
@@ -14,7 +14,7 @@ translationOf: ai-clicks-claude-small-business-tools
 takeaways:
   - 'La actualización de Search Console del 1 de diciembre agrega clics y CTR promedio a los informes de rendimiento de IA generativa, así que una firma ya puede ver cuántos clics de IA reciben sus páginas, frente a las impresiones.'
   - 'Claude for Small Business pone a Claude dentro de QuickBooks, HubSpot y las herramientas que la firma ya paga, y nada se envía, se publica ni se paga hasta que el dueño lo aprueba.'
-  - 'Claude Duet trabaja como un socio proactivo en su propia máquina virtual, con un informe matutino y aprobación antes de cada acción importante, y Dipriva instala la medición y las conexiones dentro de una hoja de ruta de ejecución de 90 días.'
+  - 'Claude Duet trabaja como un socio proactivo en su propia máquina virtual, con un informe matutino y aprobación antes de cada acción importante.'
 faq:
   - q: '¿Qué agregó Google a Search Console el 1 de diciembre?'
     a: 'Los clics y el CTR promedio se sumaron a las impresiones en los informes de rendimiento de IA generativa para Search y Discover. Google también agregó grupos de consultas de IA y cuota de impresiones, informes de IA generativa para propiedades de plataforma y una vista unificada con grupos de propiedades.'
@@ -167,13 +167,11 @@ Primero, abra Search Console y abra el informe de rendimiento de IA generativa. 
 
 Segundo, conecte una herramienta a Claude. QuickBooks primero. Corra un trabajo: la posición de caja contra los pagos entrantes de PayPal, con los recordatorios en cola para aprobación, no enviados. Mire lo que hace Claude, apruébelo o corríjalo, y corra el mismo trabajo la semana siguiente. Una herramienta, un trabajo, una aprobación a la vez. Ese es todo el comienzo.
 
-## Dipriva instala la medición y las conexiones
+## Empiece por una página y una herramienta
 
-Este es el punto de venta, dicho con claridad: Dipriva puede ayudar a una firma a instalar la medición y las conexiones, y el trabajo cabe dentro de la hoja de ruta de ejecución de 90 días que Dipriva usa para firmas de 10 a 500 empleados.
+La medición la puede hacer usted. Abra el informe de clics de IA, busque la página que se muestra y nadie abre, y reescriba su primer párrafo para que conteste la primera pregunta del comprador. Ponga una fecha mensual en el calendario y vuelva a leer el informe.
 
-El trabajo tiene cuatro partes. Primero, Dipriva lee el informe de clics de IA cada mes, para que la firma sepa qué páginas citan las respuestas de IA y cuáles abren de verdad los lectores. Segundo, Dipriva reescribe las páginas que ganan impresiones pero no clics, empezando por las páginas de servicios que deben traer compradores, para que cada una responda primero la pregunta del comprador con el proceso y los detalles propios de la firma. Tercero, Dipriva conecta QuickBooks primero, con la regla de aprobación por escrito: Claude lee y redacta, nada se envía, se publica ni se paga sin la aprobación del dueño, y los primeros trabajos corren vigilados. Cuarto, Dipriva une a la firma a la lista de espera de Duet y nombra los trabajos que Duet podrá correr cuando se abra la vista previa, con la misma regla de aprobación en su lugar.
-
-La hoja de ruta termina como termina siempre: la medición tiene un dueño nombrado y una fecha mensual, las conexiones tienen sus reglas de aprobación por escrito, y la firma se queda con ambas después de que Dipriva se va. Una [sesión de estrategia de 30 minutos](/es/agendar/) es el primer paso, y la sesión nombra la página que hay que arreglar primero y la herramienta que hay que conectar primero. El trabajo mismo forma parte del [servicio de IA y automatización](/es/servicios/ia-y-automatizacion/) de Dipriva, y el punto de partida es la guía [Dónde automatizar primero](/es/ia-automatizacion/).
+Con la conexión, revise la configuración antes de confiar en ella. En una [Revisión de Herramientas Digitales](/es/revision-de-herramientas/) gratuita, usted abre QuickBooks, HubSpot u otra herramienta que ya paga, comparte su pantalla durante 30 minutos y recibe la respuesta por escrito: funciona, está desactivada, está mal configurada, se cobra aparte o no puede hacerlo. Si prefiere elegir la primera tarea por su cuenta, califique las de su equipo con la hoja gratuita [Por dónde automatizar primero](/es/ia-automatizacion/).
 
 ## Siete pasos que ponen la IA a trabajar
 

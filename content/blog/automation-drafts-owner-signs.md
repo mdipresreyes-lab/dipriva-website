@@ -1,10 +1,10 @@
 ---
 title: 'Automation drafts, the owner signs: a weekly routine for tax firms'
 date: '2026-11-15'
-updated: '2026-11-15'
+updated: '2026-12-26'
 slug: automation-drafts-owner-signs
 seoTitle: 'Automation Drafts, the Owner Signs'
-description: 'Weekly automation routine for tax firms with 10 to 500 employees: QX TaxReady prep at one fixed price per return, and a Catalyst plan the owner approves.'
+description: 'A weekly automation routine for tax firms: QX TaxReady prepares returns at one fixed price each, Catalyst drafts the marketing plan, and the owner approves.'
 cluster: 'AI and Automation'
 keyword: 'weekly automation routine'
 author: 'Manuel Diprés'
@@ -12,7 +12,7 @@ published: true
 takeaways:
   - 'QX TaxReady, launched in the United States on November 3, 2026, is a managed tax preparation service at one fixed price per return, with AI preparation, two levels of human review, and the firm keeping final sign-off.'
   - 'Catalyst, announced by Constant Contact on November 12, 2026, builds a customized marketing plan each week across email, social, SMS, ads, website content, and Google Business Profile, and the owner reviews and approves it before anything goes out.'
-  - 'The two tools share one pattern, automation drafts and the owner signs, and Dipriva builds that pattern into a weekly routine for tax firms, so the hours saved go to client advice, relationships, and final review instead of to new hires.'
+  - 'The two tools share one pattern: automation drafts and the owner signs, so the hours saved go to client advice, relationships, and final review instead of to new hires.'
 faq:
   - q: 'What is QX TaxReady?'
     a: 'QX TaxReady is a fully managed tax preparation service from QX Global Group, launched in the United States on November 3, 2026. AI agents pull data from client documents and prepare the return, a qualified preparer and a senior reviewer each check it, and the firm gets a clean return ready for its own final review and signature, at one fixed price per return with no hourly billing.'
@@ -135,17 +135,13 @@ Fourth, judge the tools on the firm's own results. For QX TaxReady, the measures
 
 Fifth, keep the routine running after the season. Tax prep peaks in the spring, and marketing runs all year. A routine that stops in April is not a routine. The weekly marketing review keeps running through the summer, when the firm has the hours to use it, and the tax review queue is ready when the next season starts.
 
-## Dipriva builds the routine for your firm
+## Set the routine up in the order you'll use it
 
-This is the selling point, stated plainly: Dipriva can help a tax firm build this weekly routine and use automation inside it. QX TaxReady supplies the prep service. Catalyst supplies the marketing plan. Dipriva supplies the audit, the routine, and the handoff, for firms with 10 to 500 employees, including tax practices heading into the 2027 filing season.
+Start with what the firm already runs: the intake channels, the document types that arrive, the tax system in use, the review steps that happen today, and the marketing that happens today, if any. That list prevents the most common setup error: connecting a new tool to a process that already loses documents, and then maintaining a faster version of the same loss.
 
-The work starts with an audit of what the firm already runs. Dipriva lists the intake channels, the document types that arrive, the tax system in use, the review steps that happen today, and the marketing that happens today, if any. That audit prevents the most common setup error: connecting a new tool to a process that already loses documents, or to a marketing habit that already has no approver, and then maintaining a faster version of the same loss.
+Then set it up in order. First, the tax intake and the review queue, because clean returns decide everything downstream. Second, the weekly marketing review, with a fixed time and a named approver, because a plan with no review does not go out. Third, the sign-off steps, recorded with dates, because the signature is the control. Fourth, the measures, because you need your own numbers to judge both tools. Fifth, the capacity plan, because you need to know how many returns your reviewers can sign per week, and at what fixed price per return, before you promise a season target.
 
-Then, Dipriva sets up the routine in the order the firm will use it. First, the tax intake and the review queue, because clean returns decide everything downstream. Second, the weekly marketing review, with a fixed time and a named approver, because a plan with no review does not go out. Third, the sign-off steps, recorded with dates, because the signature is the control. Fourth, the measures, because the firm needs its own numbers to judge both tools. Fifth, the capacity plan, because the firm needs to know how many returns its reviewers can sign per week, and at what fixed price per return, before it promises a season target.
-
-The work of Dipriva in this area forms part of its [AI and automation engagements](/services/ai-automation/). The engagement is not a tool sale. It is a setup and automation build, measured by whether returns arrive complete, whether reviews happen on time, whether the marketing plan goes out every week, whether sign-offs are recorded, and whether the routine keeps running after Dipriva leaves. Those are operational measures, and they are the measures the handoff document tracks.
-
-The 90-day execution roadmap Dipriva uses starts with diagnosis, then prioritization, then building, then handoff. Diagnosis finds where time leaks: intake triage, document chase, rekeying, review rework, and the marketing that never gets written. Prioritization picks the workflows that remove the largest leak first, not the workflows that look most impressive in a demo. Building creates the routine, the templates, and the review. Handoff gives the routine a named owner and a date, so the firm keeps it after Dipriva leaves. A tool without that sequence is a trial. A tool with that sequence is a system.
+Give the routine a named owner and a date. A tool without that is a trial.
 
 ## Start the routine before the season starts
 
@@ -159,6 +155,4 @@ The 90-day execution roadmap Dipriva uses starts with diagnosis, then prioritiza
 
 That list is the whole routine in miniature. It does not require a new department, a new hire, or a new stack of tools. It requires clean inputs, a fixed review, a recorded sign-off, and a weekly time. Firms that complete those seven steps have a routine they can run. Firms that skip them have two tools they can demo.
 
-If you want that routine built for your firm, start with [Where to Automate First](/ai-automation/). That page is the lead step for AI and automation work at Dipriva. From there, you can [book a 30-minute strategy session](/schedule/) and bring the list of document types, the tax system you run, and the point where returns stall today. Dipriva will audit that workflow, build the routine and its automation in the order above, and hand you a workflow with owners and dates. QX TaxReady prepares the returns. Catalyst drafts the marketing. Dipriva builds the routine that makes both work every week.
-
-Dipriva Consulting Group, 2435 Eastern Ave SE Suite 202, Grand Rapids, MI 49507
+Before you add a tool, check the ones you already pay for. In a free [Tools Check](/tools-check/), you share your screen for 30 minutes and find out in writing if your intake or booking tool is set up right. To pick the first job on your own, score your team's tasks with the free [Where to Automate First](/ai-automation/) worksheet.

@@ -1,10 +1,10 @@
 ---
 title: 'Refine Before You Automate: Why Startups Must Architect Processes Before Deploying AI'
 date: '2026-09-03'
-updated: '2026-10-13'
+updated: '2026-12-26'
 slug: refine-before-you-automate-why-startups-must-architect-processes-before-deploying-ai
 seoTitle: 'Process Refinement Before AI Automation'
-description: 'Process refinement before AI automation for companies with 10 to 500 employees: a three-step protocol, a readiness checklist and two worked examples.'
+description: 'Process refinement before AI automation: a three-step protocol, a readiness checklist, two worked examples and two numbers that show if it paid off.'
 cluster: 'AI and Automation'
 keyword: 'process refinement before AI automation'
 author: 'Manuel Diprés'
@@ -18,7 +18,7 @@ faq:
     a: 'Automation runs the process as written and cannot supply the unwritten judgment a person adds. An undocumented or broken process produces the same errors faster, and one bad automation reaches every client the workflow touches.'
   - q: 'What does ready to automate mean?'
     a: 'The workflow has a named owner, a clear trigger, steps written at task level, a defined exception path, a volume that justifies the effort and a metric you already track. A team can answer all six questions in one meeting.'
-  - q: 'Where should a company with 10 to 500 employees automate first?'
+  - q: 'Where should a small company automate first?'
     a: 'Start with high-volume, rules-based work: lead routing and follow-up in sales operations, or order processing and exception handling in fulfillment. Write the steps down first, then score the candidates with the Where to Automate First worksheet.'
   - q: 'How do you know an automation is working?'
     a: 'Track two outcomes: process cycle time from trigger to completion, and error variance, meaning the rate of exceptions, rework and manual interventions. The number of automations deployed is not an outcome.'
@@ -67,7 +67,7 @@ sources:
     figures: ['three-quarters', 'one-quarter']
 ---
 
-Process refinement before AI automation decides whether a tool saves your team time or spreads its errors faster. This post is for owners and executives of companies with 10 to 500 employees. It covers the sequencing mistake, a pruning protocol, a readiness checklist, two worked examples and two metrics.
+Process refinement before AI automation decides whether a tool saves your team time or spreads its errors faster. This post is for owners of growing companies. It covers the sequencing mistake, a pruning protocol, a readiness checklist, two worked examples and two metrics.
 
 ## Why automating a broken process makes it worse
 
@@ -77,7 +77,7 @@ RAND's 2024 report, *The Root Causes of Failure for Artificial Intelligence Proj
 
 Startup Genome's 2011 analysis of more than 3,200 high-growth technology startups found that premature scaling was the primary cause of failure, and 70 percent of the startups in its dataset showed it. That is one dataset, and it does not cover automation. The pattern still applies: automating a workflow nobody has standardized is running ahead of your stage. The sequencing trap is not a technology problem. It is a discipline problem.
 
-## Why the sequence matters at 10 to 500 employees
+## Why the sequence matters in a small company
 
 At this size, three conditions make skipped steps expensive.
 
@@ -160,7 +160,7 @@ Pick one workflow. Download the [Where to Automate First worksheet](/ai-automati
 
 If the work that keeps the company running passes through you, start with the [90-Day Operating Roadmap](/startup/). It names the three things that leave your desk, who owns each next and the date each one moves. Both are free.
 
-When a workflow passes the checklist and you want help designing and deploying it, see Dipriva's [AI and automation service](/services/ai-automation/).
+When a workflow passes the checklist, look at the tools you already pay for before you buy another one. A free [Tools Check](/tools-check/) tells you in writing if one of them can do the job.
 
 ## The executive takeaway: refine first, then automate
 

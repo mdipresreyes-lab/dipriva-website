@@ -15,7 +15,7 @@ The homepage shows a static grid of client logos right under the hero, on `/` an
 - **https only, no UTM or tracking parameters** in the client URL. The gate fails otherwise.
 - **No em dash (code point 2014)** anywhere: code, copy, commit message, PR text. No banned terms from `site/config/brand-rules.json`.
 - **No pairing with results.** The logo block never sits next to, or names, a result card. The approved results are anonymous.
-- **Do not touch** `client/` (the React rollback copy), section numbering, JSON-LD, sitemap, hreflang or the marquee.
+- **Do not touch** `client/` (the React rollback copy), JSON-LD, sitemap or hreflang.
 - **Never merge or deploy on your own.** Merging is Manuel's (auto mode blocks merging an unreviewed PR anyway). Deploy only when he asks; see step 10.
 - Stage files by explicit path. Never commit `.claude/launch.json` or a secret.
 

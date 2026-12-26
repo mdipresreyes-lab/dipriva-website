@@ -1,0 +1,29 @@
+---
+/** The navy card that ends an inside page: one line, one sentence, one main button. */
+import Actions from './Actions.astro';
+import Waves from './Waves.astro';
+import type { Lang } from '../../lib/copy';
+
+interface Props {
+  lang: Lang;
+  h2: string;
+  body: string;
+  id: string;
+}
+
+const { lang, h2, body, id } = Astro.props;
+---
+
+<section class="py-16 lg:py-24" aria-labelledby={id}>
+  <div class="container-x">
+    <div class="band reveal relative overflow-hidden rounded-[32px] px-6 py-14 sm:px-12 lg:px-16 lg:py-20">
+      <div class="grid-paper grid-fade pointer-events-none absolute inset-0" aria-hidden="true"></div>
+      <Waves />
+      <div class="relative max-w-3xl">
+        <h2 id={id} class="h2">{h2}</h2>
+        <p class="lede mt-5 max-w-[52ch]">{body}</p>
+        <Actions lang={lang} other class="mt-8" />
+      </div>
+    </div>
+  </div>
+</section>

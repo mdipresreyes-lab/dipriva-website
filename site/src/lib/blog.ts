@@ -24,15 +24,41 @@ export async function counterpartOf(post: Post): Promise<Post | undefined> {
 }
 
 /**
- * Topic labels. Posts in both languages carry the same `cluster` key (English), so topics group
- * across languages and each page shows the label in its own language.
+ * Six posts written for corporate readers, not for owners. They keep their addresses until the
+ * search numbers say whether to redirect or remove them, but no page recommends them meanwhile.
+ */
+const NOT_RECOMMENDED = new Set([
+  'agentic-workflow-governance-autonomous-enterprise-execution',
+  'assortment-architecture-pruning-sku-supermarket-margins',
+  'autonomous-agent-governance-verification-gates-b2b',
+  'operational-capacity-architecture-decoupling-headcount-b2b-scale',
+  'own-ai-sales-desk',
+  'quality-architecture-eliminating-cost-poor-quality-b2b',
+]);
+
+/** Up to three posts to read next: the same topic first, then the newest. `posts` comes newest first. */
+export function readNext(posts: Post[], cluster: string, except?: string): Post[] {
+  return posts
+    .filter((p) => p.id !== except && !NOT_RECOMMENDED.has(p.data.translationOf ?? p.id))
+    .sort((a, z) => Number(z.data.cluster === cluster) - Number(a.data.cluster === cluster) || newestFirst(a, z))
+    .slice(0, 3);
+}
+
+/**
+ * Topic labels. Posts in both languages carry the same `cluster` key, so topics group across
+ * languages. The keys are the old service names and stay in the files (both the gate and the
+ * free worksheet at the end of each post read them); visitors only ever see these labels.
  */
 const clusterLabels: Record<Lang, Record<string, string>> = {
-  en: {},
+  en: {
+    'Corporate Strategy': 'Pricing and sales',
+    'Startup Operations': 'Daily work',
+    'AI and Automation': 'AI at work',
+  },
   es: {
-    'Corporate Strategy': 'Estrategia corporativa',
-    'Startup Operations': 'Operaciones de startups',
-    'AI and Automation': 'IA y automatización',
+    'Corporate Strategy': 'Precios y ventas',
+    'Startup Operations': 'Trabajo diario',
+    'AI and Automation': 'IA en el trabajo',
   },
 };
 export const clusterLabel = (lang: Lang, cluster: string) => clusterLabels[lang][cluster] ?? cluster;

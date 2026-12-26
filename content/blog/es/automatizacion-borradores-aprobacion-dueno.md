@@ -1,10 +1,10 @@
 ---
 title: 'La automatización redacta, el dueño firma: una rutina semanal para firmas de impuestos'
 date: '2026-11-15'
-updated: '2026-11-15'
+updated: '2026-12-26'
 slug: automatizacion-borradores-aprobacion-dueno
 seoTitle: 'La automatización redacta, el dueño firma'
-description: 'Rutina semanal de automatización para firmas de 10 a 500 empleados: QX TaxReady a un precio fijo por declaración y un plan Catalyst que el dueño aprueba.'
+description: 'Rutina semanal de automatización para firmas de impuestos: QX TaxReady prepara a un precio fijo por declaración, Catalyst redacta y el dueño aprueba.'
 cluster: 'AI and Automation'
 keyword: 'rutina semanal de automatización'
 author: 'Manuel Diprés'
@@ -14,7 +14,7 @@ translationOf: automation-drafts-owner-signs
 takeaways:
   - 'QX TaxReady, lanzado en Estados Unidos el 3 de noviembre de 2026, es un servicio gestionado de preparación de impuestos a un precio fijo por declaración, con preparación por IA, dos niveles de revisión humana, y la firma conservando la aprobación final.'
   - 'Catalyst, anunciado por Constant Contact el 12 de noviembre de 2026, crea un plan de marketing personalizado cada semana por correo, redes sociales, SMS, anuncios, contenido web y Google Business Profile, y el dueño lo revisa y lo aprueba antes de que salga.'
-  - 'Las dos herramientas comparten un mismo patrón, la automatización redacta y el dueño firma, y Dipriva convierte ese patrón en una rutina semanal para firmas de impuestos, para que las horas ahorradas vayan a asesorar clientes, a las relaciones y a la revisión final en lugar de a nuevas contrataciones.'
+  - 'Las dos herramientas comparten un mismo patrón: la automatización redacta y el dueño firma, para que las horas ahorradas vayan a asesorar clientes, a las relaciones y a la revisión final en lugar de a nuevas contrataciones.'
 faq:
   - q: '¿Qué es QX TaxReady?'
     a: 'QX TaxReady es un servicio gestionado de preparación de impuestos de QX Global Group, lanzado en Estados Unidos el 3 de noviembre de 2026. Los agentes de IA extraen datos de los documentos del cliente y preparan la declaración, un preparador calificado y un revisor senior la revisan cada uno, y la firma recibe una declaración limpia lista para su propia revisión final y firma, a un precio fijo por declaración sin cobro por hora.'
@@ -137,17 +137,13 @@ Cuarto, juzgue las herramientas por los resultados propios de la firma. Para QX 
 
 Quinto, mantenga la rutina funcionando después de la temporada. La preparación de impuestos tiene su pico en la primavera, y el marketing corre todo el año. Una rutina que se detiene en abril no es una rutina. La revisión semanal de marketing sigue corriendo durante el verano, cuando la firma tiene las horas para usarla, y la lista de revisión de impuestos está lista cuando empieza la próxima temporada.
 
-## Dipriva crea la rutina para su firma
+## Arme la rutina en el orden en que la va a usar
 
-Este es el punto de venta, dicho con claridad: Dipriva puede ayudar a una firma de impuestos a crear esta rutina semanal y a usar la automatización dentro de ella. QX TaxReady entrega el servicio de preparación. Catalyst entrega el plan de marketing. Dipriva entrega la auditoría, la rutina, y la entrega, para empresas de 10 a 500 empleados, incluidas prácticas de impuestos que se preparan para la temporada de presentación de 2027.
+Empiece por lo que la firma ya usa: los canales de recepción, los tipos de documentos que llegan, el sistema de impuestos en uso, los pasos de revisión que ocurren hoy y el marketing que ocurre hoy, si lo hay. Esa lista evita el error más común de configuración: conectar una herramienta nueva a un proceso que ya pierde documentos y luego mantener una versión más rápida de la misma pérdida.
 
-El trabajo empieza con una auditoría de lo que la firma ya usa. Dipriva enumera los canales de recepción, los tipos de documentos que llegan, el sistema de impuestos en uso, los pasos de revisión que ocurren hoy, y el marketing que ocurre hoy, si lo hay. Esa auditoría evita el error más común de configuración: conectar una herramienta nueva a un proceso que ya pierde documentos, o a un hábito de marketing que ya no tiene aprobador, y luego mantener una versión más rápida de la misma pérdida.
+Después, arme la rutina en orden. Primero, la recepción de impuestos y la lista de revisión, porque las declaraciones limpias deciden todo lo que sigue. Segundo, la revisión semanal de marketing, con una hora fija y un aprobador con nombre, porque un plan sin revisión no sale. Tercero, los pasos de aprobación, registrados con fechas, porque la firma es el control. Cuarto, las medidas, porque usted necesita sus propios números para juzgar ambas herramientas. Quinto, el plan de capacidad, porque necesita saber cuántas declaraciones pueden firmar sus revisores por semana, y a qué precio fijo por declaración, antes de prometer un objetivo de temporada.
 
-Luego, Dipriva configura la rutina en el orden en que la firma la va a usar. Primero, la recepción de impuestos y la lista de revisión, porque las declaraciones limpias deciden todo lo que sigue. Segundo, la revisión semanal de marketing, con una hora fija y un aprobador con nombre, porque un plan sin revisión no sale. Tercero, los pasos de aprobación, registrados con fechas, porque la firma es el control. Cuarto, las medidas, porque la firma necesita sus propios números para juzgar ambas herramientas. Quinto, el plan de capacidad, porque la firma necesita saber cuántas declaraciones pueden firmar sus revisores por semana, y a qué precio fijo por declaración, antes de prometer un objetivo de temporada.
-
-El trabajo de Dipriva en esta área forma parte de sus [proyectos de IA y automatización](/es/servicios/ia-y-automatizacion/). El proyecto no es una venta de herramientas. Es una construcción de configuración y automatización, medida por si las declaraciones llegan completas, si las revisiones ocurren a tiempo, si el plan de marketing sale cada semana, si las aprobaciones se registran, y si la rutina sigue en marcha después de que Dipriva se retire. Esas son medidas operativas, y son las medidas que el documento de entrega registra.
-
-La hoja de ruta de ejecución de 90 días que usa Dipriva empieza con diagnóstico, luego priorización, luego construcción y luego entrega. El diagnóstico encuentra dónde se pierde tiempo: revisión de recepción, seguimiento de documentos, escritura repetida de cifras, trabajo repetido de revisión, y el marketing que nunca se escribe. La priorización elige los flujos que eliminan la mayor pérdida primero, no los flujos que se ven más impresionantes en una demostración. La construcción crea la rutina, las plantillas, y la revisión. La entrega asigna un responsable con nombre y una fecha, para que la firma conserve la rutina después de que Dipriva se retire. Una herramienta sin esa secuencia es una prueba. Una herramienta con esa secuencia es un sistema.
+Dé a la rutina un responsable con nombre y una fecha. Una herramienta sin eso es una prueba.
 
 ## Empiece la rutina antes de que empiece la temporada
 
@@ -161,6 +157,4 @@ La hoja de ruta de ejecución de 90 días que usa Dipriva empieza con diagnósti
 
 Esa lista es toda la rutina en miniatura. No requiere un departamento nuevo, una contratación nueva, ni un conjunto nuevo de herramientas. Requiere entradas limpias, una revisión fija, una aprobación registrada, y una hora semanal. Las firmas que completan esos siete pasos tienen una rutina que pueden ejecutar. Las firmas que los omiten tienen dos herramientas que solo pueden demostrar.
 
-Si usted quiere esa rutina creada para su firma, empiece con [Dónde automatizar primero](/es/ia-automatizacion/). Esa página es el paso inicial para el trabajo de IA y automatización en Dipriva. Desde allí, usted puede [agendar una sesión de estrategia de 30 minutos](/es/agendar/) y traer la lista de tipos de documentos, el sistema de impuestos que usa, y el punto donde las declaraciones se detienen hoy. Dipriva auditará ese flujo, creará la rutina y su automatización en el orden anterior, y le entregará un flujo con responsables y fechas. QX TaxReady prepara las declaraciones. Catalyst redacta el marketing. Dipriva crea la rutina que hace que ambas funcionen cada semana.
-
-Dipriva Consulting Group, 2435 Eastern Ave SE Suite 202, Grand Rapids, MI 49507
+Antes de agregar una herramienta, revise las que ya paga. En una [Revisión de Herramientas Digitales](/es/revision-de-herramientas/) gratuita, usted comparte su pantalla durante 30 minutos y sabe por escrito si su herramienta de recepción o de citas está bien configurada. Para elegir la primera tarea por su cuenta, califique las de su equipo con la hoja gratuita [Por dónde automatizar primero](/es/ia-automatizacion/).

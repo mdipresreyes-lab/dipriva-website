@@ -3,6 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { MOVED } from '../src/lib/internalLinks.mjs';
 
 const dist = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'dist');
 const production = process.env.PUBLIC_DEPLOY_ENV === 'production';
@@ -70,6 +71,9 @@ const headers = [
   '',
 ];
 
+// Pages that moved when the new site opened, with and without the slash.
+const movedRedirects = Object.entries(MOVED).flatMap(([from, to]) => [`${from} ${to} 301`, `${from.slice(0, -1)} ${to} 301`]);
+
 // Legacy URLs. Today these live as Cloudflare redirect rules; keeping them here
 // lets the rules be deleted at cutover without losing any old link.
 const redirects = [
@@ -78,8 +82,9 @@ const redirects = [
   '/approach-318656 / 301',
   '/impact / 301',
   '/industries / 301',
-  // /about and /about/ serve the company page (2026-10-13). They used to redirect to the founder page.
-  // Retired posts (2026-10-13: written for solo founders, outside the 10 to 500 employee audience).
+  // The founder page is now the "Manuel" section of /about/, and the three service pages are one.
+  ...movedRedirects,
+  // Retired post (2026-10-13).
   '/blog/architect-the-micro-multinational-scaling-global-enterprise-without-headcount-drag/ /blog/operational-capacity-architecture-decoupling-headcount-b2b-scale/ 301',
   '/blog/architect-the-micro-multinational-scaling-global-enterprise-without-headcount-drag /blog/operational-capacity-architecture-decoupling-headcount-b2b-scale/ 301',
   // A common misspelling of agents.txt.
@@ -88,6 +93,9 @@ const redirects = [
   ...slashRedirects,
   // The old hand-written sitemap address. Search engines may still have it on file.
   '/sitemap.xml /sitemap-index.xml 301',
+  // Crawlers and feed readers still ask for /favicon.ico by name. The site
+  // ships favicon.png, so send the old address to the real file.
+  '/favicon.ico /favicon.png 301',
   // The old AI-crawler mirror. Remove the Cloudflare Transform Rule at cutover.
   '/bot/* /:splat 301',
   '',

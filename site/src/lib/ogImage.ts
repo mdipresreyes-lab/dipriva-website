@@ -39,7 +39,7 @@ export interface OgInput {
   title: string;
   /** Topic label, already in the post's language. */
   label: string;
-  /** Right-hand byline, for example "Insights" or "Análisis". */
+  /** Byline after the firm's name, for example "Blog". */
   section: string;
 }
 
@@ -51,7 +51,7 @@ export async function renderOgImage({ title, label, section }: OgInput): Promise
         el('div', { display: 'flex', alignItems: 'center', justifyContent: 'center', width: 52, height: 52, borderRadius: 13, background: CREAM, color: NAVY, fontFamily: 'Playfair Display', fontWeight: 700, fontSize: 34 }, 'D'),
         el('div', { display: 'flex', marginLeft: 16, color: CREAM, fontFamily: 'Playfair Display', fontWeight: 700, fontSize: 34 }, 'Dipriva'),
       ]),
-      el('div', { display: 'flex', color: SAND, fontWeight: 600, fontSize: 22, letterSpacing: 3, textTransform: 'uppercase' }, label),
+      el('div', { display: 'flex', color: SAND, fontWeight: 600, fontSize: 26 }, label),
     ]),
     el('div', { display: 'flex', color: CREAM, fontFamily: 'Playfair Display', fontWeight: 700, fontSize: titleSize(title), lineHeight: 1.14, letterSpacing: -0.5 }, title),
     el('div', { display: 'flex', flexDirection: 'column' }, [

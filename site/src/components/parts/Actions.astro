@@ -1,0 +1,31 @@
+---
+/** The main button, and next to it the same offer in the other language. */
+import Icon from '../Icon.astro';
+import { CTA, OTHER_LANGUAGE_CTA } from '../../lib/offer';
+import type { Lang } from '../../lib/copy';
+import { schedulePath } from '../../lib/site';
+
+interface Props {
+  lang: Lang;
+  /** Show the second button that books in the other language. */
+  other?: boolean;
+  class?: string;
+}
+
+const { lang, other = false, class: className = '' } = Astro.props;
+const otherLang: Lang = lang === 'en' ? 'es' : 'en';
+---
+
+<div class:list={['flex flex-wrap gap-3', className]}>
+  <a href={schedulePath(lang)} class="btn btn-primary">
+    {CTA[lang]}
+    <Icon name="arrow" size={18} class="arrow" />
+  </a>
+  {
+    other && (
+      <a href={schedulePath(otherLang)} hreflang={otherLang} lang={otherLang} class="btn btn-ghost">
+        {OTHER_LANGUAGE_CTA[lang]}
+      </a>
+    )
+  }
+</div>

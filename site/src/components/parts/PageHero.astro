@@ -1,0 +1,57 @@
+---
+/**
+ * The top of every inside page: breadcrumb, one headline with the highlighter swipe on its
+ * second half, one paragraph and the buttons. The "aside" slot holds a card on wide screens.
+ */
+import type { Lang } from '../../lib/copy';
+import { homePath } from '../../lib/site';
+
+interface Props {
+  lang: Lang;
+  /** Breadcrumb after Home. The last one is the current page. */
+  crumbs: { label: string; href?: string }[];
+  /** Short line above the headline, in sentence case. */
+  line?: string;
+  /** Headline: plain start, highlighted end. */
+  h1: readonly [string, string];
+  sub: string;
+  id: string;
+}
+
+const { lang, crumbs, line, h1, sub, id } = Astro.props;
+const home = lang === 'es' ? 'Inicio' : 'Home';
+const crumbLabel = lang === 'es' ? 'Ruta de navegación' : 'Breadcrumb';
+const hasAside = Astro.slots.has('aside');
+---
+
+<section class="relative overflow-hidden border-b border-line" aria-labelledby={id}>
+  <div class="grid-paper grid-fade pointer-events-none absolute inset-0" aria-hidden="true"></div>
+  <div class="container-x relative pt-8 pb-14 lg:pt-10 lg:pb-20">
+    <nav aria-label={crumbLabel} class="text-sm text-muted">
+      <ol class="flex flex-wrap items-center gap-2">
+        <li><a href={homePath(lang)} class="hover:text-ink">{home}</a></li>
+        {
+          crumbs.map((c) => (
+            <>
+              <li aria-hidden="true">/</li>
+              <li aria-current={c.href ? undefined : 'page'} class={c.href ? undefined : 'text-ink'}>
+                {c.href ? <a href={c.href} class="hover:text-ink">{c.label}</a> : c.label}
+              </li>
+            </>
+          ))
+        }
+      </ol>
+    </nav>
+    <div class:list={['mt-8 lg:mt-10', hasAside && 'grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)] lg:gap-16']}>
+      <div>
+        {line && <p class="text-[1.06rem] font-medium leading-normal text-muted">{line}</p>}
+        <h1 id={id} class:list={['display text-[clamp(2.4rem,5vw,4.3rem)]', line && 'mt-4', !hasAside && 'max-w-[20ch]']}>
+          {h1[0]}<span class="swipe">{h1[1]}</span>
+        </h1>
+        <p class="lede mt-6 max-w-[58ch]">{sub}</p>
+        <slot />
+      </div>
+      {hasAside && <slot name="aside" />}
+    </div>
+  </div>
+</section>

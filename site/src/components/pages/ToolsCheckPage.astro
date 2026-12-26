@@ -1,0 +1,171 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../Icon.astro';
+import Actions from '../parts/Actions.astro';
+import Closing from '../parts/Closing.astro';
+import Examples from '../parts/Examples.astro';
+import PageHero from '../parts/PageHero.astro';
+import Questions from '../parts/Questions.astro';
+import Waves from '../parts/Waves.astro';
+import type { Lang } from '../../lib/copy';
+import { SBDC_FINDER, answers } from '../../lib/offer';
+import { toolsCheck } from '../../lib/toolsCheck';
+import { breadcrumbs, faqPage, paths, serviceNode, webPage } from '../../lib/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const c = toolsCheck[lang];
+const path = paths.toolsCheck[lang];
+const name = lang === 'es' ? 'Revisión de Herramientas Digitales' : 'Tools Check';
+
+const schema = [
+  webPage(path, c.meta, lang),
+  serviceNode('tools-check', name, c.meta.description, lang, path),
+  faqPage(path, c.faq.items, lang),
+  breadcrumbs(lang, [{ label: c.crumb, path }]),
+];
+---
+
+<Base lang={lang} title={c.meta.title} description={c.meta.description} alternate={paths.toolsCheck} schema={schema}>
+  <PageHero lang={lang} id="check-title" crumbs={[{ label: c.crumb }]} line={c.line} h1={c.h1} sub={c.sub}>
+    <Actions lang={lang} other class="mt-8" />
+  </PageHero>
+
+  <section class="py-16 lg:py-24" aria-labelledby="how-title">
+    <div class="container-x">
+      <h2 id="how-title" class="h2 reveal">{c.how.h2}</h2>
+      <ol class="mt-9 grid gap-px overflow-hidden rounded-[20px] border border-line bg-line md:grid-cols-3">
+        {
+          c.how.steps.map((step, i) => (
+            <li class="bg-paper-raised p-6 sm:p-7">
+              <span class="grid size-8 place-content-center rounded-full bg-brand text-sm font-semibold text-on-brand" aria-hidden="true">{i + 1}</span>
+              <h3 class="mt-4 font-display text-[1.45rem] leading-tight font-semibold">{step.title}</h3>
+              <p class="mt-3 leading-relaxed text-muted">{step.body}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section id="answers" class="pb-16 lg:pb-24" aria-labelledby="answers-title">
+    <div class="container-x">
+      <div class="band relative overflow-hidden rounded-[32px] px-6 pt-10 pb-20 sm:px-10 lg:px-16 lg:pt-16 lg:pb-24">
+        <Waves />
+        <div class="relative">
+          <h2 id="answers-title" class="h2 reveal max-w-[20ch]">{c.answers.h2}</h2>
+          <ol class="mt-9 border-b border-line">
+            {
+              answers[lang].map((a, i) => (
+                <li class="reveal grid gap-x-8 gap-y-2 border-t border-line py-5 lg:grid-cols-[240px_1fr_1.15fr] lg:items-baseline" style={`--d: ${i * 50}ms`}>
+                  <h3 class="font-display text-[1.35rem] leading-snug font-semibold">
+                    {i + 1}. {a.title}
+                  </h3>
+                  <p class="leading-relaxed">{a.body}</p>
+                  <p class="leading-relaxed text-muted">
+                    <span class="font-semibold text-on-band">{c.answers.next}: </span>
+                    {a.next}
+                  </p>
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-surface py-20 lg:py-28" aria-labelledby="sample-title">
+    <div class="container-x grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
+      <div>
+        <h2 id="sample-title" class="h2 reveal">{c.sample.h2}</h2>
+        <p class="lede reveal mt-5 max-w-[50ch]" style="--d: 60ms">{c.sample.body}</p>
+      </div>
+      <figure class="sample reveal" style="--d: 80ms">
+        <figcaption class="flex items-center justify-between gap-4">
+          <span class="flex items-center gap-3">
+            <span class="grid size-8 place-content-center rounded-[9px] bg-brand font-display text-base font-semibold text-on-brand" aria-hidden="true">D</span>
+            <span class="font-display text-[1.35rem] leading-tight font-semibold">{c.sample.title}</span>
+          </span>
+          <span class="text-right text-[0.85rem] text-muted">{c.sample.label}</span>
+        </figcaption>
+        <ol class="mt-5">
+          {c.sample.rows.map((row) => <li class="sample-row">{row}</li>)}
+        </ol>
+        <p class="mt-6 font-display text-lg italic">{c.sample.signed}</p>
+        <p class="mt-4 border-t border-line pt-4 text-[0.85rem] leading-relaxed text-muted">{c.sample.foot}</p>
+      </figure>
+    </div>
+  </section>
+
+  <section class="py-20 lg:py-28" aria-labelledby="try-title">
+    <div class="container-x">
+      <h2 id="try-title" class="h2 reveal max-w-[24ch]">{c.tryIt.h2}</h2>
+      <p class="lede reveal mt-5 max-w-[56ch]" style="--d: 60ms">{c.tryIt.body}</p>
+      <ol class="mt-10 grid gap-4 lg:grid-cols-3">
+        {
+          c.tryIt.items.map((item, i) => (
+            <li class="card reveal flex flex-col p-6 sm:p-7" style={`--d: ${i * 70}ms`}>
+              <h3 class="font-display text-[1.35rem] leading-snug font-semibold">
+                {i + 1}. {item.ask}
+              </h3>
+              <p class="mt-5 flex gap-3 leading-relaxed">
+                <Icon name="check" size={18} class="mt-1 shrink-0" />
+                {item.good}
+              </p>
+              <p class="mt-4 flex gap-3 border-t border-line pt-4 leading-relaxed text-muted">
+                <Icon name="close" size={18} class="mt-1 shrink-0" />
+                {item.bad}
+              </p>
+            </li>
+          ))
+        }
+      </ol>
+      <p class="mt-5 text-[0.95rem] text-muted">{c.tryIt.note}</p>
+    </div>
+  </section>
+
+  <Examples lang={lang} />
+
+  <section class="pt-20 lg:pt-28" aria-labelledby="not-title">
+    <div class="container-x grid gap-10 lg:grid-cols-12 lg:gap-16">
+      <h2 id="not-title" class="h2 reveal lg:col-span-4">{c.notNeeded.h2}</h2>
+      <div class="lg:col-span-8">
+        <ul>
+          {
+            c.notNeeded.items.map((item) => (
+              <li class="reveal border-t border-line py-5 text-[1.06rem] leading-relaxed first:border-t-0 first:pt-0 lg:first:pt-2">{item}</li>
+            ))
+          }
+        </ul>
+        <a href={SBDC_FINDER} target="_blank" rel="noopener" class="link-arrow mt-2">
+          {c.notNeeded.link}
+          <Icon name="arrowUpRight" size={16} />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <Questions lang={lang} id="questions" h2={c.faq.h2} items={c.faq.items} />
+  <Closing lang={lang} id="closing-title" h2={c.closing.h2} body={c.closing.body} />
+</Base>
+
+<style>
+  .sample {
+    background: var(--paper-raised);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: clamp(22px, 3vw, 36px);
+    box-shadow: var(--shadow);
+  }
+  .sample-row {
+    padding: 12px 0 22px;
+    border-bottom: 1px solid var(--line-strong);
+    font-size: 0.95rem;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+</style>

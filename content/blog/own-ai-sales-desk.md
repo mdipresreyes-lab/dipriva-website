@@ -1,7 +1,7 @@
 ---
 title: 'Own the sales desk: WhatsApp answers, outbound books'
 date: '2026-11-22'
-updated: '2026-11-22'
+updated: '2026-12-26'
 slug: own-ai-sales-desk
 seoTitle: 'Own the Sales Desk'
 description: 'Self-hosted AI sales desk for roofing and service firms: DeskcommCRM answers WhatsApp first, AgentSDR runs outbound, and a person approves every reply.'
@@ -12,7 +12,7 @@ published: true
 takeaways:
   - 'DeskcommCRM is an open-source MIT CRM that runs on the firm own VPS, where AI agents answer, qualify, and sell on WhatsApp, with no subscription and no per-seat fee.'
   - 'AgentSDR is a free, MIT-licensed AI SDR you host yourself, running email, LinkedIn, and WhatsApp outreach from one workspace, where every reply lands in one Action required queue and nothing is sent until a person approves it.'
-  - 'The software costs nothing, but the cost moves to the services you connect, your server, your mailboxes, Unipile, your OpenRouter AI usage, and Resend, so Dipriva builds the desk with the approval queue and the backups included.'
+  - 'The software costs nothing, but the cost moves to the services you connect, your server, your mailboxes, Unipile, your OpenRouter AI usage, and Resend.'
 faq:
   - q: 'What is DeskcommCRM?'
     a: 'DeskcommCRM is an open-source MIT CRM that runs on the firm own server, where AI agents answer, qualify, and sell on WhatsApp. It installs on a Docker VPS, needs a domain, a free Supabase account, and an AI key from OpenRouter, Anthropic, or OpenAI, and connects the firm WhatsApp number by QR code during onboarding or through Meta official channel.'
@@ -140,17 +140,11 @@ The second risk is the age of the tools. DeskcommCRM is the older of the two, wi
 
 The third risk is the backup, and it belongs to the firm. Supabase free tier takes no backups, so the firm must schedule its own daily backup of the DeskcommCRM database and WhatsApp sessions. AgentSDR keeps its leads and conversations in its own PostgreSQL database, and the firm must back that up too. A desk with no backup is a desk that can lose every conversation in one bad update. The update path takes a backup before every update, and that is not a substitute for a daily backup.
 
-## Dipriva builds the desk for your firm
+## Before you run your own desk
 
-This is the selling point, stated plainly: Dipriva can help a roofing or service firm build this desk and use automation inside it. DeskcommCRM supplies the WhatsApp desk. AgentSDR supplies the outbound. Dipriva supplies the install, the training, the approval queue, and the handoff, for firms with 10 to 500 employees, including roofing and service firms whose customers message on WhatsApp first.
+Running this desk means looking after a server, two databases, daily backups, two connected channels and an approval queue that someone works every day. Set it up in that order: the server and the install, the WhatsApp connection, the agent's training on your services and booking rules, the outbound tool with its conservative sending rules, the approval queue with one named approver and a daily time, and the backups.
 
-The work starts with an audit of what the firm already runs. Dipriva lists the channels customers use, the WhatsApp number and who answers it today, the services and prices the agent must know, the booking rules, and the outbound lists the firm already owns. That audit prevents the most common setup error: training an agent on prices the firm has not written down, or connecting an outbound tool to a list the firm has not cleaned, and then maintaining a faster version of the same mess.
-
-Then, Dipriva sets up the desk in the order the firm will use it. First, the VPS and the DeskcommCRM install, with the domain, the database, and the HTTPS in place. Second, the WhatsApp connection, on the official channel for the main number, with the QR route kept for a pilot or a second number. Third, the agent training, on the firm services, prices, booking rules, and handoff cases, with the knowledge base versioned so a bad answer can be traced to the note it came from. Fourth, the AgentSDR setup, with the mailboxes, the Unipile accounts, the OpenRouter key, and the sending rules set to the conservative defaults. Fifth, the approval queue, with one named approver and a daily time, because a queue with no fixed time does not get worked. Sixth, the backups, scheduled daily for both databases, because the desk is only as safe as its last backup. Seventh, the measures, because the firm needs its own numbers to judge both tools: replies answered, leads qualified, meetings booked, and drafts approved without rewrites.
-
-The work of Dipriva in this area forms part of its [AI and automation engagements](/services/ai-automation/). The engagement is not a tool sale. It is a setup and automation build, measured by whether WhatsApp replies go out on time, whether leads get qualified, whether meetings get booked, whether approvals happen every day, and whether the desk keeps running after Dipriva leaves. Those are operational measures, and they are the measures the handoff document tracks.
-
-The 90-day execution roadmap Dipriva uses starts with diagnosis, then prioritization, then building, then handoff. Diagnosis finds where sales leak: messages answered late, leads never qualified, follow-ups never sent, and outbound that never starts. Prioritization picks the workflows that remove the largest leak first, not the workflows that look most impressive in a demo. Building creates the desk, the agent training, and the queue. Handoff gives the desk a named owner and a date, so the firm keeps it after Dipriva leaves. A tool without that sequence is a trial. A tool with that sequence is a system.
+If nobody on your team wants that job, look at what you already pay for first. Your booking page, your phone system or your customer list may have the same feature, switched off.
 
 ## Seven steps that put the desk to work
 
@@ -164,6 +158,4 @@ The 90-day execution roadmap Dipriva uses starts with diagnosis, then prioritiza
 
 That list is the whole desk in miniature. It does not require a new department, a new hire, or a per-seat SaaS bill. It requires a server, a WhatsApp number, an agent trained on real prices, a queue with a named approver, and a daily backup. Firms that complete those seven steps have a desk they own. Firms that skip them have two tools they can demo.
 
-If you want that desk built for your firm, start with [Where to Automate First](/ai-automation/). That page is the lead step for AI and automation work at Dipriva. From there, you can [book a 30-minute strategy session](/schedule/) and bring the WhatsApp number, the services and prices, and the point where replies stall today. Dipriva will audit that workflow, build the desk and its automation in the order above, and hand you a workflow with owners and dates. DeskcommCRM answers WhatsApp. AgentSDR runs outbound. Dipriva builds the desk that makes both work every day.
-
-Dipriva Consulting Group, 2435 Eastern Ave SE Suite 202, Grand Rapids, MI 49507
+To find out, bring one of those tools to a free [Tools Check](/tools-check/). You share your screen for 30 minutes and get the answer in writing: it works, it's switched off, it's set up wrong, it costs extra, or it can't do this. To pick the first job on your own, score your team's tasks with the free [Where to Automate First](/ai-automation/) worksheet.

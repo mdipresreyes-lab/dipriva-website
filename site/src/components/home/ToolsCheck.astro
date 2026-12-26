@@ -1,0 +1,58 @@
+---
+/** The navy Tools Check card with the five answers, then the three ways to get help. */
+import Icon from '../Icon.astro';
+import Actions from '../parts/Actions.astro';
+import Waves from '../parts/Waves.astro';
+import Ways from '../parts/Ways.astro';
+import { copy, type Lang } from '../../lib/copy';
+import { answers } from '../../lib/offer';
+import { paths } from '../../lib/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = copy[lang];
+---
+
+<section id="tools-check" class="pb-16 lg:pb-20" aria-labelledby="tools-check-title">
+  <div class="container-x">
+    <div class="band relative overflow-hidden rounded-[32px] px-6 pt-10 pb-20 sm:px-10 sm:pt-12 lg:px-16 lg:pt-16 lg:pb-24">
+      <Waves />
+      <div class="relative grid gap-10 lg:grid-cols-2 lg:gap-16">
+        <div>
+          <h2 id="tools-check-title" class="h2 reveal">{t.check.h2}</h2>
+          <p class="lede reveal mt-5 max-w-[48ch]" style="--d: 60ms">{t.check.body}</p>
+          <Actions lang={lang} other class="reveal mt-8" />
+        </div>
+        <div id="answers" class="scroll-mt-28">
+          <h3 class="reveal text-[1.1rem] leading-snug font-semibold">{t.check.list}</h3>
+          <ul class="mt-4 border-b border-line">
+            {
+              answers[lang].map((a, i) => (
+                <li class="reveal grid gap-x-5 gap-y-0.5 border-t border-line py-3.5 sm:grid-cols-[176px_1fr] sm:items-baseline sm:py-4" style={`--d: ${i * 50}ms`}>
+                  <strong class="font-display text-[1.2rem] leading-snug font-semibold">{a.title}</strong>{' '}
+                  <span class="leading-normal text-muted">{a.body}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="solutions" class="pb-20 lg:pb-28" aria-labelledby="solutions-title">
+  <div class="container-x">
+    <div class="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
+      <h2 id="solutions-title" class="reveal font-display text-[clamp(1.6rem,2.4vw,2.05rem)] leading-tight font-semibold">{t.solutions.h2}</h2>
+      <a href={paths.solutions[lang]} class="link-arrow reveal">
+        {t.solutions.link}
+        <Icon name="arrow" size={16} class="arrow" />
+      </a>
+    </div>
+    <div class="reveal mt-6"><Ways lang={lang} /></div>
+  </div>
+</section>

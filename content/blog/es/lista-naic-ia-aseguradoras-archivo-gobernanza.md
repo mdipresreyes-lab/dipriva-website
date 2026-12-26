@@ -1,10 +1,10 @@
 ---
 title: 'Los reguladores tienen una lista de IA para aseguradoras. Las agencias deben leerla primero.'
 date: '2026-12-20'
-updated: '2026-12-20'
+updated: '2026-12-26'
 slug: lista-naic-ia-aseguradoras-archivo-gobernanza
 seoTitle: 'Lista NAIC de IA: el archivo de gobernanza'
-description: 'Los reguladores adoptaron una lista de IA para aseguradoras. El archivo de gobernanza de IA que su agencia de 10 a 500 empleados construye ahora.'
+description: 'Los reguladores adoptaron una lista de IA para aseguradoras. Así puede su agencia de seguros construir ahora su archivo de gobernanza de IA, paso a paso.'
 cluster: 'AI and Automation'
 keyword: 'archivo de gobernanza de IA'
 author: 'Manuel Diprés'
@@ -14,7 +14,7 @@ translationOf: naic-ai-checklist-insurers-agency-governance-file
 takeaways:
   - 'El 14 de diciembre de 2026, los reguladores estatales de seguros adoptaron el Suplemento de Evaluación de Riesgos de IA v7.0 de la NAIC, una lista para la revisión basada en riesgos del uso de IA por las aseguradoras, tras un piloto multiestatal y comentarios públicos.'
   - 'El suplemento está dirigido a las aseguradoras, no a las agencias, y no crea nuevas obligaciones legales. Las preguntas que las aseguradoras deben responder llegarán de todos modos a las agencias que venden y dan servicio a sus pólizas.'
-  - 'Un archivo de gobernanza de IA es la respuesta de la agencia: cada herramienta de IA en una lista, los datos que toca, quién aprueba su resultado y las preguntas de la aseguradora que debe responder, construido dentro de una hoja de ruta de ejecución de 90 días.'
+  - 'Un archivo de gobernanza de IA es la respuesta de la agencia: cada herramienta de IA en una lista, los datos que toca, quién aprueba su resultado y las preguntas de la aseguradora que debe responder.'
 faq:
   - q: '¿Qué adoptaron los reguladores estatales de seguros el 14 de diciembre?'
     a: 'El Suplemento de Evaluación de Riesgos de Inteligencia Artificial (IA) v7.0, adoptado en una sesión pública del Comité Ejecutivo y el Pleno tras un piloto multiestatal y comentarios públicos. Apoya la revisión regulatoria basada en riesgos del uso de IA por las aseguradoras mediante cuatro anexos opcionales.'
@@ -149,15 +149,13 @@ Una acción, hecha este mes: liste cada herramienta de IA que usa la agencia, qu
 
 Después fije las tres reglas que el archivo apoya. Solo herramientas aprobadas para datos de clientes, con la lista publicada donde trabaja el personal. Un aprobador nombrado para todo lo que sale del edificio: cotizaciones, respuestas de cobertura, cartas de reclamos, mercadeo que nombra a una aseguradora. Una nota de anulación en el expediente del cliente cada vez que una persona revierte el resultado de una herramienta, con la razón en una línea.
 
-Si la agencia está decidiendo dónde empieza el trabajo de IA en general, la guía [Dónde automatizar primero](/es/ia-automatizacion/) de Dipriva ordena los primeros pasos. Para el archivo de gobernanza, la secuencia de este artículo basta: inventario, reglas, responsable, fecha de revisión.
+Si la agencia está decidiendo dónde empieza el trabajo de IA en general, la hoja gratuita [Por dónde automatizar primero](/es/ia-automatizacion/) ordena las primeras tareas. Para el archivo de gobernanza, la secuencia de este artículo basta: inventario, reglas, responsable, fecha de revisión.
 
-## Dipriva construye el archivo de gobernanza con usted
+## Cuatro partes y un responsable
 
-Este es el punto de venta, dicho con claridad: Dipriva construye el archivo de gobernanza de IA con la agencia, dentro de la hoja de ruta de ejecución de 90 días que Dipriva usa para firmas de 10 a 500 empleados.
+El archivo tiene cuatro partes. Primero, el inventario: cada herramienta de IA nombrada, ordenada por área de operación, con los datos que toca y un nivel de riesgo inherente por línea. Segundo, las reglas de aprobación por escrito: herramientas aprobadas para datos de clientes, un aprobador nombrado para el resultado que sale del edificio y la nota de anulación como práctica estándar. Tercero, las preguntas al proveedor: qué hace cada herramienta de cotización, servicio y reclamos con los datos del asegurado, preguntado al proveedor por escrito y archivado con la respuesta. Cuarto, un responsable nombrado y una fecha de revisión, para que el archivo se relea en un calendario en vez de después de que una aseguradora pregunte.
 
-El trabajo tiene cuatro partes. Primero, el inventario: cada herramienta de IA nombrada, ordenada por área de operación, con los datos que toca y un nivel de riesgo inherente por línea. Segundo, las reglas de aprobación por escrito: herramientas aprobadas para datos de clientes, un aprobador nombrado para el resultado que sale del edificio y la nota de anulación como práctica estándar. Tercero, las preguntas al proveedor: qué hace cada herramienta de cotización, servicio y reclamos con los datos del asegurado, preguntado al proveedor por escrito y archivado con la respuesta. Cuarto, un responsable nombrado y una fecha de revisión, para que el archivo se relea en un calendario en vez de después de que una aseguradora pregunte.
-
-La hoja de ruta termina como siempre: el archivo tiene un responsable, las reglas están por escrito donde el personal puede seguirlas y la agencia se queda con ambas después de que Dipriva se va. Una [sesión de estrategia de 30 minutos](/es/agendar/) es el primer paso, y la sesión nombra la primera herramienta a inventariar y la primera regla a escribir. El trabajo mismo forma parte del [servicio de IA y automatización](/es/servicios/ia-y-automatizacion/) de Dipriva, con más de 20 años de experiencia detrás del método.
+Constrúyalo con su propio personal y lleve las preguntas legales a su abogado. Si no está seguro de qué hace una función de IA dentro de una de sus herramientas, o si está activada, una [Revisión de Herramientas Digitales](/es/revision-de-herramientas/) gratuita lo contesta para una herramienta: usted comparte su pantalla durante 30 minutos y recibe la respuesta por escrito. No es una revisión de seguridad, legal ni de cumplimiento normativo.
 
 ## Siete pasos para el archivo de gobernanza
 

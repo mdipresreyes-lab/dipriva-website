@@ -1,10 +1,10 @@
 ---
 title: 'Get cited in AI Overviews: Google''s four steps for local firms'
 date: '2026-11-29'
-updated: '2026-11-29'
+updated: '2026-12-26'
 slug: get-cited-in-ai-overviews-google-four-steps
 seoTitle: 'Get Cited in AI Overviews'
-description: 'Google published how a page gets cited in AI Overviews. For owners of firms with 10 to 500 employees, the four steps and the check to run this week.'
+description: 'Google published how a page gets cited in AI Overviews. Here are the four steps in plain words, and one check an owner can run on a page this week.'
 cluster: 'AI and Automation'
 keyword: 'cited in AI Overviews'
 author: 'Manuel Diprés'
@@ -12,7 +12,7 @@ published: true
 takeaways:
   - 'Google published the rules: a page must be indexed and eligible to show a snippet in Google Search, with no additional technical requirements, and the October update puts inline links higher in AI answers.'
   - 'The four steps are valuable non-commodity content, a clear technical structure, current local and ecommerce details, and measurement in Search Console''s Generative AI performance report.'
-  - 'SEO and GEO are the same job, and Dipriva does the work inside a 90-day execution roadmap: rewrite the service pages, fix eligibility, keep the Business Profile current, and read the report monthly.'
+  - 'SEO and GEO are the same job: rewrite the service pages so each one answers one question, fix eligibility, keep the Business Profile current, and read the report monthly.'
 faq:
   - q: 'What does a page need to be cited in AI Overviews?'
     a: 'The page must be indexed and eligible to be shown in Google Search with a snippet. Google states there are no additional technical requirements beyond that.'
@@ -125,23 +125,17 @@ Second, open the Generative AI performance report and look at how the firm's pag
 
 If the most important service page fails the check, fix that before anything else. No amount of new content helps a page Google cannot show, and no llms.txt file substitutes for an indexed page with a snippet. The check is small, the fix is usually small, and the page stays fixed until someone changes it again.
 
-## Dipriva makes your firm the cited source
+## Do the work in this order
 
-This is the selling point, stated plainly: Dipriva can help a firm become the cited source, and the work fits inside the 90-day execution roadmap Dipriva uses for firms with 10 to 500 employees.
+First, rewrite each service page so it answers one buyer question, in the firm's own words, with the firm's own process and specifics. A page that lists services with no answers is a page the model passes over.
 
-The work has four parts, and they follow Google's four steps. First, Dipriva rewrites the service pages so each one answers one buyer question first, in the firm's own words, with the firm's own process and specifics. A page that answers the buyer's first question, and says what the firm does differently, is a page the model can cite. A page that lists services with no answers is a page the model passes over.
+Second, fix eligibility on the service pages that matter: indexing, snippets, crawlability, and content in text, with structured data that matches the visible text.
 
-Second, Dipriva fixes the technical eligibility. The pages get checked for indexing, snippet eligibility, crawlability, and content in text. Structured data gets matched to the visible text. The one-page check in the previous section becomes a check across the service pages that matter, and the fixes land with owners and dates.
+Third, keep the Business Profile current: hours, services, address, and phone number. A profile that drifts out of date costs citations quietly, one answer at a time.
 
-Third, Dipriva keeps the Business Profile current, with the hours, services, address, and phone number checked on a schedule, so the local details the model reads match the firm as it operates today. A profile that drifts out of date costs citations quietly, one answer at a time.
-
-Fourth, Dipriva reads the Search Console report monthly. The Generative AI performance report shows which pages get cited and which do not, and the monthly read turns that into the next round of rewrites. The roadmap does not end at publication. It ends when the citation work has a named owner and a monthly date, and the firm keeps it after Dipriva leaves.
+Fourth, read the Generative AI performance report once a month, with one person in charge of it, and let it pick the next page to rewrite.
 
 As an illustration, not a client result and not a statistic: a roofing firm rewrites its roof replacement page to answer the buyer's first question, what the job includes and how the firm runs it, with its own process and its own scheduling rules. The page gets indexed, it can show a snippet, and the Business Profile lists the same services and hours. When a homeowner asks the AI how a roof replacement works, the answer can cite the firm's page, because the page says the answer in the firm's own words. The illustration shows the pattern, not a promised result. The result comes from the pages, the eligibility, and the monthly read, repeated.
-
-The work of Dipriva in this area forms part of its [AI and automation engagements](/services/ai-automation/). The engagement is not a file sale and not a rewrite sale. It is a setup and content build, measured by whether the service pages get cited, whether the eligibility check passes, whether the profile stays current, and whether the report gets read every month. Those are operational measures, and they are the measures the handoff document tracks.
-
-The 90-day execution roadmap Dipriva uses starts with diagnosis, then prioritization, then building, then handoff. Diagnosis finds where the firm stands: which pages are indexed, which can show a snippet, what the AI report says, and what the profile says. Prioritization picks the service pages that bring the buyers first, not the pages that look most impressive in a demo. Building rewrites those pages, fixes the eligibility, and updates the profile. Handoff gives the citation work a named owner and a monthly date, so the firm keeps it after Dipriva leaves. A guide without that sequence is reading. A guide with that sequence is a system.
 
 ## Seven steps that put the citation work in motion
 
@@ -155,6 +149,4 @@ The 90-day execution roadmap Dipriva uses starts with diagnosis, then prioritiza
 
 That list is the whole job in miniature. It does not require a new department, a new hire, or a separate GEO package. It requires one indexed page that can show a snippet, one buyer question answered in the firm's own words, one current profile, and one monthly read of the report. Firms that complete those seven steps have pages Google can cite. Firms that skip them have pages Google passes over.
 
-If you want that work done for your firm, start with [Where to Automate First](/ai-automation/). That page is the lead step for AI and automation work at Dipriva. From there, you can [book a 30-minute strategy session](/schedule/) and bring the service page that should bring your buyers, and the point where your pages stop appearing. Dipriva will audit that workflow, rewrite the pages and fix the eligibility in the order above, and hand you a workflow with owners and dates. Google published the rules. Dipriva makes your firm the cited source.
-
-Dipriva Consulting Group, 2435 Eastern Ave SE Suite 202, Grand Rapids, MI 49507
+The page brings the visitor. The tool behind it has to answer. If you're not sure your booking page or contact form does that, bring it to a free [Tools Check](/tools-check/): you share your screen for 30 minutes and get the answer in writing. If you'd rather start with the tasks that eat your week, score them with the free [Where to Automate First](/ai-automation/) worksheet.
