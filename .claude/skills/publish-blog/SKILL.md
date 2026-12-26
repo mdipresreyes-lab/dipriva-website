@@ -9,6 +9,10 @@ Manuel writes the draft outside the repo. This skill turns it into two Markdown 
 
 The Make.com pipeline that used to commit posts stopped on 2026-09-04. Nothing else writes to `content/blog/`.
 
+## What belongs on the blog (since December 26, 2026)
+
+One post answers one question an owner would ask about a tool they already pay for. It belongs to one of four topics: Turn this on, Leave this off, Say it in both languages, or From the Tools Check. The full direction is in `WIKI.md`, "Direction: what the blog is about." If a draft is about a framework, governance, scale or news with nothing to do about it, stop and tell Manuel which of the four topics it could become, before you write.
+
 ## Rules that never bend
 
 - **No em dash (code point 2014), anywhere.** Not in the post, the frontmatter, the commit message or the PR text. Use a period, comma, colon or parentheses.
@@ -57,6 +61,8 @@ Read `docs/HANDOFF.md` (open decisions), `site/README.md`, `site/scripts/check-b
 - Remove any leftover drafting notes, comments and "TODO" lines. Fix straight quotes, double spaces and em dashes (replace with a period, comma or colon).
 
 ### 3. Rewrite the section labels into descriptive H2s
+
+The finished post follows this order, whatever order the draft came in: the answer in the first two sentences, how to check it yourself, the steps, what to do if the tool can't do it, when you don't need us, and one thing to do this week. The seven labels below are raw material for it. Drop a section that has nothing for the owner to do.
 
 The seven labels are generic and the gate fails on them. Replace each with a `##` heading of 4 to 10 words in sentence case, written from what the section actually says:
 

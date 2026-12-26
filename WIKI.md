@@ -29,6 +29,19 @@ This repo is public. Write only what may be public here.
 - **Secret names:** `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `TEAMS_SOCIAL_WEBHOOK_URL`.
 - **Read next:** `.claude/skills/publish-blog/SKILL.md` before touching a post, `docs/HANDOFF.md` for decisions.
 
+## Direction: what the blog is about, since December 26, 2026
+
+[2026-12-26, Claude in the claude.ai app, cloud workspace] Section written because Manny asked for blog posts to follow the new direction from here on. Source: the brand standards he approved in December 2026 (the `dipriva-brand` skill, and `design/voice.md` in DiprivaOps). If this section and the skill disagree, the skill wins. The social repo's wiki carries the same direction for posts.
+
+- **One post answers one question an owner would ask about a tool they already pay for.** The owner usually has fewer than 50 people and is anywhere in the USA or its territories.
+- **Four topics, the same as on social:** Turn this on. Leave this off. Say it in both languages. From the Tools Check.
+- **The title is the question or the task, in the owner's words.** "How to check if your booking page answers in Spanish," not "Multilingual engagement strategy."
+- **The outline:** the answer in the first two sentences. How to check it yourself. The steps. What to do if the tool can't do it. When you don't need us. One thing to do this week.
+- **Every setting, price and figure from outside has a source**, read the same day. A setting comes from the tool's own help page.
+- **Spanish the same day,** in "tú," written fresh and not translated line by line.
+- **What we stopped writing:** frameworks, governance, "architecture," B2B scale, and news with nothing to do about it. The six posts in `NOT_RECOMMENDED` (`site/src/lib/blog.ts`) are the old kind. Never use one as a model.
+- **Ideas to start with** (not assigned, not promised): how to test your booking page in 10 minutes; what to check before you turn on AI replies in your email; how to write an automatic reply in both languages; which alerts to turn off first; how to find duplicates in your customer list; what to ask before you pay for an add-on; how to tell if a reminder really goes out; what to cancel after you read your card statement.
+
 ## Locked decisions
 
 - SUPERSEDED [2026-12-26, Claude in the claude.ai app, cloud workspace]: the new site speaks to owner-led businesses and names no company size. Source: the new homepage copy Manny reviewed on 2026-12-25. The original entry: [2026-12-24, Claude Code on M5] 2026-10-13: the audience is companies with 10 to 500 employees, larger ones welcome. Never write "10 to 50". Source: `docs/HANDOFF.md`, D1; `.claude/skills/publish-blog/SKILL.md`.
@@ -85,6 +98,7 @@ This repo is public. Write only what may be public here.
 
 ## Session log
 
+- [2026-12-26, Claude in the claude.ai app, cloud workspace] Added the Direction section and the same rules in the publishing skill, because Manny asked for blogs to follow the new direction. Checked this wiki against `git log` and the open PRs first. No page changed.
 - [2026-12-26, Claude in the claude.ai app, cloud workspace] Tested the whole site for people with disabilities and fixed what failed (hero motion and contrast, form messages, keyboard focus under the Book bar, zoom, chat, downloads), added the accessibility page and the automatic test, because Manny asked if the site is ready for them. Checked this wiki against `git log` and the open PRs first. Published the same day with his yes, through pull request 48, which also carries the old booking link fix of 47.
 - [2026-12-26, Claude in the claude.ai app, cloud workspace] Pointed the old booking link `/calendar` to the booking page and recorded the relaunch checks, because the search console reports came in and that link was a dead end. Checked 87 older addresses: the only others with nothing behind them are `/approach` and `/inquire`, on purpose.
 - [2026-12-26, Claude in the claude.ai app, cloud workspace] Made the links in Lea's replies tappable, because the live test after the launch showed the calendar address cut off. Checked at phone width in both languages, light and dark.
