@@ -1,7 +1,7 @@
 ---
 import Icon from './Icon.astro';
 import { copy, type Lang } from '../lib/copy';
-import { IS_PRODUCTION } from '../lib/site';
+import { BOOKING_URLS, IS_PRODUCTION } from '../lib/site';
 
 interface Props {
   lang: Lang;
@@ -9,6 +9,8 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = copy[lang].lea;
+// Lea can answer in either language on any page, so both calendars get their own button text.
+const calendars = { [BOOKING_URLS.en]: copy.en.lea.pickTime, [BOOKING_URLS.es]: copy.es.lea.pickTime };
 // The dipriva-chat Worker answers CORS for www.dipriva.com only, so QA builds
 // reply with a fixed notice unless PUBLIC_CHAT_ENDPOINT points at a QA Worker.
 const endpoint = IS_PRODUCTION ? 'https://dipriva-chat.dipriva.workers.dev' : (import.meta.env.PUBLIC_CHAT_ENDPOINT ?? '');
@@ -34,6 +36,8 @@ const endpoint = IS_PRODUCTION ? 'https://dipriva-chat.dipriva.workers.dev' : (i
   data-reply={t.demoReply}
   data-thinking={t.thinking}
   data-fallback={t.errorFallback}
+  data-calendars={JSON.stringify(calendars)}
+  data-new-tab={copy[lang].newTab}
 >
   <div class="flex h-full flex-col">
   <div class="flex items-center justify-between gap-3 bg-brand px-5 py-4 text-on-brand">
