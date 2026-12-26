@@ -38,6 +38,7 @@ export const paths = {
   workshop: { en: '/workshop/', es: '/es/taller/' },
   freeTools: { en: '/free-tools/', es: '/es/recursos-gratis/' },
   accessibility: { en: '/accessibility/', es: '/es/accesibilidad/' },
+  terms: { en: '/terms/', es: '/es/terminos/' },
 } as const;
 
 export const schedulePath = (lang: Lang = 'en') => paths.schedule[lang];
