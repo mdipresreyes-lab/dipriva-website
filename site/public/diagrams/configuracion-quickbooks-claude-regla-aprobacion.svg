@@ -3,12 +3,12 @@
 <text x="600" y="130" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-size="44" font-weight="700" fill="#2F4059">QuickBooks en Claude, aprobación primero.</text>
 <rect x="540" y="160" width="120" height="4" fill="#2F4059"/>
 <rect x="48" y="250" width="258" height="240" rx="14" fill="#E8E4D9" stroke="#2F4059" stroke-width="2"/>
-<text x="177" y="334" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="25" fill="#2F4059">Conecte el</text>
+<text x="177" y="334" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="25" fill="#2F4059">Conecta el</text>
 <text x="177" y="370" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="25" fill="#2F4059">complemento</text>
 <text x="177" y="406" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="25" fill="#2F4059">Intuit QuickBooks</text>
 <path d="M 308 370 l 20 0 m -8 -8 l 8 8 l -8 8" stroke="#2F4059" stroke-width="3" fill="none"/>
 <rect x="330" y="250" width="258" height="240" rx="14" fill="#E8E4D9" stroke="#2F4059" stroke-width="2"/>
-<text x="459" y="334" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="25" fill="#2F4059">Elija un trabajo:</text>
+<text x="459" y="334" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="25" fill="#2F4059">Elige un trabajo:</text>
 <text x="459" y="370" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="25" fill="#2F4059">banco o</text>
 <text x="459" y="406" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="25" fill="#2F4059">conciliación</text>
 <path d="M 590 370 l 20 0 m -8 -8 l 8 8 l -8 8" stroke="#2F4059" stroke-width="3" fill="none"/>

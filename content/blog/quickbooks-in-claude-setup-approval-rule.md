@@ -1,27 +1,27 @@
 ---
 title: 'Claude can now work in your QuickBooks ledger. Set the approval rule first.'
-date: '2026-12-13'
-updated: '2026-12-13'
+date: '2026-12-26'
+updated: '2026-12-26'
 slug: quickbooks-in-claude-setup-approval-rule
 seoTitle: 'QuickBooks in Claude: Set the Approval Rule'
-description: 'QuickBooks in Claude lets Claude categorize and reconcile in your ledger. Set the approval rule first. A setup guide for firms with 10 to 500 employees.'
+description: 'QuickBooks in Claude can categorize and reconcile in your ledger. Before you connect it, decide who approves each change. A setup guide for owners.'
 cluster: 'AI and Automation'
 keyword: 'QuickBooks in Claude'
 author: 'Manuel Diprés'
 published: true
 takeaways:
-  - 'Intuit and Anthropic launched QuickBooks in Claude on December 8, 2026 for U.S. users on all Claude plans, with read and write access to the QuickBooks Online general ledger.'
-  - 'Approval before anything is saved is the default setting, not a fixed rule. Settings exist that let Claude change the books without asking each time, so the approval rule is a setup decision the owner makes on day one.'
-  - 'The safe setup is narrow: connect the plugin, pick one job such as bank feed categorization or reconciliation, name who approves, and leave the wider permissions off until that one job runs clean.'
+  - 'Intuit and Anthropic launched QuickBooks in Claude on December 8, 2026, for U.S. users on all Claude plans. It can read and change the general ledger in QuickBooks Online.'
+  - 'Claude asks before it saves a change, but that is a default setting, not a fixed rule. An owner can turn the question off, so decide who approves what before you connect it.'
+  - 'Start small: connect the plugin, pick one job such as categorizing the bank feed, name one person to approve, and leave the wider settings off until that job runs clean for a full monthly close.'
 faq:
   - q: 'What can Claude do in QuickBooks now?'
-    a: 'With the Intuit QuickBooks plugin, Claude can categorize transactions, reconcile accounts, manage bills, and draft reminders for overdue invoices inside QuickBooks Online. Anthropic describes read and write access to the general ledger, and changes are logged in QuickBooks.'
-  - q: 'Does Claude save changes without approval?'
-    a: 'By default, nothing is saved until you approve it. That default can be changed: Anthropic documents settings that let Claude make changes without asking each time. A firm that wants a person on every change leaves those settings off and says so in writing.'
+    a: 'With the Intuit QuickBooks plugin, Claude can categorize transactions, reconcile accounts, manage bills, and draft reminders for overdue invoices in QuickBooks Online. Changes are logged in QuickBooks.'
+  - q: 'Does Claude save changes without asking me?'
+    a: 'Not by default. Intuit says nothing is saved until you approve it. You can change that in the connector settings, and a rule you approve keeps adding matching transactions without asking again. If you want a person on every change, leave those settings off and write that down.'
   - q: 'Who can use QuickBooks in Claude?'
-    a: 'Anthropic says it is available in the U.S. on all Claude plans, and Intuit says it works with QuickBooks Online, not QuickBooks Desktop. On Claude Team and Enterprise plans, an Owner or Primary Owner adds the plugin and connector first.'
+    a: 'Anthropic says it is available in the U.S. on all Claude plans. Intuit says it works with QuickBooks Online, not QuickBooks Desktop. On Claude Team and Enterprise plans, an Owner or Primary Owner adds it first.'
   - q: 'What should a tax practice set up first?'
-    a: 'One job, one approver. Connect the plugin, run bank feed categorization or one reconciliation with approval on every change, and review the change log before widening access. The Intuit Accountant Suite plugin for managing client books is in beta in the U.S., so treat it as a test, not production.'
+    a: 'One job and one person who approves, on the firm''s own books. The Intuit Accountant Suite plugin, for managing clients'' books, is in beta in the U.S. Test it on a few files before you use it for client work.'
 sources:
   - url: 'https://claude.com/resources/articles/intuit-quickbooks-in-claude'
     publisher: 'Anthropic'
@@ -77,54 +77,62 @@ sources:
     published: '2026-12-08'
     retrieved: '2026-12-13'
     quote: 'If you''re on a Team or Enterprise plan, an Owner or Primary Owner needs to add the plugin and connector first.'
+  - url: 'https://support.claude.com/en/articles/18795823-use-intuit-quickbooks-in-claude'
+    publisher: 'Anthropic Support'
+    title: 'Use Intuit QuickBooks in Claude'
+    published: '2026-12-08'
+    retrieved: '2026-12-26'
+    quote: 'If you approve a rule that adds transactions automatically, future matches are added without asking you.'
 ---
 
-QuickBooks in Claude launched on December 8, 2026, and it puts Claude inside the general ledger, not next to it. For a firm with 10 to 500 employees, the question is no longer whether AI touches the books. The question is who approves each change before it posts, and that rule gets set during setup or it does not get set at all.
+QuickBooks in Claude launched on December 8, 2026. It lets Claude read and change your books, so the first decision isn't which job to give it. It's who approves each change before it's saved. Make that decision before you connect anything.
 
 ![Diagram of the QuickBooks in Claude setup: connect the Intuit QuickBooks plugin, pick one job such as bank feed categorization, a named person approves every change, and the change log in QuickBooks records what posted](/diagrams/quickbooks-in-claude-setup-approval-rule.svg)
 
-## Claude now works inside the ledger
+## What Claude can do in your books now
 
-Intuit and Anthropic announced the launch on December 8, 2026. Anthropic says owners can ask Claude to categorize transactions, reconcile accounts, manage bills, and draft reminders for overdue invoices, then review and approve changes before they are saved. That is read and write access to the general ledger, the master record of the business, inside QuickBooks Online.
+Intuit and Anthropic announced it on December 8, 2026. Anthropic says you can ask Claude to categorize transactions, reconcile accounts, manage bills, and draft reminders for overdue invoices, then review and approve the changes before they're saved. It can read and write in the general ledger, the master record of your business, inside QuickBooks Online.
 
-Two limits matter before anyone connects anything. Intuit says the plugin works with QuickBooks Online, not QuickBooks Desktop. Anthropic says it is available in the U.S. on all Claude plans, and on Team and Enterprise plans an Owner or Primary Owner adds the plugin and connector first. The separate Intuit Accountant Suite plugin, built for accountants managing client books in one place, is in beta in the U.S. Beta means test it. It does not mean run client work on it in tax season.
+Two limits matter before you connect it. Intuit says it works with QuickBooks Online, not QuickBooks Desktop. Anthropic says it's available in the U.S. on all Claude plans, and on Team and Enterprise plans an Owner or Primary Owner adds it first.
 
-## Approval is the default, not the rule
+A separate plugin, Intuit Accountant Suite, lets accountants manage their clients' books in one place. It's in beta in the U.S. Test it, and don't run client work on it in tax season.
 
-Here is the sentence most owners will miss. Intuit states that by default, nothing is saved to QuickBooks until you approve it. Default is the load-bearing word. Anthropic's own setup guide says you control when Claude asks before making changes, set per tool in the connector settings, and it documents settings that let Claude proceed without asking each time.
+## Asking you first is a setting, not a rule
 
-That design is reasonable. A bookkeeper who has approved the same vendor rule fifty times does not need a prompt for the fifty-first. But the decision to stop asking belongs to the owner, in writing, with a name attached. It should never happen because someone clicked through a setup screen in December and nobody wrote down what was allowed. The approval rule is the setup. Everything else is installation.
+Read this sentence twice. Intuit says that by default, nothing is saved to QuickBooks until you approve it. "By default" means the setting can change.
 
-## One job first, with a named approver
+Anthropic's guide says you control when Claude asks, tool by tool, in the connector settings. Choose "Always allow" or "Allow for all scheduled runs," and Claude makes changes without asking each time. Approve a rule that adds transactions automatically, and future matches go in without asking you either.
 
-The setup that works is narrow. Connect the Intuit QuickBooks plugin from the Claude Marketplace, sign in with the Intuit account that holds the company, and pick one job. Bank feed categorization is the usual first job because the volume is real and the errors are visible. One account reconciliation is the other good candidate, because it ends with a statement that either matches or does not.
+Those settings have their place. A bookkeeper who has approved the same vendor fifty times doesn't need to be asked again. But the owner should make that choice, in writing, with a name on it. It shouldn't happen because someone clicked through a setup screen in December.
 
-Then name the approver. One person, not a department. That person reviews every proposed change for the first job, checks the change log in QuickBooks against what they approved, and reports where Claude guessed wrong. Vendor rules get approved one at a time, because an approved rule applies to future matches without a fresh prompt. When that one job runs clean for a full close cycle, widen it. Not before.
+## Start with one job and one person
 
-## What the change log gives the owner
+Keep the first setup small. Install the Intuit QuickBooks plugin from the Claude Marketplace, sign in with the Intuit account that holds the company, and pick one job. Categorizing the bank feed is a good first one, because there's a lot of it and the mistakes are easy to see. Reconciling one account is another, because the statement either matches or it doesn't.
 
-Changes are logged, and Anthropic describes a traceable ID linking each change to the conversation behind it: what Claude proposed and what the owner approved. That record is what makes the approval rule enforceable instead of decorative. An owner can sample the log, match approvals to postings, and see exactly where a wrong category entered the books and who let it in.
+Then name one person to approve. That person reads every change Claude proposes, checks the change log in QuickBooks against what they approved, and writes down where Claude guessed wrong. Approve vendor rules one at a time, because a rule keeps working without asking again. When that one job runs clean for a full monthly close, add the next one.
 
-Data handling follows the same pattern of owner choice. Anthropic says your books stay in QuickBooks, you choose what to share, and you can disconnect the plugin at any time. Intuit says Anthropic does not use the data Claude retrieves through the plugin to train its models. Those are vendor statements, and a careful firm reads them as such: good terms, still worth confirming against the firm's own client agreements before client books are connected.
+## What the change log tells you
 
-## Tax practices should treat beta as beta
+Changes are logged in QuickBooks. Anthropic also describes a traceable ID that links each change to the conversation behind it, so you can see what Claude proposed and what you approved. Pull a few entries every month and match them. You'll see where a wrong category got in, and who let it through.
 
-For tax practices and accounting firms, the Accountant Suite plugin is the headline and the trap. Managing every client's books in one place, under the firm's own standards, is exactly the workflow firms want before tax season fills the calendar. It is also, by both companies' own words, a beta in the U.S.
+Both companies also say what happens to your data. Anthropic says your books stay in QuickBooks, you choose what to share, and you can disconnect the plugin at any time. Intuit says Anthropic doesn't use the data Claude gets through the plugin to train its models. Those are the vendors' own statements. If you keep books for clients, check them against your client agreements before you connect anything.
 
-The disciplined move is a test on the firm's own books first. Run the QuickBooks plugin on the practice itself, with the approval rule written down, through one monthly close. Then test Accountant Suite on a small set of client files with the same rule, and keep the manual path staffed until the beta earns production status. A firm that sells accuracy cannot outsource its first impression of a beta to a client's ledger.
+## If you run a tax practice, test it on yourself
 
-## Dipriva sets up the connection and the rule
+Accountant Suite is the part a tax practice will want: every client's books in one place. It's also a beta. Run the QuickBooks plugin on your own firm's books first, with the approval rule written down, through one monthly close. Then try Accountant Suite on a few client files with the same rule, and keep someone on your current process until the beta ends.
 
-Dipriva sets up QuickBooks in Claude the same way it sets up every governed AI connection: one job, one approver, a written rule, and a log someone actually reads. That work sits inside [AI and automation](/services/ai-automation/) and inside the 90-day execution roadmap, where the bookkeeping job gets an owner and a date like every other lever. Owners who run their own books get the same treatment as firms: narrow first, widen on evidence.
+## Want someone to look at the settings with you?
 
-Start with the [Where to Automate First](/ai-automation/) page, or [schedule a strategy session](/schedule/) and bring the one bookkeeping job your team complains about most. That job, plus the approval rule, is the whole first step.
+We set up tools in the owner's own account, and we use the same rule for all of them: one job, one person who approves, and a written note of what's allowed. Here is [how we help](/services/ai-automation/). The first call is free and takes 30 minutes. [Pick a time](/schedule/), share your screen, and we'll look at one tool together. We never need your password.
 
-## Seven setup steps before Claude touches the books
+Not sure which job to start with? The free [Where to Automate First](/ai-automation/) worksheet scores the tasks your team repeats.
 
-1. Confirm the company runs QuickBooks Online and the Claude account is a U.S. account. Desktop books do not connect.
-2. On Team or Enterprise plans, have the Owner or Primary Owner add the Intuit QuickBooks plugin and connector first.
-3. Connect the plugin and sign in with the Intuit account that holds the company. Choose what to share on purpose, not by default.
-4. Write the approval rule before the first job: who approves, what they check, and which settings stay off.
-5. Pick one job, bank feed categorization or one reconciliation, and run it with approval on every change.
-6. Review the QuickBooks change log against the approvals after the first close. Fix vendor rules one at a time, each approved by name.
-7. Widen access only after that job runs clean, and keep the Accountant Suite beta on test files until it proves itself.
+## Seven steps before Claude touches your books
+
+1. Confirm that you use QuickBooks Online and that your Claude account is in the U.S. QuickBooks Desktop doesn't connect.
+2. On a Team or Enterprise plan, have an Owner or Primary Owner add the Intuit QuickBooks plugin and connector.
+3. Connect it and sign in with the Intuit account that holds the company. Choose what to share.
+4. Write the approval rule: who approves, what they check, and which settings stay off. Start with "Always allow" off.
+5. Pick one job and run it with approval on every change.
+6. After the first monthly close, check the change log against what was approved. Fix vendor rules one at a time.
+7. Add the next job only after the first one runs clean, and keep Accountant Suite on test files while it's in beta.
