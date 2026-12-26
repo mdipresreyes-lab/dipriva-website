@@ -330,7 +330,7 @@ Read-only audit by Claude in Chrome. Findings and what was done:
 - **Sitemaps:** Google and Bing only know the old `/sitemap.xml`. Manuel submits `sitemap-index.xml` in both (Search Console, Sitemaps; Bing, Sitemaps).
 - **Request indexing** in Search Console for the home page, the three service pages and the three lead pages.
 - **Do not click "Validate fix"** on the Soft 404 group in Search Console for about two weeks, until Google has re-read the new pages.
-- **Old pages Bing still lists:** `/approach` and `/inquire`. They return 404 on purpose (Manuel does not want them). Remove them from Bing with Block URLs; Google does not list them.
+- **Old pages Bing still lists:** `/approach` and `/inquire`. They return 404 on purpose (Manuel does not want them). Remove them from Bing with Block URLs; Google does not list them. (2026-12-26: Bing still listed both. The block still applies. No redirect is planned.)
 - **IndexNow** is set up: a public key file at the site root, `site/scripts/indexnow.mjs`, and a step at the end of "Deploy production site" that sends every indexable page to Bing and the other IndexNow engines. Google does not use IndexNow.
 - **Address and phone mismatch (Manuel):** the Hispanic Chamber of West Michigan listing shows 3645 Maplehurst Drive SE, Grand Rapids, MI 49512 and the phone (616) 896-5888, and Bing's AI answer repeats that phone. The site uses 2435 Eastern Ave SE Suite 202 and shows no phone. Update the chamber listing.
 - **Business Profile:** still shows "Get verified". Manuel is completing it (Google asks for a live video of the building).
@@ -357,5 +357,11 @@ Launch was 2026-10-13. The launch column holds only what was observed and writte
 | Google Business Profile | "Get verified". Live video of the building pending | Verified? Address matches? | |
 | Leads from search | Not recorded | | Count and source: |
 
-Success at 90 days: both brand-plus-descriptor queries rank 1 to 3 on Google and Bing, AI answers state 10 to 500 employees and the Eastern Ave address and cite dipriva.com, and no current page is in the Soft 404 group.
+### Relaunch of 2026-12-26
+
+The new site replaced the October one at 9:37 a.m. Detroit time, so the table above and its January 11 check measured the old pages. The starting numbers from Search Console and Bing are in Manuel's readiness document, not in this public repo. New checks: January 2, January 25, February 24 and March 26, 2027.
+
+Success on March 26: both brand-plus-descriptor queries rank 1 to 3 on Google and Bing, AI answers describe the free Tools Check, give the Eastern Ave address and cite dipriva.com, none of them says "10 to 500 employees", and no current page is in the Soft 404 group.
+
+The October target, SUPERSEDED on 2026-12-26: both brand-plus-descriptor queries rank 1 to 3 on Google and Bing, AI answers state 10 to 500 employees and the Eastern Ave address and cite dipriva.com, and no current page is in the Soft 404 group.
 
