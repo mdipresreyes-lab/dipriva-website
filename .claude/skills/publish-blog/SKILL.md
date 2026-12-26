@@ -135,6 +135,8 @@ Check in `site/dist/`: the English and Spanish post pages exist, each has one H1
 
 If the build fails, fix the cause. Never edit the gate, the schema or the baseline to get green.
 
+The pull request's `build` check also runs `npm run check:a11y` on every page. It stops on a picture without a description, a heading level that is skipped inside a table or list it can't read, or text too light to read. Fix the post, not the test.
+
 ### 9. Open the pull request
 
 The pull request goes to `main`. Merging it puts the post on the live site and starts a LinkedIn article post. Never push to `main`.

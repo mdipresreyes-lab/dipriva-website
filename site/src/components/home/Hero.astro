@@ -27,7 +27,7 @@ const [start, emphasis] = t.h1;
         >
           {start}<span class="swipe">{emphasis}</span>
         </h1>
-        <p class="lede reveal mt-6 max-w-[62ch]" style="--d: 80ms">{t.sub}</p>
+        <p class="lede reveal mt-6 max-w-[62ch] text-ink" style="--d: 80ms">{t.sub}</p>
         <div class="reveal mt-8 flex flex-wrap gap-3" style="--d: 140ms">
           <a href={schedulePath(lang)} class="btn btn-primary">
             {CTA[lang]}
@@ -104,7 +104,11 @@ const [start, emphasis] = t.h1;
   .flow {
     opacity: 0;
     transition: opacity 1.4s ease;
-    mask-image: radial-gradient(ellipse 75% 85% at 70% 45%, #000 40%, transparent 82%);
+    /* Half strength behind the words and full strength beside them, so the lines never cost the text its contrast. */
+    mask-image:
+      linear-gradient(90deg, rgb(0 0 0 / 0.5) 56%, #000 66%),
+      radial-gradient(ellipse 75% 85% at 70% 45%, #000 40%, transparent 82%);
+    mask-composite: intersect;
   }
   .flow:global(.is-live) {
     opacity: 1;

@@ -27,6 +27,8 @@ type Localized = {
     note: string;
     done: string;
     required: string;
+    /** One message per box. */
+    fix: { name: string; city: string; email: string };
     spam: string;
     failed: string;
     noscript: string;
@@ -65,6 +67,7 @@ export const workshop: Record<Lang, Localized> = {
       note: 'No date or city yet. We’ll write to you once, when both are set. We use your email for this notice only.',
       done: 'You’re on the list. We’ll write once, when the date is set.',
       required: 'Fill in your name, your city and a valid email.',
+      fix: { name: 'Write your name.', city: 'Write your city.', email: 'Write your full email, like ana@example.com.' },
       spam: 'The spam check didn’t pass. Try again.',
       failed: 'We couldn’t save your name. Try again, or write to',
       noscript: 'This form needs JavaScript. To join the list, write to',
@@ -142,6 +145,7 @@ export const workshop: Record<Lang, Localized> = {
       note: 'Todavía no hay fecha ni ciudad. Te escribiremos una sola vez, cuando las haya. Usaremos tu correo solo para este aviso.',
       done: 'Ya estás en la lista. Te escribiremos una sola vez, cuando haya fecha.',
       required: 'Escribe tu nombre, tu ciudad y un correo válido.',
+      fix: { name: 'Escribe tu nombre.', city: 'Escribe tu ciudad.', email: 'Escribe tu correo completo, como ana@example.com.' },
       spam: 'La verificación contra spam no se completó. Inténtalo de nuevo.',
       failed: 'No pudimos guardar tu nombre. Inténtalo de nuevo o escribe a',
       noscript: 'Este formulario necesita JavaScript. Para entrar en la lista, escribe a',

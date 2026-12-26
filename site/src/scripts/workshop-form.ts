@@ -4,7 +4,7 @@
  * starts to fill the form in, so visitors who only read the page never load it. With no endpoint
  * (a test build) the form validates and shows the thank-you line without sending.
  */
-import { EMAIL, loadTurnstile, readSource, turnstileTheme } from './form-tools';
+import { EMAIL, clearWrongOnInput, loadTurnstile, readSource, showWrongFields, turnstileTheme } from './form-tools';
 
 interface Messages {
   required: string;
@@ -12,6 +12,7 @@ interface Messages {
   failed: string;
   sending: string;
   submit: string;
+  fix: { name: string; city: string; email: string };
 }
 
 function init(root: HTMLElement) {
@@ -26,6 +27,8 @@ function init(root: HTMLElement) {
   let token = '';
   let widgetId: string | null = null;
   let starting = false;
+  // True while someone who pressed Send is waiting for the spam check. Only then may the check clear the message.
+  let waiting = false;
 
   const setError = (message: string) => (errorEl.textContent = message);
 
@@ -41,7 +44,8 @@ function init(root: HTMLElement) {
         theme: turnstileTheme(),
         callback: (value: string) => {
           token = value;
-          setError('');
+          if (waiting) setError('');
+          waiting = false;
         },
         'expired-callback': () => (token = ''),
         'error-callback': () => (token = ''),
@@ -63,17 +67,22 @@ function init(root: HTMLElement) {
 
   form.addEventListener('focusin', () => void renderWidget());
   form.addEventListener('input', () => setError(''));
+  clearWrongOnInput(form);
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     const data = new FormData(form);
     const value = (key: string) => String(data.get(key) ?? '').trim();
 
-    if (value('name').length < 2 || value('city').length < 2 || !EMAIL.test(value('email'))) {
-      setError(t.required);
-      return;
-    }
+    setError('');
+    const wrong = {
+      name: value('name').length < 2 && t.fix.name,
+      city: value('city').length < 2 && t.fix.city,
+      email: !EMAIL.test(value('email')) && t.fix.email,
+    };
+    if (showWrongFields(form, wrong)) return;
     if (!token) {
+      waiting = true;
       setError(t.spam);
       void renderWidget();
       return;

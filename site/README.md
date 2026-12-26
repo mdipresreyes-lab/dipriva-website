@@ -13,6 +13,7 @@ npm run preview        # serves dist/ at http://localhost:4321
 PUBLIC_DEPLOY_ENV=production npm run build   # indexable production build
 npm run check:copy     # brand gate: em dashes and banned terms in built pages
 npm run check:agent-files  # every address in llms.txt and agents.txt has a page (also part of the build)
+npm run check:a11y     # accessibility, WCAG 2.2 A and AA, every page in Chrome (runs in the required `build` check)
 ```
 
 Node 22.12 or newer.

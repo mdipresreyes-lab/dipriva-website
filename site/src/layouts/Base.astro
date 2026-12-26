@@ -116,6 +116,7 @@ const speculation = {
   </head>
   <body class="min-h-dvh bg-paper text-ink">
     <a class="skip-link" href="#main">{t.nav.skip}</a>
+    <Consent lang={lang} />
     {
       !IS_PRODUCTION && (
         <div class="bg-band text-on-band text-center text-[0.8rem] font-medium tracking-wide py-2 px-4" role="note">
@@ -130,7 +131,6 @@ const speculation = {
     <Footer lang={lang} />
     <Lea lang={lang} />
     {!hideMobileCta && <MobileCta lang={lang} />}
-    <Consent lang={lang} />
 
     <script>
       import '../scripts/core';

@@ -32,7 +32,8 @@ export const copy = {
       theme: 'Switch color theme',
       switchLang: 'Español',
       switchLangShort: 'ES',
-      home: 'Dipriva home',
+      home: ', home page',
+      quickBook: 'Book',
     },
     newTab: '(opens in a new tab)',
     hero: {
@@ -133,6 +134,7 @@ export const copy = {
       company: { about: 'About', workshop: 'Workshop', blog: 'Blog', freeTools: 'Free worksheets', westMichigan: 'West Michigan', privacy: 'Privacy' },
       operatedBy: 'Dipriva Consulting Group is operated by',
       analytics: 'Analytics preferences',
+      accessibility: 'Accessibility',
     },
     lea: {
       open: 'Chat with Lea',
@@ -144,6 +146,7 @@ export const copy = {
       placeholder: 'Type a message',
       send: 'Send',
       close: 'Close chat',
+      log: 'Conversation with Lea',
       demoReply: 'This test copy isn’t connected to the live assistant. Write to support@dipriva.com and Manuel will answer you.',
       thinking: 'Lea is typing',
       pickTime: 'Pick a time',
@@ -173,7 +176,8 @@ export const copy = {
       theme: 'Cambiar el tema de color',
       switchLang: 'English',
       switchLangShort: 'EN',
-      home: 'Inicio de Dipriva',
+      home: ', página de inicio',
+      quickBook: 'Agendar',
     },
     newTab: '(se abre en una pestaña nueva)',
     hero: {
@@ -274,6 +278,7 @@ export const copy = {
       company: { about: 'Nosotros', workshop: 'Taller', blog: 'Blog', freeTools: 'Hojas gratuitas', westMichigan: 'West Michigan', privacy: 'Privacidad' },
       operatedBy: 'Dipriva Consulting Group es operada por',
       analytics: 'Preferencias de analítica',
+      accessibility: 'Accesibilidad',
     },
     lea: {
       open: 'Conversa con Lea',
@@ -285,6 +290,7 @@ export const copy = {
       placeholder: 'Escribe un mensaje',
       send: 'Enviar',
       close: 'Cerrar el chat',
+      log: 'Conversación con Lea',
       demoReply: 'Esta copia de prueba no está conectada a la asistente. Escribe a support@dipriva.com y Manuel te responde.',
       thinking: 'Lea está escribiendo',
       pickTime: 'Elige día y hora',

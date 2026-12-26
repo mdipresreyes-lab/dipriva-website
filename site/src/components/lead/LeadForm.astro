@@ -8,6 +8,7 @@
 import Icon from '../Icon.astro';
 import type { Lang } from '../../lib/copy';
 import { CONTACT_EMAIL, IS_PRODUCTION, paths } from '../../lib/site';
+import Field from '../parts/Field.astro';
 import { AFTER_DOWNLOAD, LEADS_ENDPOINT, TURNSTILE_SITE_KEY, leadForm, type Magnet } from '../../lib/magnets';
 
 interface Props {
@@ -43,6 +44,7 @@ const ui = {
     spam: 'The spam check didn’t pass. Try again.',
     failed: `We couldn’t send your request. Try again, or write to ${CONTACT_EMAIL}.`,
     required: 'Fill in your name, a valid email and your business name.',
+    fix: { name: 'Write your name.', email: 'Write your full email, like ana@example.com.', business: 'Write the name of your business.' },
     doneHeading: 'Your download is ready.',
     otherLang: 'Spanish version',
     schedule: 'Want someone to look at it with you? Book a free Tools Check.',
@@ -69,6 +71,7 @@ const ui = {
     spam: 'La verificación contra spam no se completó. Inténtalo de nuevo.',
     failed: `No pudimos enviar tu solicitud. Inténtalo de nuevo o escribe a ${CONTACT_EMAIL}.`,
     required: 'Escribe tu nombre, un correo válido y el nombre de tu negocio.',
+    fix: { name: 'Escribe tu nombre.', email: 'Escribe tu correo completo, como ana@example.com.', business: 'Escribe el nombre de tu negocio.' },
     doneHeading: 'Tu descarga está lista.',
     otherLang: 'Versión en inglés',
     schedule: '¿Quieres que alguien lo vea contigo? Agenda tu revisión gratuita.',
@@ -81,7 +84,7 @@ const ui = {
 const files = JSON.stringify(
   magnet.files.map((f) => ({ label: f.label[lang], href: f.href[lang], otherLabel: f.label[other], otherHref: f.href[other] })),
 );
-const messages = JSON.stringify({ pickOne: ui.pickOne, required: ui.required, spam: ui.spam, failed: ui.failed, sending: ui.sending, submit: ui.submit });
+const messages = JSON.stringify({ pickOne: ui.pickOne, required: ui.required, spam: ui.spam, failed: ui.failed, sending: ui.sending, submit: ui.submit, fix: ui.fix });
 const id = `lead-${magnet.id}`;
 ---
 
@@ -155,18 +158,9 @@ const id = `lead-${magnet.id}`;
 
     <fieldset data-step="2" class="space-y-5" hidden>
       <legend class="text-sm font-medium text-muted">{ui.step} 2 {ui.of}</legend>
-      <label class="block space-y-2">
-        <span class="text-sm font-medium">{ui.name}</span>
-        <input type="text" name="name" autocomplete="name" required maxlength="100" class="field" />
-      </label>
-      <label class="block space-y-2">
-        <span class="text-sm font-medium">{ui.email}</span>
-        <input type="email" name="email" autocomplete="email" required maxlength="320" class="field" />
-      </label>
-      <label class="block space-y-2">
-        <span class="text-sm font-medium">{ui.business}</span>
-        <input type="text" name="business" autocomplete="organization" required maxlength="120" class="field" />
-      </label>
+      <Field form={id} name="name" label={ui.name} autocomplete="name" maxlength={100} />
+      <Field form={id} name="email" label={ui.email} type="email" autocomplete="email" maxlength={320} />
+      <Field form={id} name="business" label={ui.business} autocomplete="organization" maxlength={120} />
       <label class="block space-y-2">
         <span class="text-sm font-medium">{ui.size}</span>
         <select name="size" class="field">

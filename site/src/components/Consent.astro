@@ -70,6 +70,15 @@ const t = {
   .consent[hidden] {
     display: none;
   }
+  /* Zoomed in, or a phone on its side: part of the page instead of a box over it. */
+  @media (max-height: 479px) {
+    .consent {
+      position: static;
+      max-width: none;
+      margin: 12px;
+      box-shadow: none;
+    }
+  }
 </style>
 
 <script>
@@ -103,6 +112,7 @@ const t = {
   };
 
   if (box) {
+    let opener: HTMLElement | null = null;
     const choice = read();
     if (choice === 'accepted') loadAnalytics();
     else if (choice === null) box.hidden = false;
@@ -116,6 +126,8 @@ const t = {
         /* storage blocked: honor the choice for this page view only */
       }
       box.hidden = true;
+      opener?.focus();
+      opener = null;
       if (value === 'accepted') loadAnalytics();
     });
 
@@ -128,6 +140,7 @@ const t = {
     // The footer's "Analytics preferences" link reopens the choice.
     document.querySelectorAll('[data-consent-open]').forEach((el) =>
       el.addEventListener('click', () => {
+        opener = el as HTMLElement;
         box.hidden = false;
         box.querySelector<HTMLElement>('[data-consent="accepted"]')?.focus();
       }),

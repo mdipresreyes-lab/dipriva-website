@@ -37,6 +37,7 @@ export const paths = {
   services: { en: '/services/', es: '/es/servicios/' },
   workshop: { en: '/workshop/', es: '/es/taller/' },
   freeTools: { en: '/free-tools/', es: '/es/recursos-gratis/' },
+  accessibility: { en: '/accessibility/', es: '/es/accesibilidad/' },
 } as const;
 
 export const schedulePath = (lang: Lang = 'en') => paths.schedule[lang];

@@ -321,6 +321,16 @@ const schema = [
     border-radius: 14px;
     background: var(--paper);
   }
+  /* The smallest phones, and 400% zoom: the longer Spanish words need the room. */
+  @media (max-width: 359px) {
+    .touches {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .touches li {
+      grid-template-columns: 36px 52px minmax(0, 1fr);
+      gap: 12px;
+    }
+  }
   .touch-n {
     display: grid;
     place-content: center;
