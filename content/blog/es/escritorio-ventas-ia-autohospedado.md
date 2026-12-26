@@ -1,7 +1,7 @@
 ---
 title: 'El escritorio de ventas es suyo: WhatsApp responde, la prospección agenda'
 date: '2026-11-22'
-updated: '2026-11-22'
+updated: '2026-12-26'
 slug: escritorio-ventas-ia-autohospedado
 seoTitle: 'El escritorio de ventas es suyo'
 description: 'Escritorio de ventas con IA autohospedado para firmas de servicios: DeskcommCRM responde WhatsApp, AgentSDR corre la prospección, y una persona aprueba todo.'
@@ -14,7 +14,7 @@ translationOf: own-ai-sales-desk
 takeaways:
   - 'DeskcommCRM es un CRM de código abierto con licencia MIT que corre en el VPS propio de la firma, donde agentes de IA responden, califican y venden por WhatsApp, sin suscripción y sin cobro por usuario.'
   - 'AgentSDR es un SDR con IA gratuito, con licencia MIT, que usted hospeda, y que corre campañas de correo, LinkedIn y WhatsApp desde un solo espacio, donde cada respuesta llega a una lista de Acción requerida y nada se envía hasta que una persona lo aprueba.'
-  - 'El software no cuesta nada, pero el costo se traslada a los servicios que usted conecta, su servidor, sus buzones, Unipile, su uso de IA en OpenRouter y Resend, así que Dipriva construye el escritorio con la lista de aprobación y los respaldos incluidos.'
+  - 'El software no cuesta nada, pero el costo se traslada a los servicios que usted conecta, su servidor, sus buzones, Unipile, su uso de IA en OpenRouter y Resend.'
 faq:
   - q: '¿Qué es DeskcommCRM?'
     a: 'DeskcommCRM es un CRM de código abierto con licencia MIT que corre en el servidor propio de la firma, donde agentes de IA responden, califican y venden por WhatsApp. Se instala en un VPS con Docker, necesita un dominio, una cuenta gratuita de Supabase y una clave de IA de OpenRouter, Anthropic u OpenAI, y conecta el número de WhatsApp de la firma por código QR durante la configuración o por el canal oficial de Meta.'
@@ -142,17 +142,11 @@ El segundo riesgo es la edad de las herramientas. DeskcommCRM es la mayor de las
 
 El tercer riesgo es el respaldo, y pertenece a la firma. El nivel gratuito de Supabase no hace respaldos, así que la firma debe programar su propio respaldo diario de la base de datos de DeskcommCRM y las sesiones de WhatsApp. AgentSDR guarda sus prospectos y conversaciones en su propia base de datos PostgreSQL, y la firma también debe respaldarla. Un escritorio sin respaldo es un escritorio que puede perder cada conversación en una mala actualización. La ruta de actualización toma un respaldo antes de cada actualización, y eso no sustituye a un respaldo diario.
 
-## Dipriva crea el escritorio para su firma
+## Antes de operar su propio escritorio
 
-Este es el punto de venta, dicho con claridad: Dipriva puede ayudar a una firma de roofing o servicios a crear este escritorio y a usar la automatización dentro de él. DeskcommCRM entrega el escritorio de WhatsApp. AgentSDR entrega la prospección. Dipriva entrega la instalación, el entrenamiento, la lista de aprobación, y la entrega, para empresas de 10 a 500 empleados, incluidas firmas de roofing y servicios cuyos clientes escriben por WhatsApp primero.
+Operar este escritorio significa cuidar un servidor, dos bases de datos, respaldos diarios, dos canales conectados y una lista de aprobación que alguien trabaja todos los días. Configúrelo en este orden: el servidor y la instalación, la conexión de WhatsApp, el entrenamiento del agente con sus servicios y sus reglas de agenda, la herramienta de prospección con sus reglas de envío conservadoras, la lista de aprobación con un aprobador con nombre y una hora diaria, y los respaldos.
 
-El trabajo empieza con una auditoría de lo que la firma ya usa. Dipriva enumera los canales que usan los clientes, el número de WhatsApp y quién lo responde hoy, los servicios y precios que el agente debe conocer, las reglas de agenda, y las listas de prospección que la firma ya posee. Esa auditoría evita el error más común de configuración: entrenar a un agente con precios que la firma no ha escrito, o conectar una herramienta de prospección a una lista que la firma no ha limpiado, y luego mantener una versión más rápida del mismo desorden.
-
-Luego, Dipriva configura el escritorio en el orden en que la firma lo va a usar. Primero, el VPS y la instalación de DeskcommCRM, con el dominio, la base de datos y el HTTPS en su lugar. Segundo, la conexión de WhatsApp, en el canal oficial para el número principal, con la ruta por QR guardada para un piloto o un segundo número. Tercero, el entrenamiento del agente, en los servicios de la firma, precios, reglas de agenda y casos de entrega, con la base de conocimiento versionada para que una respuesta mala se pueda rastrear hasta la nota de la que vino. Cuarto, la configuración de AgentSDR, con los buzones, las cuentas de Unipile, la clave de OpenRouter, y las reglas de envío en los valores conservadores por defecto. Quinto, la lista de aprobación, con un aprobador con nombre y una hora diaria, porque una lista sin hora fija no se trabaja. Sexto, los respaldos, programados a diario para ambas bases de datos, porque el escritorio solo es tan seguro como su último respaldo. Séptimo, las medidas, porque la firma necesita sus propios números para juzgar ambas herramientas: respuestas contestadas, prospectos calificados, reuniones agendadas, y borradores aprobados sin reescrituras.
-
-El trabajo de Dipriva en esta área forma parte de sus [proyectos de IA y automatización](/es/servicios/ia-y-automatizacion/). El proyecto no es una venta de herramientas. Es una construcción de configuración y automatización, medida por si las respuestas de WhatsApp salen a tiempo, si los prospectos se califican, si las reuniones se agendan, si las aprobaciones ocurren cada día, y si el escritorio sigue en marcha después de que Dipriva se retire. Esas son medidas operativas, y son las medidas que el documento de entrega registra.
-
-La hoja de ruta de ejecución de 90 días que usa Dipriva empieza con diagnóstico, luego priorización, luego construcción y luego entrega. El diagnóstico encuentra dónde se pierde venta: mensajes respondidos tarde, prospectos nunca calificados, seguimientos nunca enviados, y prospección que nunca empieza. La priorización elige los flujos que eliminan la mayor pérdida primero, no los flujos que se ven más impresionantes en una demostración. La construcción crea el escritorio, el entrenamiento del agente, y la lista. La entrega asigna un responsable con nombre y una fecha, para que la firma conserve el escritorio después de que Dipriva se retire. Una herramienta sin esa secuencia es una prueba. Una herramienta con esa secuencia es un sistema.
+Si nadie en su equipo quiere ese trabajo, vea primero lo que ya paga. Su página de citas, su sistema de teléfono o su lista de clientes pueden tener la misma función, desactivada.
 
 ## Siete pasos que ponen el escritorio a trabajar
 
@@ -166,6 +160,4 @@ La hoja de ruta de ejecución de 90 días que usa Dipriva empieza con diagnósti
 
 Esa lista es todo el escritorio en miniatura. No requiere un departamento nuevo, una contratación nueva, ni una factura SaaS por usuario. Requiere un servidor, un número de WhatsApp, un agente entrenado con precios reales, una lista con un aprobador con nombre, y un respaldo diario. Las firmas que completan esos siete pasos tienen un escritorio que poseen. Las firmas que los omiten tienen dos herramientas que solo pueden demostrar.
 
-Si usted quiere ese escritorio creado para su firma, empiece con [Dónde automatizar primero](/es/ia-automatizacion/). Esa página es el paso inicial para el trabajo de IA y automatización en Dipriva. Desde allí, usted puede [agendar una sesión de estrategia de 30 minutos](/es/agendar/) y traer el número de WhatsApp, los servicios y precios, y el punto donde las respuestas se detienen hoy. Dipriva auditará ese flujo, creará el escritorio y su automatización en el orden anterior, y le entregará un flujo con responsables y fechas. DeskcommCRM responde WhatsApp. AgentSDR corre la prospección. Dipriva crea el escritorio que hace que ambas funcionen cada día.
-
-Dipriva Consulting Group, 2435 Eastern Ave SE Suite 202, Grand Rapids, MI 49507
+Para saberlo, traiga una de esas herramientas a una [Revisión de Herramientas Digitales](/es/revision-de-herramientas/) gratuita. Usted comparte su pantalla durante 30 minutos y recibe la respuesta por escrito: funciona, está desactivada, está mal configurada, se cobra aparte o no puede hacerlo. Para elegir la primera tarea por su cuenta, califique las de su equipo con la hoja gratuita [Por dónde automatizar primero](/es/ia-automatizacion/).

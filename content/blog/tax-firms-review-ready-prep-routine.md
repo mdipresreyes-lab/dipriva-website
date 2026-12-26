@@ -1,10 +1,10 @@
 ---
 title: 'Tax firms do not need a bigger team. They need a review-ready prep routine'
 date: '2026-11-01'
-updated: '2026-11-01'
+updated: '2026-12-26'
 slug: tax-firms-review-ready-prep-routine
 seoTitle: 'Tax Firms: A Review-Ready Prep Routine'
-description: 'Tax firm review-ready prep routine for firms with 10 to 500 employees: source documents in, flagged items reviewed, and a signed return out for busy season.'
+description: 'A review-ready prep routine for tax firms, step by step: source documents in, flagged items reviewed, and a signed return out, before busy season starts.'
 cluster: 'AI and Automation'
 keyword: 'review-ready prep routine'
 author: 'Manuel Diprés'
@@ -12,7 +12,7 @@ published: true
 takeaways:
   - 'Black Ore for Small Firms, launched October 27, 2026, brings Tax Autopilot preparation to small and mid-sized tax practices, with each figure linked to its source and flagged items sent to a reviewer.'
   - 'A review-ready return is not a finished return. It is a return that can be checked, with a named reviewer, a flag queue, and a sign-off step that no automation step can skip.'
-  - 'Dipriva builds that prep routine for tax firms, with owners and dates, so busy season runs on a written routine instead of extra headcount.'
+  - 'A written prep routine, with an owner and a date on each step, lets busy season run on the routine instead of on extra headcount.'
 faq:
   - q: 'What is Black Ore for Small Firms?'
     a: 'It is a version of Black Ore Tax Autopilot built for small and mid-sized accounting practices, launched October 27, 2026, that takes in source documents, prepares the return, and delivers it review-ready inside Intuit ProConnect Tax or Lacerte.'
@@ -20,8 +20,8 @@ faq:
     a: 'No. Black Ore states that firm professionals remain the final authority on sign-off, and items needing attention are flagged for a person to review.'
   - q: 'What does per-return pricing change for a tax firm?'
     a: 'It removes the enterprise contract and the five-figure minimum from the buying decision, so a firm can test prep capacity return by return instead of committing to an enterprise deal before it has a routine.'
-  - q: 'How does Dipriva help a tax firm with prep?'
-    a: 'Dipriva audits the intake, review, and sign-off workflow, builds a written prep routine with a named owner for each step, and hands that routine back to the firm with dates for review.'
+  - q: 'Can someone check a tool we already pay for?'
+    a: 'Yes. In a free Tools Check, you share your screen for 30 minutes, Dipriva looks at one tool with you, and you get the answer in writing. It is not a tax, legal or security review.'
 sources:
   - url: 'https://www.globenewswire.com/news-release/2026/10/27/3389025/0/en/black-ore-unveils-robust-tax-automation-for-small-firms.html'
     publisher: 'GlobeNewswire'
@@ -43,7 +43,7 @@ sources:
     quote: 'Black Ore for Small Firms is also available natively for Intuit ProConnect Tax and Intuit Lacerte users.'
 ---
 
-A review-ready prep routine is the work that turns a new tax automation tool into busy season capacity. This post covers the Black Ore for Small Firms launch on October 27, 2026, what review-ready actually means, why the sign-off gate still matters, what per-return pricing changes, and the routine Dipriva builds for tax firms with 10 to 500 employees.
+A review-ready prep routine is the work that turns a new tax automation tool into busy season capacity. This post covers the Black Ore for Small Firms launch on October 27, 2026, what review-ready actually means, why the sign-off gate still matters, what per-return pricing changes, and the routine that ties it together.
 
 ## Black Ore brought big-firm prep to small firms
 
@@ -91,17 +91,13 @@ That change does not remove the price question. The October 27 announcement stat
 
 Per-return pricing also changes the staffing question in a useful way. Instead of asking whether to hire for busy season, the firm can ask a sharper question: how many returns can one reviewer sign per week, with traced figures and a cleared flag queue, and how many returns does the firm need to sign to meet its season target. That question has an answer the firm can plan around. Headcount is one answer to a capacity gap. A fixed intake order, a fixed flag rule, and a fixed sign-off gate are other answers, and they cost less than a hire that leaves after the season.
 
-## Dipriva builds the prep routine and handoff
+## Build the prep routine in this order
 
-This is the selling point, stated plainly: Dipriva can help a tax firm build a review-ready prep routine and use automation inside it. Black Ore supplies the preparation tool and the tax system integration. Dipriva supplies the audit, the routine, and the handoff, for firms with 10 to 500 employees, including tax practices heading into busy season.
+Start with what the firm already runs: the intake channels, the document types that arrive, the tax system in use, the review steps that happen today, and the points where returns stall. That list prevents the most common setup error: connecting a new prep tool to an intake process that already loses documents, and then maintaining a faster version of the same loss.
 
-The work starts with an audit of what the firm already runs. Dipriva lists the intake channels, the document types that arrive, the tax system in use, the review steps that happen today, and the points where returns stall. That audit prevents the most common setup error: connecting a new prep tool to an intake process that already loses documents, and then maintaining a faster version of the same loss.
+Then build the routine in order. First, intake and naming, because clean inputs decide everything downstream. Second, the missing-document chase, with a fixed date and a fixed owner, because a return cannot be reviewed before its documents are complete. Third, the flag queue and the review order, because reviewers need one queue, not five inboxes. Fourth, the sign-off gate, because no return leaves without a named signature. Fifth, the capacity plan, because you need to know how many returns your reviewers can sign per week before you promise a season target.
 
-Next, Dipriva sets up the routine in the order the firm will use it. First, intake and naming, because clean inputs decide everything downstream. Second, the missing-document chase, with a fixed date and a fixed owner, because a return cannot be reviewed before its documents are complete. Third, the flag queue and the review order, because reviewers need one queue, not five inboxes. Fourth, the sign-off gate, because no return leaves without a named signature. Fifth, the capacity plan, because the firm needs to know how many returns its reviewers can sign per week before it promises a season target.
-
-Dipriva work in this area sits inside its [AI and automation engagements](/services/ai-automation/). The engagement is not a tool sale. It is a setup and automation build, measured by whether returns arrive traceable, whether flags get cleared by an owner, whether sign-offs happen on time, and whether the routine keeps running after Dipriva leaves. Those are operational measures, and they are the measures the handoff document tracks.
-
-The 90-day execution roadmap Dipriva uses starts with diagnosis, then prioritization, then building, then handoff. Diagnosis finds where time leaks: intake triage, document chase, rekeying, review rework, and the late-season scramble to sign. Prioritization picks the routines that remove the largest leak first, not the routines that look most impressive in a demo. Building creates the routine, the template, and the check. Handoff gives the routine a named owner and a date, so the firm keeps it after Dipriva leaves. A tool without that sequence is a trial. A tool with that sequence is a system.
+Give each step a named owner and a date. A tool without that is a trial.
 
 ## Seven steps that make prep review-ready
 
@@ -115,6 +111,4 @@ The 90-day execution roadmap Dipriva uses starts with diagnosis, then prioritiza
 
 That list is the whole routine in miniature. It does not require a new department, a new hire, or a new stack of tools. It requires clean inputs, a traced return, a flag rule, a sign-off gate, and a written routine. Firms that complete those seven steps have a prep routine they can run. Firms that skip them have a prep tool they can demo.
 
-If you want that routine built for your firm, start with [Where to Automate First](/ai-automation/). That page is the lead step for AI and automation work at Dipriva. From there, you can [book a 30-minute strategy session](/schedule/) and bring the list of document types, the tax system you run, and the point where returns stall today. Dipriva will audit that workflow, build the prep routine and its automation in the order above, and hand you a routine with owners and dates. Black Ore built the preparation tool. Dipriva builds the routine that makes preparation review-ready every week of busy season.
-
-Dipriva Consulting Group, 2435 Eastern Ave SE Suite 202, Grand Rapids, MI 49507
+Before you add a tool, check the ones you already pay for. In a free [Tools Check](/tools-check/), you share your screen for 30 minutes and find out in writing if your intake portal or booking page is set up right. To pick the first job on your own, score your team's tasks with the free [Where to Automate First](/ai-automation/) worksheet.

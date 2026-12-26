@@ -1,12 +1,12 @@
 ---
 title: 'Un centro de Gemini, cuatro tareas: marca, finanzas, clientes y ficha'
 date: '2026-10-25'
-updated: '2026-10-25'
+updated: '2026-12-26'
 slug: centro-gemini-para-pequenas-empresas
 lang: 'es'
 translationOf: gemini-small-business-hub-setup
 seoTitle: 'Un centro de Gemini, cuatro tareas para su empresa'
-description: 'Configuración del centro de Gemini para pequeñas empresas de 10 a 500 empleados: marca, finanzas, clientes y ficha en un solo lugar, con una rutina clara.'
+description: 'Configuración del centro de Gemini para pequeñas empresas, paso a paso: marca, finanzas, clientes y ficha en un solo lugar, con una rutina clara.'
 cluster: 'AI and Automation'
 keyword: 'centro de Gemini para pequeñas empresas'
 author: 'Manuel Diprés'
@@ -14,7 +14,7 @@ published: true
 takeaways:
   - 'El centro de Gemini para pequeñas empresas reúne marca, finanzas, conocimiento del cliente y ficha del negocio en una sola página de Gemini, así usted deja de reconstruir el mismo trabajo en aplicaciones separadas.'
   - 'La configuración decide el resultado: aplicaciones conectadas, un estilo de marca guardado, un responsable con nombre y una revisión humana de los resultados financieros convierten el centro en una rutina, no en otra prueba.'
-  - 'Dipriva crea esa configuración y esa rutina de automatización, con responsables y fechas, y la entrega al equipo que la va a ejecutar cada semana.'
+  - 'La configuración decide si el centro dura: cada rutina necesita un responsable con nombre, una fuente contra la cual revisar, un paso de aprobación y una fecha.'
 faq:
   - q: '¿Qué es el centro de Gemini para pequeñas empresas?'
     a: 'Es una página de inicio para negocios dentro de la aplicación Gemini, anunciada por Google el 20 de octubre de 2026, donde usted puede crear su marca, analizar sus finanzas, entender a sus clientes y más, con conexiones a aplicaciones que ya usa.'
@@ -22,8 +22,8 @@ faq:
     a: 'No. Google presenta la edición Business de Gemini Enterprise, para agentes de inteligencia artificial y chat de Gemini con datos de su empresa, desde $21 por usuario al mes. El anuncio del centro del 20 de octubre no indica un precio separado para el centro y describe un lanzamiento para todos los usuarios de la aplicación Gemini.'
   - q: '¿Qué debe configurar primero una empresa en el centro?'
     a: 'Limpie la ficha del negocio y los activos de marca, conecte solo las aplicaciones que el equipo va a usar cada semana, guarde el estilo de marca una sola vez y defina el registro fuente que prevalece cuando un gráfico financiero y un libro contable no coinciden.'
-  - q: '¿Cómo ayuda Dipriva con el centro?'
-    a: 'Dipriva audita las aplicaciones y rutinas actuales, configura el centro y sus automatizaciones, capacita a los responsables con nombre y entrega una rutina escrita con responsables y fechas, para que el equipo pueda ejecutarla sin que Dipriva esté presente.'
+  - q: '¿Alguien puede revisar mi configuración?'
+    a: 'Sí. En una Revisión de Herramientas Digitales gratuita, usted comparte su pantalla durante 30 minutos, Dipriva ve una herramienta con usted y usted recibe la respuesta por escrito: funciona, está desactivada, está mal configurada, se cobra aparte o no puede hacerlo.'
 sources:
   - url: 'https://blog.google/innovation-and-ai/products/gemini-app/new-tools-small-business-owners/'
     publisher: 'Google'
@@ -53,7 +53,7 @@ sources:
     figures: ['$21']
 ---
 
-La configuración del centro de Gemini para pequeñas empresas convierte una nueva página de Google en una rutina que su equipo puede mantener. Este artículo explica lo que Google anunció el 20 de octubre de 2026, las cuatro tareas que el centro reúne, la diferencia de precio que usted debe revisar antes de comprar y la rutina de configuración y automatización que Dipriva crea para empresas de 10 a 500 empleados.
+La configuración del centro de Gemini para pequeñas empresas convierte una nueva página de Google en una rutina que su equipo puede mantener. Este artículo explica lo que Google anunció el 20 de octubre de 2026, las cuatro tareas que el centro reúne, la diferencia de precio que usted debe revisar antes de comprar y la rutina semanal que lo mantiene en marcha.
 
 ## Google creó un centro para el trabajo diario
 
@@ -79,7 +79,7 @@ La mayoría de las empresas no falla con la inteligencia artificial porque elige
 
 La configuración cambia ese patrón de una forma específica. La configuración nombra las aplicaciones que se conectan y las que quedan fuera. La configuración nombra a la persona responsable de cada rutina. La configuración nombra el registro fuente que prevalece cuando los registros no coinciden. La configuración nombra el paso de aprobación para resultados financieros, para clientes y para publicaciones. La configuración escribe esas decisiones en un lugar donde el equipo puede encontrarlas, con fechas de revisión. Esa rutina escrita es lo que convierte una página de inicio en operaciones.
 
-Dipriva crea la configuración en ese orden por una razón. La hoja de ruta de ejecución de 90 días que usa Dipriva empieza con diagnóstico, luego priorización, luego construcción y luego entrega. El diagnóstico encuentra dónde se pierde tiempo: revisión de correo, propuestas, seguimiento, informes y la prisa semanal para producir una vista financiera para el dueño. La priorización elige las rutinas que eliminan la mayor pérdida primero, no las rutinas que se ven más impresionantes en una demostración. La construcción crea la rutina, la plantilla y la revisión. La entrega asigna un responsable con nombre y una fecha, para que la empresa conserve la rutina después de que Dipriva se retire. Un centro sin esa secuencia es una prueba. Un centro con esa secuencia es un sistema.
+Ese orden importa. Busque primero dónde se pierde tiempo: revisión de correo, propuestas, seguimiento, informes y la prisa semanal para producir una vista financiera para el dueño. Elija las rutinas que eliminan la mayor pérdida, no las que se ven más impresionantes en una demostración. Cree la rutina, la plantilla y la revisión. Luego asigne un responsable con nombre y una fecha. Un centro sin esa secuencia es una prueba. Un centro con esa secuencia es un sistema.
 
 ## Un estilo de marca evita el trabajo repetido
 
@@ -93,23 +93,19 @@ Como ilustración, no como un resultado de cliente y no como una estadística: u
 
 Las finanzas son el área donde la velocidad sin revisión crea el mayor riesgo. Un gráfico puede ser claro, colorido y estar equivocado. Puede usar el mes equivocado, mezclar una vista de efectivo con una vista de devengo, incluir una exportación duplicada o dejar fuera una categoría que usted necesita ver. El dueño que comparte ese gráfico con un socio, un prestamista o un equipo no ahorró tiempo. El dueño creó una segunda conversación para corregir la primera.
 
-Dipriva establece una regla simple para los resultados financieros del centro: el registro fuente prevalece, siempre. Antes de que un gráfico financiero salga de la empresa, una persona con nombre revisa el período, el archivo fuente, el total y la categoría contra el registro en el que la empresa ya confía, ya sea que ese registro viva en Xero, Shopify o una hoja de cálculo que el dueño controla. Si el gráfico y el registro no coinciden, el registro prevalece, se corrige la instrucción o la fuente y el gráfico no sale. Esa revisión toma minutos y protege cada decisión posterior que use el gráfico.
+Establezca una regla simple para los resultados financieros del centro: el registro fuente prevalece, siempre. Antes de que un gráfico financiero salga de la empresa, una persona con nombre revisa el período, el archivo fuente, el total y la categoría contra el registro en el que la empresa ya confía, ya sea que ese registro viva en Xero, Shopify o una hoja de cálculo que el dueño controla. Si el gráfico y el registro no coinciden, el registro prevalece, se corrige la instrucción o la fuente y el gráfico no sale. Esa revisión toma minutos y protege cada decisión posterior que use el gráfico.
 
 Esa regla también establece un límite para la automatización. La automatización puede preparar el gráfico, organizar las entradas y redactar el resumen. La automatización no aprueba el gráfico, no cambia un registro financiero ni envía un estado financiero a un tercero sin un paso de aprobación humana. Usted conserva la decisión final sobre cambios financieros, para clientes y públicos. Ese límite no es falta de confianza en la herramienta. Es el control que hace que la herramienta sea segura para usar cada semana.
 
-## Dipriva crea la configuración y la rutina
+## Configúrelo en el orden en que lo va a usar
 
-Este es el punto de venta, dicho con claridad: Dipriva puede ayudar con la configuración y el uso de la automatización para el centro de Gemini. Google entrega el centro y las conexiones. Dipriva entrega la auditoría, la configuración, las rutinas de automatización y la entrega, para empresas de 10 a 500 empleados, incluidas empresas de techado, agencias de seguros, prácticas de impuestos y empresas de servicios profesionales.
+Empiece por lo que la empresa ya usa: las aplicaciones en uso, las que se pagan pero no se usan, los activos de marca que existen, las fuentes financieras que existen y las rutinas que ya ocurren cada semana, aunque ocurran de forma informal. Esa lista evita el error más común de configuración: conectar todo lo que el centro permite y luego mantener conexiones que nadie usa. Un conjunto más pequeño de conexiones, usado cada semana, supera a un conjunto más grande que nadie mantiene.
 
-El trabajo empieza con una auditoría de lo que la empresa ya usa. Dipriva enumera las aplicaciones en uso, las aplicaciones que se pagan pero no se usan, los activos de marca que existen, las fuentes financieras que existen y las rutinas que ya ocurren cada semana, aunque ocurran de forma informal. Esa auditoría evita el error más común de configuración: conectar todo lo que el centro permite y luego mantener conexiones que nadie usa. Un conjunto más pequeño de conexiones, usado cada semana, supera a un conjunto más grande que nadie mantiene.
+Después, configure el centro en este orden. Primero, la ficha del negocio y el estilo de marca, porque los compradores los ven primero. Segundo, la fuente financiera y la revisión humana, porque las decisiones de dinero necesitan un registro confiable. Tercero, la rutina de conocimiento del cliente, porque en el trabajo con clientes la velocidad de seguimiento importa. Cuarto, las rutinas que se repiten cada semana. Cada una recibe un responsable con nombre, una fuente, un paso de aprobación y una fecha.
 
-Luego, Dipriva configura el centro en el orden en que la empresa lo va a usar. Primero, la ficha del negocio y el estilo de marca, porque los compradores los ven primero. Segundo, la fuente financiera y la revisión humana, porque las decisiones de dinero necesitan un registro confiable. Tercero, la rutina de conocimiento del cliente, porque en el trabajo con clientes la velocidad de seguimiento importa. Cuarto, las rutinas de automatización que se repiten cada semana: una rutina de activos de marca, una rutina semanal de gráficos financieros, una rutina de resumen de conocimiento del cliente y una rutina de revisión de la ficha. Cada rutina recibe un responsable con nombre, una fuente, un paso de aprobación y una fecha.
+Vea el precio solo después de esa lista, porque la distinción importa. Google presenta Google Workspace, con ediciones para negocios de Gmail, Meet, Drive, Docs y más, con funciones premium de inteligencia artificial, desde $14 por usuario al mes. Google presenta la edición Business de Gemini Enterprise, para agentes de inteligencia artificial y chat de Gemini con datos de su empresa en Workspace, Microsoft 365 y más, desde $21 por usuario al mes. El anuncio del centro en sí no indica un precio separado para el centro. Elija el nivel que corresponde a la rutina que realmente va a ejecutar, en lugar de comprar agentes antes de tener una rutina para ellos. La frase desde significa que el precio final por puesto puede variar según la edición y el plazo, así que la empresa debe revisar las condiciones actuales antes de comprar.
 
-El precio entra en la configuración solo después de esa auditoría, y la distinción importa. Google presenta Google Workspace, con ediciones para negocios de Gmail, Meet, Drive, Docs y más, con funciones premium de inteligencia artificial, desde $14 por usuario al mes. Google presenta la edición Business de Gemini Enterprise, para agentes de inteligencia artificial y chat de Gemini con datos de su empresa en Workspace, Microsoft 365 y más, desde $21 por usuario al mes. El anuncio del centro en sí no indica un precio separado para el centro. Dipriva ayuda a la empresa a elegir el nivel que corresponde a la rutina que realmente va a ejecutar, en lugar de comprar agentes antes de que la empresa tenga una rutina para ellos. La frase desde significa que el precio final por puesto puede variar según la edición y el plazo, así que la empresa debe revisar las condiciones actuales antes de comprar.
-
-Esa disciplina de precio es parte del servicio. Una empresa que compra el nivel de agentes sin una rutina paga por capacidad que no usa. Una empresa que se queda en el centro y en Workspace sin una rutina de automatización sigue haciendo el mismo trabajo manual en un lugar nuevo. Dipriva cierra esa brecha al crear la rutina primero y luego ajustar el nivel a la rutina, con responsables y fechas de revisión. La empresa recibe automatización que usa, no automatización que solo posee.
-
-El trabajo de Dipriva en esta área forma parte de sus [proyectos de IA y automatización](/es/servicios/ia-y-automatizacion/). El proyecto no es una venta de herramientas. Es una construcción de configuración y automatización, medida por si las rutinas siguen en marcha después de que Dipriva se retire, si la marca se mantiene consistente, si los gráficos financieros se pueden rastrear hasta una fuente y si la ficha se mantiene actualizada. Esas son medidas operativas, y son las medidas que el documento de entrega registra.
+Una empresa que compra el nivel de agentes sin una rutina paga por capacidad que no usa. Una empresa que se queda en el centro sin una rutina sigue haciendo el mismo trabajo manual en un lugar nuevo. Cree la rutina primero y luego ajuste el nivel a la rutina.
 
 ## Siete pasos para convertir el centro en rutina
 
@@ -123,4 +119,4 @@ El trabajo de Dipriva en esta área forma parte de sus [proyectos de IA y automa
 
 Esa lista es toda la configuración en miniatura. No requiere un departamento nuevo, una contratación nueva ni un conjunto nuevo de herramientas. Requiere entradas limpias, un estilo guardado, una fuente financiera confiable, una revisión humana y una rutina escrita. Las empresas que completan esos siete pasos tienen un centro que pueden ejecutar. Las empresas que los omiten tienen un centro que solo pueden demostrar.
 
-Si usted quiere esa configuración creada para su empresa, empiece con [Dónde automatizar primero](/es/ia-automatizacion/). Esa página es el paso inicial para el trabajo de IA y automatización en Dipriva. Desde allí, usted puede [agendar una sesión de estrategia de 30 minutos](/es/agendar/) y traer la lista de aplicaciones que su empresa usa hoy. Dipriva auditará esa lista, configurará el centro y sus automatizaciones en el orden anterior y le entregará una rutina con responsables y fechas. Google creó el centro. Dipriva crea la configuración que hace que el centro funcione cada semana.
+Si quiere que alguien lo vea con usted, agende una [Revisión de Herramientas Digitales](/es/revision-de-herramientas/) gratuita. Usted abre el centro o una aplicación que ya paga, comparte su pantalla durante 30 minutos y recibe la respuesta por escrito. Para elegir la primera tarea por su cuenta, califique las de su equipo con la hoja gratuita [Por dónde automatizar primero](/es/ia-automatizacion/).

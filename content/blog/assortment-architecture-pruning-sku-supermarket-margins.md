@@ -1,21 +1,21 @@
 ---
 title: 'Assortment Architecture: Pruning SKU Proliferation to Defend Regional Supermarket Operating Margins'
 date: '2026-09-08'
-updated: '2026-10-13'
+updated: '2026-12-26'
 slug: assortment-architecture-pruning-sku-supermarket-margins
 seoTitle: 'Assortment Architecture for Regional Grocers'
-description: 'Assortment architecture for regional grocers and food retailers with 10 to 500 employees: how SKU pruning protects thin margins, plus a 30-day test.'
+description: 'Assortment architecture for regional grocers and food retailers: how SKU pruning protects thin margins, plus a 30-day test you can run in one category.'
 cluster: 'Corporate Strategy'
 keyword: 'assortment architecture'
 author: 'Manuel Diprés'
 published: true
 takeaways:
-  - 'Assortment architecture is the set of rules that decide which products earn shelf space, and for grocers and food retailers with 10 to 500 employees it is a margin decision, not a merchandising preference.'
+  - 'Assortment architecture is the set of rules that decide which products earn shelf space, and for grocers and food retailers it is a margin decision, not a merchandising preference.'
   - 'FMI reports food retail profit margins of 2.1 percent in 2025, so every slow-turning SKU that ties up shelf space, store labor and working capital weighs on a thin margin.'
   - 'A 30-day quarantine of the bottom SKUs in one center-store category lets a grocer test pruning against its own sales, margin dollars and labor hours before changing the wider assortment.'
 faq:
   - q: 'What is assortment architecture?'
-    a: 'It is the set of rules that decide which products earn shelf space. Dipriva applies three: every SKU must justify its footprint with gross margin return on inventory investment, duplicate items consolidate into a good-better-best structure, and shelf space follows real consumer velocity rather than manufacturer promotional pressure.'
+    a: 'It is the set of rules that decide which products earn shelf space. Three rules cover it: every SKU must justify its footprint with gross margin return on inventory investment, duplicate items consolidate into a good-better-best structure, and shelf space follows real consumer velocity rather than manufacturer promotional pressure.'
   - q: 'Why does SKU pruning matter for regional grocers?'
     a: 'Margins are thin: FMI reports food retail profit margins of 2.1 percent in 2025. Each slow-turning SKU takes a pallet position, store labor, working capital and a shelf facing that a faster item could use, and a vendor slotting check pays for the facing but not for the handling behind it.'
   - q: 'How can a grocer test SKU pruning with low risk?'
@@ -96,7 +96,7 @@ illustrative:
   - 'One-In, Two-Out'
 ---
 
-Assortment architecture decides which products earn shelf space, and for regional grocers and food retailers with 10 to 500 employees it decides whether SKU pruning protects a thin operating margin or SKU bloat erodes it. This post covers what industry research says about grocery margins, how the Variety Trap forms, the Discipline of Subtraction, and a one-category test you can run this week.
+Assortment architecture decides which products earn shelf space, and for regional grocers and food retailers it decides whether SKU pruning protects a thin operating margin or SKU bloat erodes it. This post covers what industry research says about grocery margins, how the Variety Trap forms, the Discipline of Subtraction, and a one-category test you can run this week.
 
 ## Why SKU bloat squeezes regional grocery margins
 
@@ -116,7 +116,7 @@ This challenge is acute across West Michigan. The market covering Grand Rapids, 
 
 Meijer, headquartered in Walker, Michigan, runs supercenters that sell groceries alongside general merchandise. In Byron Center, SpartanNash, acquired by C&S Wholesale Grocers in September 2025, supplies independent grocers and operates retail banners including Family Fare, D&W Fresh Market, Forest Hills Foods, and VG's. National hard discounters like Aldi, warehouse clubs like Costco and Sam's Club, and specialty grocers like Trader Joe's compete for the same households.
 
-For regional supermarket operators and multi-store independents with 10 to 500 employees, the position is hard. Unlike national discount giants, they cannot win a pure price war on commodity dry goods. Unlike specialty gourmet boutiques, they must keep full-basket credibility for local families.
+For regional supermarket operators and multi-store independents, the position is hard. Unlike national discount giants, they cannot win a pure price war on commodity dry goods. Unlike specialty gourmet boutiques, they must keep full-basket credibility for local families.
 
 Caught between these forces, West Michigan grocery leadership teams fall into the Variety Trap. To defend market share against Meijer and Walmart, category managers surrender shelf space to vendor-driven product proliferation. In an illustrative example, a single aisle in a 55,000-square-foot store displays forty-two variations of olive oil, eighteen package sizes of the same cereal brand, and dozens of slow-turning national brand line extensions. These numbers are an illustration, not client data and not a statistic.
 
@@ -126,17 +126,11 @@ Because shelf space is fragmented across too many secondary items, the store's t
 
 FMI reports food retail profit margins of 2.1 percent in 2025. At that margin, uninspected SKU bloat threatens the business. Regional grocery owners and executives cannot afford to subsidize vendor line extensions that dilute customer clarity and drain store labor. Corporate strategy must restore disciplined assortment architecture and protect supermarket operating margins.
 
-## How strategy, operations and automation fix assortment
+## Three jobs fix an assortment
 
-Restructuring grocery profitability takes three of Dipriva's service lines working together: [Corporate Strategy](/services/corporate-strategy/), [Startup Operations](/services/startup-operations/), and [AI and Automation](/services/ai-automation/).
+The first job is a decision: which items earn their space once you count the cost to stock, move and lose them. The second is the store: a pruned category stays pruned only when orders, backroom counts and planograms follow the same list. The third is the tools: a point-of-sale system that already tracks sell-through can flag slow items and low stock without another report.
 
-Within Corporate Strategy, Dipriva establishes the portfolio governance required to defend supermarket operating margins. We work directly with grocery owners, executive teams, and merchandising leaders to align merchandising investments with true unit economics. Corporate strategy shifts the organization from gross-margin percentage vanity to net-margin cash flow reality. Many grocers carry slow-turning items because food manufacturers offer slotting allowances, promotional rebates, and joint marketing funds. Dipriva runs total-cost-to-serve audits that show whether those vendor allowances cover the distribution handling costs, store restocking labor, and unsold inventory write-offs the items create. Strategy sets the non-negotiable criteria for shelf space allocation, so merchandisers can reject unprofitable manufacturer line extensions and prioritize high-velocity core categories.
-
-Within Startup Operations, Dipriva builds the standardized operating procedures that turn assortment decisions into store-level execution. Pruning a product category at headquarters accomplishes nothing if store managers order shadow inventory or stockrooms stay disorganized. We build store operating playbooks: standardized backroom visual inventory management, planogram compliance audits, and closed-loop restocking cadences. Startup operations provides the execution scaffolding that reduces labor friction on the retail floor. By standardizing store workflows and removing administrative clutter, we let staff replenish shelves faster and spend more hours with customers in perimeter fresh departments. If assortment decisions still run through one executive's approval, the free [90-Day Operating Roadmap](/startup/) is a one-page plan that gives each piece of that work an owner and a finish date.
-
-Within AI and Automation, Dipriva builds operational infrastructure that automates assortment calibration and inventory replenishment. We replace subjective merchant intuition with demand sensing that models item elasticity, basket affinity, and cannibalization risk. Automated data pipelines connect store-level point-of-sale data to warehouse management systems and adjust order quantities to real-time sell-through velocity rather than static historical averages. We also build shelf-monitoring workflows and exception-based replenishment alerts that flag out-of-stock risk on top-velocity items before shelves run empty. Automation removes the manual guesswork behind inventory distortion, so store assortments reflect verified local demand. The free [Where to Automate First worksheet](/ai-automation/) scores the tasks your team repeats, such as reorder checks and shelf audits, so you pick the first one to automate.
-
-When corporate strategy sets the category mandate, startup operations enforces store execution, and AI and automation optimizes inventory velocity, retail friction falls. The supermarket runs as a leaner fulfillment engine.
+That last one is worth checking first, because you already pay for it. A free [Tools Check](/tools-check/) looks at one tool with you for 30 minutes and puts the answer in writing. If you'd rather start with your team's tasks, score them with the free [Where to Automate First](/ai-automation/) worksheet.
 
 ## The Discipline of Subtraction in the supermarket
 
@@ -185,7 +179,7 @@ A supermarket is a high-velocity fulfillment pipeline, not a warehouse showroom 
 
 ## Four moves to defend grocery operating margins
 
-Owners, executives, and category leaders at regional grocers and food retailers with 10 to 500 employees can remove assortment friction and defend operating margins by making four strategic moves:
+Owners, executives, and category leaders at regional grocers and food retailers can remove assortment friction and defend operating margins by making four strategic moves:
 
 1. Mandate a One-In, Two-Out policy for new center-store SKUs: Halt the unchecked accumulation of product by setting a catalog gatekeeping rule. Before a category manager adds a single new manufacturer SKU to store planograms, they must identify and permanently delist two existing SKUs in the same subcategory. The two delisted items must show lower historical sales velocity and gross margin contribution than the category average. This rule forces category managers to weigh real trade-offs, prevents catalog creep, and keeps clearing dead inventory off store shelves.
 
