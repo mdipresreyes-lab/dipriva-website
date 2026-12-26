@@ -135,6 +135,7 @@ export const copy = {
       operatedBy: 'Dipriva Consulting Group is operated by',
       analytics: 'Analytics preferences',
       accessibility: 'Accessibility',
+      terms: 'Terms',
     },
     lea: {
       open: 'Chat with Lea',
@@ -279,6 +280,7 @@ export const copy = {
       operatedBy: 'Dipriva Consulting Group es operada por',
       analytics: 'Preferencias de analítica',
       accessibility: 'Accesibilidad',
+      terms: 'Condiciones',
     },
     lea: {
       open: 'Conversa con Lea',

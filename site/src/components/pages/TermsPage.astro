@@ -1,0 +1,105 @@
+---
+/**
+ * Terms for booking: the page behind "Terms and Conditions" on both Microsoft Bookings pages, which
+ * showed the homepage there until this page existed. Plain statements of how the free Tools Check
+ * and the workshop list already work. Paid work never runs on this page: it has its own signed
+ * agreement. Change the words and `updated` together, in both languages, and only with Manuel.
+ */
+import Base from '../../layouts/Base.astro';
+import PageHero from '../parts/PageHero.astro';
+import type { Lang } from '../../lib/copy';
+import { ADDRESS, CONTACT_EMAIL, LEGAL_NAME, breadcrumbs, paths, webPage } from '../../lib/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const address = `${ADDRESS.street}, ${ADDRESS.city}, ${ADDRESS.region} ${ADDRESS.postalCode}`;
+
+const text = {
+  en: {
+    meta: {
+      title: 'Terms for Booking | Dipriva Consulting Group',
+      description:
+        'The terms for the free Tools Check and the Owner Workshop list: what they cover, what they don’t, and how to move or cancel a time.',
+    },
+    crumb: 'Terms',
+    updated: 'Last updated December 26, 2026',
+    h1: ['What you agree to ', 'when you book.'],
+    sub: 'These terms cover the free Tools Check and the Owner Workshop list. Paid work always has its own written agreement, signed before we start.',
+    items: [
+      { title: 'The Tools Check is free.', body: 'It’s one tool, 30 minutes, online. Booking it doesn’t commit you to anything else.' },
+      {
+        title: 'The answer covers one tool on one day.',
+        body: 'It covers the tool you show us, on the day you show it. It is not a security, legal or compliance review, and we don’t promise a business result.',
+      },
+      {
+        title: 'Your accounts stay yours.',
+        body: 'You sign in and share your screen. We never need your password. Close anything private before you share.',
+      },
+      { title: 'You can move it or cancel it.', body: 'Reply to your booking email or write to us, and we’ll take care of it. If we have to move your time, we’ll write to you.' },
+      { title: 'The workshop list is only a list.', body: 'Joining it is free and holds no seat. We write to you once, when the date and city are set, and you decide then.' },
+    ],
+    privacy: { before: 'What we do with your details is in our ', link: 'privacy policy', after: '.' },
+    who: `Dipriva Consulting Group is operated by ${LEGAL_NAME}, ${address}. Questions go to `,
+  },
+  es: {
+    meta: {
+      title: 'Condiciones para agendar | Dipriva Consulting Group',
+      description:
+        'Las condiciones de la Revisión de Herramientas Digitales gratuita y de la lista del taller: qué cubren, qué no cubren y cómo cambiar o cancelar tu cita.',
+    },
+    crumb: 'Condiciones',
+    updated: 'Última actualización: 26 de diciembre de 2026',
+    h1: ['Lo que aceptas ', 'al agendar.'],
+    sub: 'Estas condiciones cubren la Revisión de Herramientas Digitales gratuita y la lista del Taller para Dueños de Negocio. Todo trabajo pagado lleva su propio acuerdo por escrito, firmado antes de empezar.',
+    items: [
+      { title: 'La revisión es gratuita.', body: 'Es una herramienta, 30 minutos, en línea. Agendarla no te compromete a nada más.' },
+      {
+        title: 'La respuesta cubre una herramienta en un día.',
+        body: 'Cubre la herramienta que nos muestras, el día en que la muestras. No es una revisión de seguridad, legal ni de cumplimiento, y no prometemos un resultado de negocio.',
+      },
+      {
+        title: 'Tus cuentas siguen siendo tuyas.',
+        body: 'Tú inicias sesión y compartes tu pantalla. Nunca necesitamos tu contraseña. Cierra lo que sea privado antes de compartir.',
+      },
+      { title: 'Puedes cambiar o cancelar tu cita.', body: 'Responde al correo de tu cita o escríbenos, y nosotros lo resolvemos. Si tenemos que mover tu hora, te escribimos.' },
+      { title: 'La lista del taller es solo una lista.', body: 'Es gratis y no aparta un lugar. Te escribimos una sola vez, cuando haya fecha y ciudad, y ahí decides.' },
+    ],
+    privacy: { before: 'Lo que hacemos con tus datos está en nuestra ', link: 'política de privacidad', after: '.' },
+    who: `Dipriva Consulting Group es operada por ${LEGAL_NAME}, ${address}. Si tienes preguntas, escribe a `,
+  },
+} as const;
+
+const { lang } = Astro.props;
+const s = text[lang];
+const path = paths.terms[lang];
+const schema = [webPage(path, s.meta, lang), breadcrumbs(lang, [{ label: s.crumb, path }])];
+const linkClass = 'font-semibold text-ink underline underline-offset-4 hover:no-underline';
+---
+
+<Base lang={lang} title={s.meta.title} description={s.meta.description} alternate={paths.terms} schema={schema}>
+  <PageHero lang={lang} id="terms-title" crumbs={[{ label: s.crumb }]} line={s.updated} h1={s.h1} sub={s.sub} />
+
+  <div class="container-x py-14 lg:py-20">
+    <ol class="max-w-[820px] border-b border-line">
+      {
+        s.items.map((item, i) => (
+          <li class="grid gap-x-8 gap-y-2 border-t border-line py-6 sm:grid-cols-[2.5rem_1fr]">
+            <span class="font-display text-[1.4rem] leading-tight font-semibold" aria-hidden="true">{i + 1}</span>
+            <div>
+              <h2 class="font-display text-[1.4rem] leading-tight font-semibold">{item.title}</h2>
+              <p class="mt-2 max-w-[62ch] leading-relaxed text-muted">{item.body}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+    <p class="mt-8 max-w-[68ch] leading-relaxed text-muted">
+      {s.privacy.before}<a href={paths.privacy[lang]} class={linkClass}>{s.privacy.link}</a>{s.privacy.after}
+    </p>
+    <p class="mt-4 max-w-[68ch] leading-relaxed text-muted">
+      {s.who}<a href={`mailto:${CONTACT_EMAIL}`} class={linkClass}>{CONTACT_EMAIL}</a>.
+    </p>
+  </div>
+</Base>
