@@ -2,6 +2,7 @@
  * Site-wide behavior. Every feature is an enhancement: the page is complete and
  * readable before this runs, and nothing here blocks first paint.
  */
+import { languageOf } from './chat-language';
 import { linkParts, type ChatLink } from './chat-links';
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -98,6 +99,7 @@ const bubble = (content: string, mine: boolean) => {
   p.className = mine
     ? 'ml-auto max-w-[85%] wrap-anywhere whitespace-pre-wrap rounded-2xl rounded-tr-sm bg-brand px-4 py-3 text-sm leading-relaxed text-on-brand'
     : 'max-w-[85%] wrap-anywhere whitespace-pre-wrap rounded-2xl rounded-tl-sm bg-surface px-4 py-3 text-sm leading-relaxed';
+  p.lang = languageOf(content, document.documentElement.lang);
   if (mine) p.textContent = content;
   else p.append(...linkParts(content, calendars).map((part) => (typeof part === 'string' ? part : chatLink(part))));
   log?.append(p);

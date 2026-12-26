@@ -8,6 +8,7 @@ import type { Lang } from '../../lib/copy';
 import { CONTACT_EMAIL, IS_PRODUCTION, paths } from '../../lib/site';
 import { TURNSTILE_SITE_KEY, WORKSHOP_ENDPOINT, leadForm } from '../../lib/magnets';
 import { workshop } from '../../lib/workshop';
+import Field from '../parts/Field.astro';
 
 interface Props {
   lang: Lang;
@@ -23,6 +24,7 @@ const messages = JSON.stringify({
   failed: `${f.failed} ${CONTACT_EMAIL}.`,
   sending: f.sending,
   submit: f.submit,
+  fix: f.fix,
 });
 ---
 
@@ -39,19 +41,10 @@ const messages = JSON.stringify({
 
   <form novalidate class="js-only space-y-4" aria-labelledby="list-title">
     <div class="grid gap-4 sm:grid-cols-2">
-      <label class="block space-y-1.5">
-        <span class="text-sm font-medium">{f.name}</span>
-        <input type="text" name="name" autocomplete="name" required maxlength="100" class="field" />
-      </label>
-      <label class="block space-y-1.5">
-        <span class="text-sm font-medium">{f.city}</span>
-        <input type="text" name="city" autocomplete="address-level2" required maxlength={leadForm.workshop.cityMaxChars} class="field" />
-      </label>
+      <Field form="workshop" name="name" label={f.name} autocomplete="name" maxlength={100} />
+      <Field form="workshop" name="city" label={f.city} autocomplete="address-level2" maxlength={leadForm.workshop.cityMaxChars} />
     </div>
-    <label class="block space-y-1.5">
-      <span class="text-sm font-medium">{f.email}</span>
-      <input type="email" name="email" autocomplete="email" required maxlength="320" class="field" />
-    </label>
+    <Field form="workshop" name="email" label={f.email} type="email" autocomplete="email" maxlength={320} />
     <label class="block space-y-1.5">
       <span class="text-sm font-medium">{f.tool}</span>
       <input type="text" name="tool" maxlength={leadForm.workshop.toolMaxChars} placeholder={f.toolHint} class="field" />

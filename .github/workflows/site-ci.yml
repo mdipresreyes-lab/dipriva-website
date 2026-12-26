@@ -32,3 +32,6 @@ jobs:
         run: npm run build
       - name: Build (production) with brand gate
         run: npm run build:production
+      # Every page, in the Chrome that comes with the runner. A page with a problem cannot merge.
+      - name: Accessibility test
+        run: npm run check:a11y

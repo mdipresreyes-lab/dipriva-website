@@ -7,6 +7,10 @@
  * with first paint; pauses offscreen and in background tabs; caps pixel density;
  * draws one static frame for reduced motion or data saver.
  *
+ * Motion that starts by itself has to stop within five seconds or come with a pause button
+ * (WCAG 2.2.2, Level A). The field runs for four, slows down and rests. After that it moves only
+ * while the visitor moves the pointer over it or scrolls, and rests again a moment later.
+ *
  * Phones and touch screens (narrow viewport or coarse pointer) get a lighter field: fewer lines,
  * pixel density 1, one still frame drawn in small time slices (no long task), and the live
  * animation waits for the first touch, scroll or key press. Lighthouse mobile measured 470 ms of
@@ -32,6 +36,11 @@ export function mountFlowField(canvas: HTMLCanvasElement, scrollHost: HTMLElemen
   let stroke = '';
   let running = false;
   let visible = true;
+  const OPENING_MS = 4200;
+  const NUDGE_MS = 1400;
+  const SLOWDOWN_MS = 900;
+  let restAt = 0;
+  let pace = 1; // 1 is full speed; it falls to 0 over the last SLOWDOWN_MS
   let raf = 0;
   let pointerX = -1e6;
   let pointerY = -1e6;
@@ -78,18 +87,18 @@ export function mountFlowField(canvas: HTMLCanvasElement, scrollHost: HTMLElemen
   const step = () => {
     const breathing = 0.12 + 0.22 * (0.5 + 0.5 * Math.sin(t * 0.18));
     const target = Math.max(breathing, 0.1 + 0.9 * scrollProgress());
-    order += (target - order) * 0.05;
-    t += 0.0045;
+    order += (target - order) * 0.05 * pace;
+    t += 0.0045 * pace;
 
     ctx.globalCompositeOperation = 'destination-out';
-    ctx.fillStyle = 'rgba(0, 0, 0, 0.07)';
+    ctx.fillStyle = `rgba(0, 0, 0, ${0.07 * pace})`;
     ctx.fillRect(0, 0, w, h);
     ctx.globalCompositeOperation = 'source-over';
 
     ctx.strokeStyle = stroke;
     ctx.lineWidth = 1.15 * dpr;
     ctx.beginPath();
-    const speed = (1.05 + order * 0.95) * dpr;
+    const speed = (1.05 + order * 0.95) * dpr * pace;
     const radius = 170 * dpr;
     const r2 = radius * radius;
     for (let i = 0; i < count; i++) {
@@ -115,12 +124,18 @@ export function mountFlowField(canvas: HTMLCanvasElement, scrollHost: HTMLElemen
 
   const loop = () => {
     if (!running) return;
+    const left = restAt - performance.now();
+    if (left <= 0) {
+      pause();
+      return;
+    }
+    pace = Math.min(1, left / SLOWDOWN_MS);
     step();
     raf = requestAnimationFrame(loop);
   };
 
   const play = () => {
-    if (running || !visible || document.hidden) return;
+    if (running || !visible || document.hidden || performance.now() >= restAt) return;
     running = true;
     raf = requestAnimationFrame(loop);
   };
@@ -130,12 +145,19 @@ export function mountFlowField(canvas: HTMLCanvasElement, scrollHost: HTMLElemen
     cancelAnimationFrame(raf);
   };
 
+  /** Moves the field for this long, then lets it rest. */
+  const moveFor = (ms: number) => {
+    restAt = Math.max(restAt, performance.now() + ms);
+    play();
+  };
+
   // The still frame is built from many steps. Drawing them in one go is a single long task, so they are
   // drawn a few at a time and the main thread stays free between slices.
   let staticRun = 0;
   let live = false;
   const drawStatic = (steps = lite ? 90 : 160) => {
     const run = ++staticRun;
+    pace = 1;
     order = 0.92;
     let n = 0;
     const slice = () => {
@@ -155,7 +177,7 @@ export function mountFlowField(canvas: HTMLCanvasElement, scrollHost: HTMLElemen
       return;
     }
 
-    const goLive = () => {
+    const goLive = (ms: number) => {
       live = true;
       staticRun += 1; // stop a still frame that is still being drawn
       new IntersectionObserver(
@@ -174,24 +196,26 @@ export function mountFlowField(canvas: HTMLCanvasElement, scrollHost: HTMLElemen
           const rect = canvas.getBoundingClientRect();
           pointerX = (event.clientX - rect.left) * dpr;
           pointerY = (event.clientY - rect.top) * dpr;
+          moveFor(NUDGE_MS);
         });
         scrollHost.addEventListener('pointerleave', () => {
           pointerX = -1e6;
           pointerY = -1e6;
         });
       }
-      play();
+      window.addEventListener('scroll', () => visible && moveFor(NUDGE_MS), { passive: true });
+      moveFor(ms);
     };
 
     if (!lite) {
-      goLive();
+      goLive(OPENING_MS);
       return;
     }
     // Phones: a still frame now, the live field after the first sign of use.
     drawStatic();
     const wake = () => {
       for (const type of ['pointerdown', 'touchstart', 'scroll', 'keydown']) window.removeEventListener(type, wake);
-      goLive();
+      goLive(NUDGE_MS);
     };
     for (const type of ['pointerdown', 'touchstart', 'scroll', 'keydown']) window.addEventListener(type, wake, { passive: true, once: true });
   };
@@ -202,8 +226,9 @@ export function mountFlowField(canvas: HTMLCanvasElement, scrollHost: HTMLElemen
     resizeTimer = window.setTimeout(() => {
       if (!canvas.classList.contains('is-live')) return;
       resize();
-      // Resizing clears the canvas: redraw the still frame unless the live loop will repaint it.
+      // Resizing clears the canvas: redraw the still frame, or let the live field draw itself again.
       if (reduce || saveData || !live) drawStatic();
+      else moveFor(NUDGE_MS);
     }, 160);
   }).observe(canvas);
 
@@ -211,6 +236,7 @@ export function mountFlowField(canvas: HTMLCanvasElement, scrollHost: HTMLElemen
     readColor();
     ctx.clearRect(0, 0, w, h);
     if (reduce || saveData || (lite && !live && canvas.classList.contains('is-live'))) drawStatic();
+    else if (live) moveFor(NUDGE_MS);
   }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
   const idle = (cb: () => void) =>

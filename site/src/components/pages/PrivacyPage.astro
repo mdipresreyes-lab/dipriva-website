@@ -48,7 +48,7 @@ const schema = [
     <header class="relative overflow-hidden border-b border-line">
       <div class="grid-paper grid-fade pointer-events-none absolute inset-0" aria-hidden="true"></div>
       <div class="container-x relative pt-12 pb-14 lg:pt-16 lg:pb-16">
-        <nav aria-label="Breadcrumb" class="text-sm text-muted">
+        <nav aria-label={lang === 'es' ? 'Ruta de navegación' : 'Breadcrumb'} class="text-sm text-muted">
           <ol class="flex flex-wrap items-center gap-2">
             <li><a href={homePath(lang)} class="hover:text-ink">{p.home}</a></li>
             <li aria-hidden="true">/</li>

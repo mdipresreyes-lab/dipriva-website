@@ -162,6 +162,7 @@ if (redirects) {
     ['/startup', 301, '/startup/'],
     ['/ai-automation', 301, '/ai-automation/'],
     ['/schedule', 301, '/schedule/'],
+    ['/calendar', 301, '/schedule/'],
     ['/privacy', 301, '/privacy/'],
     ['/tools-check', 301, '/tools-check/'],
     ['/about/manuel-dipres', 301, '/about/'],

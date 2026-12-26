@@ -12,6 +12,8 @@
   --muted: #4e5d74;
   --line: rgb(47 64 89 / 0.14);
   --line-strong: rgb(47 64 89 / 0.32);
+  /* The edge of a box people type in. It has to stand out 3 to 1 from the page (WCAG 1.4.11). */
+  --field-line: rgb(47 64 89 / 0.64);
   --grid: rgb(47 64 89 / 0.065);
   --brand: #2f4059;
   --on-brand: #f5f5dc;
@@ -33,6 +35,7 @@
   --muted: #a7b0be;
   --line: rgb(245 245 220 / 0.12);
   --line-strong: rgb(245 245 220 / 0.28);
+  --field-line: rgb(245 245 220 / 0.46);
   --grid: rgb(245 245 220 / 0.045);
   --brand: #f5f5dc;
   --on-brand: #1a2433;
@@ -399,7 +402,7 @@
   }
   .field {
     width: 100%;
-    border: 1px solid var(--line-strong);
+    border: 1px solid var(--field-line);
     border-radius: 12px;
     background: var(--paper);
     color: var(--ink);
@@ -411,16 +414,28 @@
     outline-offset: 1px;
     border-color: transparent;
   }
+  .field::placeholder,
+  #lea-input::placeholder {
+    color: var(--muted);
+    opacity: 1;
+  }
   .form-error {
     font-size: 0.9rem;
     font-weight: 600;
     color: #9b2c2c;
+  }
+  .field[aria-invalid="true"] {
+    border: 2px solid #9b2c2c;
+    padding: 11px 13px;
   }
   .form-error:empty {
     display: none;
   }
   [data-theme="dark"] .form-error {
     color: #f4a7a7;
+  }
+  [data-theme="dark"] .field[aria-invalid="true"] {
+    border-color: #f4a7a7;
   }
   html:not(.js) .js-only {
     display: none;
@@ -628,5 +643,47 @@
   .mobile-cta {
     animation: none !important;
     transform: none !important;
+  }
+}
+
+/* A contents list that stays beside a long page scrolls by itself, so its last links can be reached. */
+@media (min-width: 1024px) {
+  .toc {
+    max-height: calc(100dvh - 8.5rem);
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+  .toc a:focus-visible {
+    outline-offset: -2px;
+  }
+}
+
+/* Someone moving with the keyboard must see where they are (WCAG 2.4.11). These keep the browser from
+   parking the current link under something that floats: the Book bar and the chat button on small
+   screens and zoomed-in ones, and the privacy box until it is answered. */
+@media (max-width: 767px) {
+  html {
+    scroll-padding-bottom: 96px;
+  }
+}
+html:has(#consent:not([hidden])) {
+  scroll-padding-bottom: 260px;
+}
+/* Zoomed in to 400%, or a phone on its side: the page gets the whole height, and nothing floats but the chat. */
+@media (max-height: 479px) {
+  html,
+  html:has(#consent:not([hidden])) {
+    scroll-padding-block: 16px 84px;
+  }
+  .site-header {
+    position: static;
+  }
+  .mobile-cta {
+    display: none;
+  }
+  #lea-panel {
+    inset: 8px;
+    width: auto;
+    height: auto;
   }
 }

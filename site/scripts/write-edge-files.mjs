@@ -82,6 +82,9 @@ const redirects = [
   '/approach-318656 / 301',
   '/impact / 301',
   '/industries / 301',
+  // The booking link the first chatbot gave out (August 2026). It may still be in old emails.
+  '/calendar /schedule/ 301',
+  '/calendar/ /schedule/ 301',
   // The founder page is now the "Manuel" section of /about/, and the three service pages are one.
   ...movedRedirects,
   // Retired post (2026-10-13).

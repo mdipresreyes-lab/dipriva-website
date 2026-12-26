@@ -14,7 +14,8 @@
     "check:blog": "node scripts/check-blog.mjs",
     "check:jsonld": "node scripts/check-jsonld.mjs",
     "check:clients": "node scripts/check-clients.mjs",
-    "check:agent-files": "node scripts/check-agent-files.mjs"
+    "check:agent-files": "node scripts/check-agent-files.mjs",
+    "check:a11y": "node scripts/check-accessibility.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",
@@ -31,5 +32,9 @@
   },
   "engines": {
     "node": ">=22.12.0"
+  },
+  "devDependencies": {
+    "axe-core": "4.14.1",
+    "playwright-core": "1.63.0"
   }
 }

@@ -5,7 +5,7 @@
  * Worker) the form validates and shows the success state without sending.
  */
 
-import { EMAIL, loadTurnstile, readSource, turnstileTheme } from './form-tools';
+import { EMAIL, clearWrongOnInput, loadTurnstile, readSource, showWrongFields, turnstileTheme } from './form-tools';
 
 interface FileLink {
   label: string;
@@ -21,6 +21,7 @@ interface Messages {
   failed: string;
   sending: string;
   submit: string;
+  fix: { name: string; email: string; business: string };
 }
 
 function link(href: string, label: string, className: string): HTMLAnchorElement {
@@ -53,6 +54,8 @@ function init(root: HTMLElement) {
 
   let token = '';
   let widgetId: string | null = null;
+  // True while someone who pressed Send is waiting for the spam check. Only then may the check clear the message.
+  let waiting = false;
 
   const setError = (fieldset: HTMLElement, message: string) => {
     const el = fieldset.querySelector<HTMLElement>('[data-error]');
@@ -75,6 +78,7 @@ function init(root: HTMLElement) {
   });
   step1.addEventListener('change', () => setError(step1, ''));
   step2.addEventListener('input', () => setError(step2, ''));
+  clearWrongOnInput(form);
 
   const renderWidget = async () => {
     if (widgetId) return;
@@ -91,7 +95,8 @@ function init(root: HTMLElement) {
       theme: turnstileTheme(),
       callback: (value: string) => {
         token = value;
-        setError(step2, '');
+        if (waiting) setError(step2, '');
+        waiting = false;
       },
       'expired-callback': () => (token = ''),
       'error-callback': () => (token = ''),
@@ -146,15 +151,18 @@ function init(root: HTMLElement) {
     const email = value('email');
     const business = value('business');
 
-    if (name.length < 2 || !EMAIL.test(email) || business.length < 2) {
-      setError(step2, t.required);
-      return;
-    }
+    setError(step2, '');
+    const wrong = {
+      name: name.length < 2 && t.fix.name,
+      email: !EMAIL.test(email) && t.fix.email,
+      business: business.length < 2 && t.fix.business,
+    };
+    if (showWrongFields(form, wrong)) return;
     if (!token) {
+      waiting = true;
       setError(step2, t.spam);
       return;
     }
-    setError(step2, '');
 
     if (!endpoint) {
       showDone(true);

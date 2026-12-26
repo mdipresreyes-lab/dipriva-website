@@ -1,0 +1,25 @@
+---
+/**
+ * One text box with its label and the place for its own error message. The message sits outside
+ * the label, so a screen reader hears the name first and the problem second.
+ */
+interface Props {
+  /** Unique on the page: the message's id is built from it. */
+  form: string;
+  name: string;
+  label: string;
+  type?: 'text' | 'email';
+  autocomplete: string;
+  maxlength: number;
+}
+
+const { form, name, label, type = 'text', autocomplete, maxlength } = Astro.props;
+---
+
+<div>
+  <label class="block space-y-1.5">
+    <span class="text-sm font-medium">{label}</span>
+    <input type={type} name={name} autocomplete={autocomplete} required maxlength={maxlength} class="field" />
+  </label>
+  <p class="form-error mt-1.5" id={`${form}-${name}-error`} data-error-for={name}></p>
+</div>
