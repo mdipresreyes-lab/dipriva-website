@@ -12,6 +12,7 @@ npm run build          # QA build: noindex, closed robots.txt, review banner
 npm run preview        # serves dist/ at http://localhost:4321
 PUBLIC_DEPLOY_ENV=production npm run build   # indexable production build
 npm run check:copy     # brand gate: em dashes and banned terms in built pages
+npm run check:agent-files  # every address in llms.txt and agents.txt has a page (also part of the build)
 ```
 
 Node 22.12 or newer.
@@ -40,3 +41,4 @@ Node 22.12 or newer.
   social posts link to them.
 - No em dashes and no banned terms (`dipriva-social/config/brand-rules.json`).
 - Lea always says it is an AI assistant.
+- `llms.txt` and `agents.txt` say what the pages say. Change them in the same pull request as the page.

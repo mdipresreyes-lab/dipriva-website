@@ -31,6 +31,11 @@ export const paths = {
   founder: { en: '/about/manuel-dipres/', es: '/es/nosotros/manuel-dipres/' },
   clientForm: { en: '/client_form/', es: '/es/formulario-de-cliente/' },
   blog: { en: '/blog/', es: '/es/blog/' },
+  // These four pages arrive with the new site (copy approved in December 2026).
+  toolsCheck: { en: '/tools-check/', es: '/es/revision-de-herramientas/' },
+  solutions: { en: '/solutions/', es: '/es/soluciones/' },
+  workshop: { en: '/workshop/', es: '/es/taller/' },
+  freeTools: { en: '/free-tools/', es: '/es/recursos-gratis/' },
 } as const;
 
 export const schedulePath = (lang: Lang = 'en') => paths.schedule[lang];
@@ -56,6 +61,15 @@ export const LEGAL_NAME = 'Dipriva LLC';
 export const GBP_URL = 'https://www.google.com/maps?cid=1081221801602927364';
 export const INSTAGRAM_URL = 'https://www.instagram.com/dipriva_consulting_group/';
 export const FACEBOOK_URL = 'https://www.facebook.com/profile.php?id=61595351429088';
+
+/**
+ * One sentence that says what Dipriva does: the approved description of the new homepage.
+ * agents.txt and llms.txt read it from here, so people and AI tools get the same claim.
+ */
+export const SITE_DESCRIPTION = {
+  en: 'Dipriva checks the tools your business already pays for, fixes what’s wrong and teaches your team to use them. The first check is free.',
+  es: 'Dipriva revisa las herramientas digitales que tu negocio ya paga, corrige lo que está mal y le enseña a tu equipo a usarlas. La primera revisión es gratuita.',
+} as const;
 
 /** Names people search for. They belong in structured data, never in hidden page text. */
 export const ALTERNATE_NAMES = ['Dipriva', 'Dipriva Consulting'];
